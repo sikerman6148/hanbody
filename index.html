@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한바디-HanBody</title>
+<meta name="claude:search" content="개인 체중관리 앱. 음식 사진이나 글로 섭취 칼로리를 기록하고, 걷기·PT·걸음수로 소모 칼로리를 계산해 하루 칼로리 수지를 보여 준다. 인바디 결과지 사진으로 기초대사량과 체성분을 읽어 계산을 보정하고, 혈압·혈당 기록과 함께 음성 리포트로 조언한다. 칼로리 계산기, 식단 일기, 다이어트 트래커와 비슷하다.">
+<meta name="theme-color" content="#0a5231">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="한바디">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAm2ElEQVR4Xu2dCXyU1bn/f+e87ztLJjshAYriRtlUZFHr1V7w31q92lptja16ra17+7+2Vtrb2iohrVrvtXW/VtRqFVwgXHdURAW0iyK4AUFqVUBFEpaQPTPvcu7nOe87SYAsM5mZZN7M+X468inGzLv8zjnPebbDMHgwzJqlobxcoKbG7vzaykotwj6eJIQYJyz7S4yxCeDsIOE4GhOYCsa0wbtERdoRwhYM7zLObThisxBiE9O11xljW1rFwRv31QLq6xlWrSJ9iLRfSw+wjH9JFThWzuJYtcqKf1f4zGPGMt36qnBwAiCOYcB4cB5ijEHQfcdv3XYyfnmKQUDj7pcw+h+DEAJwnA4BfACw1YzjL8LSX2p/YvWnnVcza5aO2ascVCOjIsjcACDh11ay+AiPfOPwChEMnQrhnAGIE5mhFdDNCltACt1VvnezzL0uBu/JKXyNiIuYlC9fLJcjQeNgmvuqhWk3A2wFGH+SRTuea31mfZ38F5WVGibXiEwNhEwMAIbKSt4p/DNnHg5NXOAI53xu6BX0DITl0Axg02QA4T0MOT8ocgia8gSYcOif4FxjOgfNfY5p1XHGF8BmD7Y+sWZ950CoqaEJMq2mUXpFR8uWZ+qQ8B3duYoB5zFdCwjTdkUvJwBGM3t6v1vhdwSEZwHQYDA0CMuOCeBhbvGbOwdCN42lg3SJkOZykrSInHlkudD1a8DYZYwzV/gQFiA3s+n6PsXwhsxhG2C6HAiOiEGI+cyyrmt94r16uWJ4llOqjyF1G5tsNFqWGETet6ddKDT9baZrV8B2AiJmebt5pivxK5KAtsukGSE1ZDsB0hRpizTmTbfC015KpDYje8tR+PRpYxDk93NdO1mQ5m2y75WZo0gbrnmk0T5Bg2PZyxB1Lmx/+u1tqZpEAx0ADFVgtDPP+9b0k4XOHuAaHy1MS5k6ikwiTSNm6LpjO58zS/yg7fG3lkmPY7U0wpM2iZIfAPRlBIn/rOlV0Pg86d1yZ30VtFJkHiFsWg2kt9x25rUteau6uy6TuYDkBoA70uQXhM+acQ8P6ZeIdrnLpU1J6vsJhSJR3NiCYGFDczqse9uXrL1U/qfdNJoIyQwAErhTdO4RJaYduJtp/GwRs0y5WZHhPbXNVQwSca25wVOLBXRD2M5iQ4td3vjIugbA1WoiV5PoAOCoAoo+OKLItI1lzNCPFlGT7H3aqSsUQ4ywWNDQhWm9aWjmyY3j1zWiWl5Sv4MgEbOFoapK2vymGbiXGcbRImrFAK67bn31Uc9gqDXAddIkaZM0Ks100mwCcaf+VwDy89fU2JGzZ9zDdP0SETMtMDXzK7IQQeaQoQvLurd18dpL49rt60r7HgCenz9SOWMeCxtVot00wWBk4a0rFC4CJgsbhmg3q1tr1s7rL07Q+wCIz/yVM06Czl+E7VA6s0pnUGQ7tEUmN6kOy/laa83a5X2tBL0NALmLjnz32ArhWO8yzsphC5mzl+13r1BIF6nGmHBEPeP61NbH3qDU6h49Qz0LulJGerlwzAXc0CrgOI4Sv8I30ETtOA5plzQsYwOk6R7YfwBI0wd2Xu2M83nIOEmmN1CEd6g3+ur7lbMpKQ0wjbRLGiYtk6Z7Sp7bd1TIHB/y91tOsBaMlcOR6RXK9FH4EQecUU5pvc6jk734wF45Q3sLmyq5yN9vBX7LDH0UHKl+JX6FXyFTSJCWSdMyPkAa70bX/6mqojJGp+C8mROYxi8TMapblCnNCoWPYZy0TJombcuyStK6R1cqQ20tmUOOY+FXLCgja/GcfoXCz1AbCocZmu5E7V8BuAC1tZ0DwNsD0IioFvnnT5sobP1tOIKCXfEth0Lhd1y7nzOTada0lgVvvw9UMaDacUfCrJX0p3Ci2sXM0IJecXL/aRIKhT+IrwJB0rgcDK7mO2d5kV951EhHM9YzzkbCkUl0LN6eR6HwNW47IgHOqcB+B7fNw1tq3tnhNiiqmiWruBxd/zoP6eUUQGAuybldlZtaPa9s1QBpmf5BwbGQXk5alwO6apbGUVsuhwcT7CzmCOH1ZFMohh2kbalxwc6SN1dbLqSdn1d59Chm4AMGlu82blT2v2JYImgpEBAtwsT4tpo3t7tuUEOcxANGvoiaqrBdMZxhEI7Ng0a+DfMkAAvkTlgTbJZ310m3lVAofIbUeFzzDJfOMCLN7B2ma5NhU5tmFf1VDGeowZbGhWXXthaIo/RIW2ACY/ahbtIbV6kPimEO46R1xvihkTZtgu449qGazoJewYsKfilyAQGdBR3LPpQzhqlMTvzxwykUiuGOcEjzpH3OhDhCbX0VOYeg2Jc4gjPGDpOufxUCU+QKgjHSPGlfl0fUdI9hKxS5gNS8oGxQNlUeUqc6PihyBdK6PIGUTaX2hqqluSJX0XTp96R/qAwgRa7Q1V0adF6ri4oAKHKFbppXkV9FTqMGgCKnodNdFIqcxTvkQqHITZQJpMhp1ABQ5DRqD6DIadQKoMhp1ABQ5DRqAChyGl21P1TkMmoFUOQ0bjaoQpGjKDeoIqfpOiFG0YlbI7H/2ui2Tc1+/H79g4kaANQOjDFwryGegIBl27Bte6/3QD9j6O7jkp22haBe8/Lnhxq/X/9QkrMDgARPwjEdG22xKGJmVL4HzjUU5uWjJFLYKW2aUaNWDDuaGqTw4djQ9QBCgSAMzX2EtjxUZPAGg9+vP1vIOTeoxjVpyrRG22GaURRFCnH4AYdh5iFTcNS4CZg4+iCMKS1HRfGILj0zoKW9DR/UbcW23TvwzuaNWP3RBmzc9jF2NO4G5xz5oTxoXIfj2BkdBn6//myDFV74L4M3bQ0hJFJSZmN7M3SuYdrBk3DOcafg5CP/BeNHj5N/lyxbd23Hqto1WPz6MqzcuAYt7a0oyMuHznXYzt4mVKr4/fqzlZwYALqmobm9Vc7MXzvyOFz1b+dj9uSjoXXrBUyCdWul3aPR3AOiupDHDMpNsGv17ztg1n3yT9z14mN49G/Po6mjFcV5Be4+IQ0bZ79ffzYzrAcA2ckk18aWJkw/dApu+M4VcsaPYzm23Acw1tUbIBlI3I5w5PfQxpio/ewj/Pqx2/HUW6sQDgQR1AMDXg38fv1+gBVeNDxNILKV22MdcnM679uX4+df/77csJJgaVLuPvunA/f3Cvm9RM0by3HlQ/+F7Y07URwplJ6lZPD79fuFYTkAyGRobGvBASNG4b5LqvCVKcfK90GDId3C3xcaCGQjkc3+Uf2nuOTearyy4Q2UFhQnPAj8fv1+ghVedPww2gQLGJqBXc0N+PLE6aj5ye9RUTRCCk/TtEGt/yfzivYJNOhoJbjzhYdR6l1L7/j9+v3HsIoD6JouxX/CxOl45me3oyivQIqfZtTBhsTvOLQ/YLjj+1fLk6fufG4BSopG9Lon8Pv1+5FhkwtEgmtqb8GXJ03H03PuQFFevpx9h0L8ccgMon0BXccdF/xCdt/7n2WPoiS/SK4Q3fH79fsVVnSx/00gElo0FpXmzurrHkFZfvGg2PuJ4nqLaIPMccbNV+Lpt1ailAaBtzH2+/X7mWFRD0A5OTSj3n/Zb6T4pc2fRef9kYuUvKQ0EO65eC4OKhuDtmhHV/6Rb6/f/8n0vh8AZOLsaWtE9Vk/wuxJM4fM5u8P8unTKlBeWCoHqnSb0llt8vqbfHr9/seNAPn0wzWO5o42zDhkCuac+j0pqmya+feFro1WJxqoF84+E3vamtFuRjHjkMn+vP7WRui65lv9kO7phBj/jgDBpFnx3+dcJYNcFOCKR2SzFbL3aSWY963LMU6aQlH8/tw5vrv+qm9djgPLvoCOmCkj6X7VkW9NIJpNm9qaccqRx+P/TT46qza9fUFuUVqpyBQ67/hTcfyEo+SKMBhBunQQv/6KwlL86KSz0drektWrbn+woktP8GUgjGzq1o42vHT1fHx5wnTfCIiIJ8h9urse9U27Mf3giXL1InH5gfj1725twoxrz8HO5j3uCpbRRPDM4MsVgMyI1ijZ/pNx3PipXg6Of27F9QoxHDCiAjMOniQzT/0ifsKtiHMwIr8IZ8w4Ea3RVmiaf55/d3x51SSWWCyKc477t850Az9CM2k60qWHBibn+38/4TSEjBBseeqi//DlALAsG0X5RTjFS2320+zZnfhK4Edcb5vAkWPH4/Cxh6HNpLiGP0y47viuJJIecmu0A0ceMF4GlMjulNVSg44AKPNTQs40/738VKFcp4Bu4OhDp2DN5g0oCOXJv/MTQ6GclCCxx6wYjjlkipvfPxQPXFAeD5WNkQ+cPhTmTS7ffzgQL3Y74YvT5D5GDGq+bXrwXTao9PUDOGrcRPkE0lBxmBw065PohQWz7k0Ix4ReOgU8NCLnDluOmzxTxh6KSCgy4Mq3ocRXrRGlv1aQyaPhi6MOlM9tUANfUvwc0c3PouWt38FqqJVmEI+MQd7kyxCZeqVrFklzaPibRPFnP27EaJRECtDQ0gSdeicN+qw0cHyVDk15G7ZwZKrz6CKacQdRZmTiMA0dm5/CnuXngWlBMKPAXYWie9D8tzkQsUbkH13lmkO0SuQAtAcLGQGMLi6TfZMCTIefdgH+2gMwKmu0ZaHLmJLywVsBpH3PYda9jsZXLgYPFIHpEVfo9OE6eOQLaH33Fvkzrok0/PcEtAKQGzdkBOX7iDmUFuGvlc9fA8CDgjCWYw3u/Erep3duBuwOKfi9BN7pDRJofecPnnfIX0JIFcu29msl4wd8dk5wd9t6kATmmTPRLc8i+smLYMESoKfBJ2ywQCGin70Cc/c6GCOm5pQp1LXv8df+x5fp0IyzzvYjmcVtlUUen5a1N8oNcN/9Pzlgx9D+/oOZvawsRAbGfJhY7DsTiFxvHWZMtj2RG9BMisHz+rRvWghr17tggYJuwa8ekKtAATr+uRh28xZvwPhpS5g85P83bUvWY7uNvPyFrwYAbbioc8LOpj3YsmubOwAy5nKjV8khog1oeetGMD1PdoXuG0rpNOBEG9Dx0RJ39XD8JonEoWdPm96OWAwf7fgMQd3I4PvIDL4zgcj8EbDxaUN9ZgcARZgZQ1vtvbBbPgH0UGLrDbVbNPLRVns/nOhu6pCV2H/nQ+JDu755N1qibV11AT4yhXy1AhDkZSNX6Ntb3s+cZMj04Rx204dofe828GBRArN/HCEHi928GdGty7xVoL+Vw5/EV9/abR+hodUNgvmtJsB3A4DKCQ09iNUfr5d5QBmpAZZmFUPrujtlcIvMmqR2G8IB00No23A3BLlNZVBs+JlC8QHw9w/fg6B7HiTHXDrx3dadtBk2gqjdthn1TQ2dwZi0IQNbbtCrfdOC3t2efSEHQATmjrcQ2/5XL1lu+G2GafKhCen1D9dB14JeBoSP7B8qRPLZ9col1jAM1Dftwqp/rJUydI8nSide0MuJ9Z1s4Z0r1huMaWjfcM+wDIzR6ksb4M07t+GdrZuQFwzJNBW/6cl3JpCL24b80TdecGtpeZrW3n2DXoHi3lMayOVntfVu2kiXaD6inyyXgTE5WIZRegR1NSJq3lwu7X+D2qP4ECkdv31o9qHiixUb35TndlFbjtTrApIIepH4zRaEDvkWmFHYh7A1wDGHXWBMnq/AqC7DxKLVLyIcCEHQiuBDLWX1CkAPVGM9fwIaR1u0DXe+/Ij8ORFPTBvon44pZ+l+g15y5u+AVvRFFB5/K4yR0yDMtp6zP9MSGKPKMy/pLkv+tG036e2pt17B+k82oTAUkuUwPb2rNK3NGSMr9wDkTdC4AKW7NdkcjT18GiyABYtw91+X4d3Pt0HTDIjOCq14pVYSf/IAhNkk8/z7DHrJAdCC/KOuAjMiyJtyuZsc16OXJ8XA2H6VZ0ncTwZ/VtcNNFvA3OcehsnD2NPLO6L3FgOlrYisNTWyKBnONUEomB4TDK2WhjFBC8fltcplqicnomyO1d6CpcuqMemU78FxqFhmAHMO+em5huiW5+G0fQ4WLO7Z7880iFgzAmNmI3jwGTIpzhh1vEx8MylVwqAU6X025N0CY+GJPwCnZLq4udWPJyleeRarW+0WmQzg1tJN3PW8ct3fUdb0Fk6rKIDtNPf4NRoT+KgjgA/agzCYQB534BpKnrmZBbCS/5idNQ5qEnqHwzAqYOGqsTtxYnELxgbMXt+7TFZgDFHLlPkoKUOH3Wnh3je2NPvHmlH6jRdgVHwJwo6BaQF0fFiDPSsuAu9t00znB7fvRNGJ9yE8/hw3m1SuGr2wb+XZ7g1ZV3RPzz2PbP9eUlHcdwPsNHWsaQ7j1s/K5J8R3cmq7JCsqQkmsyfqMFQELDw1ZTMm5sXQaHG02l6oolexkDZCYBSrSge9+evl7L8HwXHfkOKX9r3mBsiC406DXnAwnNZtgBbcfwB1C4yFDjkTjMd/pocpvafKs0Bh1gXSSODN1AtIyDNle0YAEe7g1NImfKW4Bee+fwBebsxHoebAzpJpN2v2ADRbtAmOOWN3YkJeDNuiOkxBHdNk05HeP/L504tI06fXgWbLEsiCY3/j/YTn8yDvh56H8MQL4Njt0pTaj0QDY31WnqXp/tL4e+R76ev9UNoKgF2WDp0LzB1XjzyNMrmyx12UFV4gklKMTB/DwuyiFjRbHAGeRU02yISJ7kHosO9AKzzUK3TxHp3Xkyg84Xvg4XJZD9DblJhQYKyvyjMfQu82wARabI5J4SiOirTLVZ08RtlAVgwAglZE2iiR8NMd100Nmsai0AoORP70X3qb0e5vz+0JxENlCB38TQizuZdVoJ/AWKKVZz6GM4EQj4fQsoOsMIHIjCThf27qeK81jDwuYDpZMkVoATgdu5A3+RJ3hvfMlL1xrzVy+I8A6hTRa71yb4GxJIJwPoTsfVoFPo8ZWNcWRljzJrksiJxlTzIcczsk37KtDFHBUKzbciWgh5eOjzSokvGNk5eGWny0bkNg7FeRN+lirwNEDza+THNwoBUdhuDof5VR4h7bovQWGEum8oxWn2TuYwA/KxhPyzOn90b1QDS5leo2bv+8DNtNHQF6XNmgfrDs8QLRgyKPwZqWPJy76UDMPaAOk/I6YJCFkUL/H7eui6HDiqIjFu08mK4/hGNJL0/o4DNQNHu+LHjv+0rcb8qb+mNEP13ed2CsfaesGItMneOuFkxPrPJMFkPEIOxof5c/YMitSXlWhcGwzPdJdR2mQUAzf9XWUfhzXQmKssgDRGSNG5SgGZ8Gwct78vHXpgiOK2jFpaN2y+WT/t1AXgaF7ClOML78MBx6wFhEzZjbTLc3N5w8zdGBXjwBwQO+hsCYWZ6Y+hmGsheQQKDi2OQCYxQ76FZ5xsNlPZtQ1IPHjkHLPxB64SHpDyZR9abjHuXa3NGK1z7eAEM3Btzljd5XkAnU7CrCs7sL0WDpyNfsrKuKyLrOcPTgCnVHuspWNuXLj9xzDtBvTAOAgmQVdSPw0k9vwcSRFfI7Et79d0ZgExl+lA6sI++IH8nAGBWM70+3irEtzyP8xfNg7dmUQOWZO/sX/usdCFQcN+AZvi/oEUcFcObtP8WKjU0IB4PyCNoB45VEh7hAkW7JKHAKvy0jZGVv0PhsX6CnwR9ES7qhoX73Vvzg3p/j+SvvQGEoIl9G3/3svatIpsWh1zYl4cDY+rvkAKDKMXKz9j77dwXhpPil2ZTwEO4XEiWVmVLDgTmP/A4r1q3EqKIy2ewqHQqhOcRNgRjYKp5J0vcUMwBNPil/ZNsOB6WRYrz+8QZcuehmcK7DptNZ5IaS/AA9fWgTnGyOu7QjEguMaSHYTR+hZfW1iH78JDjtMXrzHu0bhOv1mnu7l77/3nIc6JqB+asex10rlqCiaCRiNjkh6Cik1N9Bts363cnqAZBOpBlUOAIP/m0prnnyLnm2QPoryci2ch9pIoExGmCt6+9yN7W9zeh9BeHSgOXY8lk8+95ruOLRm1BWUCrPMs4VuOtWy42P6dgoKyjBTS8uxMLXn/fOF0v3y04wMCYRbup1r/uL/oJwqUETgM41vPvJP3DZwhtkYYu8fOmfzw1N5MwKEIdqiimL8fKHb8DaLRuly4/s3/SSaGCMxkAf+xxv9u87CDcwqJidHAR0Wv3598/FrpZG2eac/j6XyL0BQN3luAaNafjmXXOwdfd2OQhSL6nsRqKBsb6QZZetMMqmeUE46lWU7J6kZ9wUZipSYTj7nqvx/vYt8swFModyjZwbAAS1V6fZjg54ptmvsZ0it26v+/Thxg0oMDagvkBe5Vlk2pwEgnDJQfdPfTyvXPwHvPz+anm6Sy7Z/d3JilygoYiKW8JGcaQAr/5jLX6y6PdyNrTT2bVhn8AYzeYJuy67VZ6FDjrdO3YpPXMVCZ1WvPmvPo7blj+Msvxid+bPgrycobiG9DxVnyI9Q0VlePBvz+CmFx+CzvX0VJZ10hUYE4Iq1hIJpsmNgRR9AR23xANpi/qS0HVNw6sfvC0HfVnhiAzsf/xFFtUEDw2mTZ6hUlz71HwcWDoa35l5khQFzZIpk2hgbK/9w/6VZ8nHI/Yn7vHZ+PnHOPe+axA0qCotnpSWu+SsCdS53BIMCBoB/MdjN+HtTzZ5nqE0RKETDYx1p8fKs9Rw25gDDW1NuPCh36K+paHL45Ojpk/8vnPaBIqLn1x/QcNAu9mBb8//BXa1Nnp9L9MwCJIJjGUg6EXip5aFtOkl8b+xeQNKI4Vddn+OowaAB5kIkUAY2xp34qx7fol2M+qefp6yZ6hbYOyg03uvGMtQ0Is8PuT2nbPkVjz93msYWVCS5n2Ov/Fla8RMrdq0SSwO52PlpjX42ZLbZKBINnxNGS8wduQV7tnC0t++z4Y4ocqz5KD7ob3Mg68vxa0vP4oReYWw5WmOQ+JwycrvVXuAbmogO5mOXx1VNAJ3rVyEm5YvkLNnyj2HvMa4VFAfmfafsvmW/F6qOkum8iwJpMeHux6fSxdeL80eeXiFUv9ez0CZQD1Agi8vHIFrn74bz677i0wWSzlKKuMCDiJTr0T+zGtk5qfTvkN+hNkoK89KvvaYG/SS3qNEXab7Q1FtEj9Fuf/9gbkIB4LuOQpZnZc5NLARc76azvDnsIECYzHLQn4ojKX//1ZMHTte7hNSP5HGjRBTEUx0y3OgMwio0VbClWf9QHsW2bSqoxXf/OPP8PrH61EUzs95f39vqAHQBzSLNra3YnzFAXj1qvkoDOfLn+67kCYBvCL4vYnPQwOf+ek3UBELrVjff/A3ePDvz8jClpRNuGGM2gP0YRNTukRRJIJN9VvwnT/9yhO+SN0z5CXLyQIY+sS7QKcgfoICeCT+a5+5Gw+tXopRxWUwZfWY2vX29gzUHqAfKHemJFyAlzetwU+X3CL96WnxDNEg6NwEpx51liWNXMPC1c/jppcWoixSpGb+BFADIAFoA0yCuvXlRzD/tSek0LIpe9Ldm2hYu/V9/PDR/0KeEVLb3QRRAyBBKFO0vLAUP675vfQMUVJZyp6hNBDv108enzPm/1xu0unaUg/g5Qa6Lw93HQLIt0KbTCobvOyxG/HSyDsxadRBafIMDQwpcsZk1PqCh6qxo2UPisMRL81h4JvpXEKtAAlDHRIEQnpAlg9etPA6mVxGOhuq2dbN8WH42eO3Y+U/30ZJXoHs8JDqZjqXUAMgScjsIaFRUtlFC6/v3BQP9iAg1ybtRW5avhB3rVqMUQWlatM7ANQAGAAkPkoqe3r9a3L2JSFS0tlgEXd3Llq7HHOX3oORhSNcd6ciabKuNaJfoJwhyq+5ZeWjOPILh+F7x57amX+TSeIen3c+/QeuqPmDTOPu7BupzP6kycrWiL5BCJlheemjN+DgEaPx5cOmZXQQ0CpDXh6qVzjrPkrZ7kAkEJJ2v9L+wFAmUArISivq/GCEcN6Dc/H+9s1es630m0PxPQZ5fM7+09WybiE/EJYrghL/wFFu0BShWZnKKckFedEj1+G5H96KglCeV4aYPmmSx4f2Gj9/8g6s+OCtrk1vGr8jF1ErQKow5nmGCvH3zRtw5f+66RLkLUpXmm3c43PPX5/E/7y6BKPkppdamaRvgOUqagCkCRIpuSIfWv0crn12vtd8N/VOa/HmtUvX/xU/XvIHlOeXuG3LFWlBDYA0QoOAcoZ+/8rDePjNF1JuvtvZvPazD3D5ohsRlq1MVFlLOlFu0DRDnZWp+e4PF/+3TJWYfsDEAfUZ6mxe296M7y2oxq62JhSF4mkOab7oHEatAGlGNt/VNOmuPOO+X2BrQ13SzXe7N6/97gPXyHqEoniOjyKtqAGQAShDk3KGdrbswQULqpNuvhtvXvvTx2/Fy/9Yg5JwYValXw8nsuec4GFWtkTBqeJwgUxSu/LxW73mu/3HB+LNa8njc+uKx1AW8ZrXDrPnky33o/YAGYTyc0YXjcCfVy/FlFEH42dfOU9ulKlssSfizWtf+/AdXPnELbL+QHasVjZ/xlAmUIaRLVbyizH3+Xux+O2XenWPdjavrduM8x6qQlB3u0KnK5ag6Bk1AAaJoG7giiU3yyQ291imLnOoq3ltMy5+5Aa3ea2ee8cVDQVqAAwCsvmu7jbfPeuBX+3VfFee0es1r7340evxxtYNKM3zmtcqMo6uoumDA3l28oNhfN60E9/586/xzKV/kLN8vJvDz5+6A8/U/gXlBcUy0qvey+DAIdBtl6UayGTSOxFvvkvJbP/51J3yDVOCG6VP3LZqEUqluzNuGql3kbl3QVAtK2w6IeZdpmvThWlRXq0yiTIKnVpvy2S2O1ctkpHiYw6cgksW3Sh9/V0bXuX2ySgCDjM0Lkz7XV1AyBbpe52YosgcAtI9WlZYiutf/LPcG+QHQ9LkkWf0Ku0PGqR9Do5/QqNTwZXHbVDwBE4p0zHbRGO0Fbqmw4m3LldkHtI6aZ7jnxwQ6+RLUQ7nQYU8/NTShPYAg91RIudxG3ST6NfpXOjvQm680nQQrSJh5JyT8hFMiuShBq8OSPu6abAPdduJQmNBOMoGVQxzaNbRGBO2iFoG/1BvGLN9U9nWsg+ZYUxGzKKTnZUnSDGMoeJqjYuY+WHDmPpNHJetNRnjf+e6PJan/3RFhcLXMIe0Tpon7cvZ3hFslXtPVM+kUAxnXI3HNS/zcrmO5XaH1cI0nu/W4ilvtGIYQq43jWukddK81D4qK7Ud1c9tZ454lQU0AZZA1YZC4UeYcEjjpHXSPGmfY3J93OxZwsgxreIBiuEKOTndEw6XyFucXC8FTwaPGHX1KSNtg61njI2ELd2haj+gGD5I84dR0HGHZorDt//uhR2kfTolUqBqli7/wmELeTjAwJgtk1PURz2D4aMBW2rbYQul1qtmUTmw8Hz+q2QoWAPuc6JWVGaFqmo8xXCBtMzASdukcTcRQmreS3+uhoPFlXz7dc9thGUtYiGDcoRUTEAxTBCO1LRlLZIaX1zJpeapHqPzDisnyxQhW4gbNMs+Fxrjboqi2g0ofIrr0CHbnwnLtkjbUs+u1iVdaQ+sWq4Cu65btgmmNZ/HVwG1FVb4FTfj05FaNq35Uts0+5PWPfaWN1lK86pYUWhNUTCGWnCUw5QeIZUfpPAfAg4MqjRCfTSAyY0dMxsxr5pU3sMKQNC/mFLLGq9e2iBs/JIHAiR8SpDLYH2m+t3q+WZKA3BIw6Rl0jRpe9/Cr54NnMpKDZMni5FY8wIPGyeJtpgNTk4ihcInOMJmeQHNaTeX78DMU1Bby1BTs9+BDT2bNpNrBKqrHRbj5yNm1sHQvJVAofAFjtRszKyTGq6udqSme6DnAeC6RbX63z1TJ0znfBk+ZtJt1OMvUSiyCLLxHdIsaZc0TFqOuz33pffN7dk1NkXL6n/7/HInZlbz/CC5TNXZPIpsxyKtkmZJuzLiS1ruhf6dnDR6zq6xR1Z//R4e1i8RbaYF1i1+oFBkCwIWyzN0p926d0fVs5fGtdvX5fU/AMhFUVXFyI4q/81pS3he4NtOSzTGGKP2xQpFViCEiPH8YMBpi/1v/dylZ6GqiqO6mkz2Ps12JkT/VWBn15zNgUps2FBT1BDoWMZCgZlOc4cNxpVnSDH0CMfmBSFNdMTWlMRCJ0+ZUtkI1GBx5eJ+03kSWQH2pgKRwsu/9kdd1893YrZJrW3iXVYUikGGWipZPKAZlmUtaLr7xR+iDq3JXAOtAGP2Sonog4b2Bl4SLiGbyjrh7h/+qSMgTrObojYoq5SpfsaKQUR2E2OOVhjUQjG29C+X//Eiym1raG/QSsIl/c78cWgAfBfAJm8W79fNGUOMWSZjeYbR8eOnb/vuxt1brqF+QoJaHzMok0iReQRsRi31OMOk0nHX3X76Tx5rM82QbggRQKBfDXeHBsARjLF1A77qnxx9cmFJ8QPcMEY77Sa5STWVP6rICG6Nis3Dhu6Y5udNDXt+gNveXJbKd5H9HhJCFsYkHe2dt3Il/82JJy4bXfXdmc2s7X6UhE8WUQvCsm3GZLWZqjFWpIbbt1YIIRymaxoL6jqi5rICUXhh823Lt81dsUKfN3t2wibPvtAKMJMxtoYGAWMDaIzlxQnoF1dcd/qFYOK3PGiMcdpNykSl0ko6ilWeRqB6fysSI64VQdJ3yNvIwwacqLkNgl1bd83T98vf0017AyX1AUBQ8JlgEBVVZ5aLoH0NY+wyrmsBp8Okf2NRWYIyjRQJ4ZYw0qSq85ABx7JjQoj5LKpdV1f9RH13vSX0+/qg5wNrkyVu6FTN0uUFAj+uuP60e0QMV0Fj5/Gg4Q4EOhDLHSmueaRQxJH2vVeGq3GNhwzdiZoxEbMfBqyb63+9dL38UVnMviptKTnpWQG6Q2O3ppLH8y8qrj/zcHD7Agicz4N6hSCPUcwGHGke0U1zCJlspwZELiFnedeVCQrGcq6xgEZ9e+BErTowLICjPVj36ydc4ZO5U1lDx3ilPOt3J/0DIA6FoqkAwUtEKr/+GxVMY6dCsDPgOCfykFFAPyoshzbN3vlAoBuUS0TnSqEYBnQ2WIj3GuF0OgjTNTDZlBlwOsxmcL4CTDwpbPFc/a+fqesU/obJMj0/Ew8icwOg+0DASo7qrmXrCzeeOdYSzlcZ2AkQzjECGM80HiK/rhzfNDHQ/2hgKHwPCd0t+pJHcdFkB2E7HQz4AIyvFhB/0Rl/6bNfPvFpl25m6cBsJ1PCj5P5ARBH1hvP0lBbLvaqzFlcqVVssSYBGIeo9SUBNoFp7CBhOdTHayqYqkTzNULYQp5Eym1hi80MYhOC+usAttSN0zfulaosKxHrGeatoqBqWk2d3vg/8PfX0fxnxg4AAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+:root{color-scheme:light dark;--bg1:light-dark(#e6f0e8,#0a120e);--bg:light-dark(#f6f8f6,#101a15);--ink:light-dark(#13201a,#e9f1eb);--mute:light-dark(#667a6f,#93a69a);--card:light-dark(#fff,#17211b);--soft:light-dark(#f3f6f3,#111b15);--line:light-dark(#e0e8e2,#27352c);--seg:light-dark(#e6ede7,#121c16);--segon:light-dark(#fff,#2b3d32);--qb:light-dark(#eef4ef,#1c2a22);
+--p1:light-dark(#1b8a4f,#1f8e55);--p2:light-dark(#13693c,#15733f);--pg:light-dark(rgba(19,105,60,.3),rgba(0,0,0,.45));--hero1:light-dark(#0a5231,#0a3f27);--hero2:light-dark(#18854e,#16794a);--in:light-dark(#d98a0c,#f5b041);--out:light-dark(#2a67dc,#6aa5ff);--warn:light-dark(#d92d20,#f2625b);--ok:light-dark(#1b7a3e,#6fcf97);--sh:0 1px 2px rgba(16,40,24,.05),0 10px 28px rgba(16,40,24,.08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;--pb:0;background:linear-gradient(var(--bg1),var(--bg) 520px) fixed,var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Pretendard","Malgun Gothic",system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip;padding-bottom:calc(30px + env(safe-area-inset-bottom));min-height:100vh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2,h3{line-height:1.15;margin:0}h2{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:22px 0 10px}
+small,.mute{color:var(--mute)}
+button{font:inherit;font-weight:700;min-height:44px;border-radius:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;cursor:pointer;box-shadow:0 1px 2px rgba(16,40,24,.08);transition:transform .08s,filter .15s}
+button:active{transform:scale(.98);filter:brightness(.95)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--p1);outline-offset:2px}
+.pri{background:linear-gradient(180deg,var(--p1),var(--p2));color:#fff;border:0;box-shadow:0 8px 18px var(--pg),inset 0 1px 0 rgba(255,255,255,.22)}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;width:100%;border:1.5px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);padding:9px 12px;outline:0;accent-color:var(--p1)}
+input:focus,select:focus,textarea:focus{border-color:var(--p1);background:var(--card);box-shadow:0 0 0 4px rgba(27,138,79,.16)}
+.wrap{max-width:480px;margin:0 auto;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-top:10px;box-shadow:var(--sh)}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;color:#fff;background:radial-gradient(120% 140% at 0 0,rgba(255,255,255,.16),rgba(255,255,255,0) 55%),linear-gradient(135deg,var(--hero1),var(--hero2));box-shadow:0 6px 18px rgba(12,90,53,.25),inset 0 -3px 0 rgba(224,184,74,.9)}
+header .wrap{display:flex;align-items:center;gap:8px;min-height:60px}
+header h1{font-size:18px;font-weight:800;flex:1;letter-spacing:.5px;white-space:nowrap}
+header h1 span{color:#f3c74f}
+.dnav{display:flex;align-items:center;gap:4px}
+.dnav button{min-width:40px;padding:0 8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:20px;border-radius:50%;box-shadow:none}
+.dnav b{font-size:14px;white-space:nowrap}
+[hidden]{display:none!important}
+.back{min-height:40px;padding:0 12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;box-shadow:none;font-size:15px;white-space:nowrap}
+#stat{font-size:12px;color:var(--mute);padding:6px 14px 0;max-width:480px;margin:0 auto}
+</style>
+<header><div class="wrap"><button id="back" class="back" data-act="go" data-arg="home" hidden>‹ 홈</button><h1 id="ttl">한바디<span>·</span>HanBody</h1>
+<div class="dnav" id="dnav"><button data-act="prev" aria-label="이전 날">‹</button><b id="dlabel"></b><button data-act="next" aria-label="다음 날">›</button></div></div></header>
+<div id="stat">불러오는 중…</div>
+
+<style>
+.hero{color:#fff;margin:12px 0 0;padding:20px 18px 18px;border-radius:22px;background:radial-gradient(120% 140% at 0 0,rgba(255,255,255,.16),rgba(255,255,255,0) 55%),linear-gradient(135deg,var(--hero1),var(--hero2));box-shadow:0 10px 26px rgba(12,90,53,.28),inset 0 -3px 0 rgba(224,184,74,.9)}
+.hero .lbl{font-size:14px;opacity:.75}
+.hero .big{font-size:48px;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:4px 0 2px}
+.hero .fatc{font-size:15px;opacity:.85}
+.bar{display:grid;grid-template-columns:40px minmax(0,1fr) 78px;align-items:center;gap:10px;margin-top:14px}
+.bar span{font-size:14px;opacity:.8}.bar b{text-align:right;font-size:20px}
+.track{position:relative;height:26px;border-radius:9px;background:rgba(255,255,255,.18)}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:7px}
+.track .in{background:linear-gradient(180deg,#f7c455,#e9a01a)}.track .out{background:linear-gradient(180deg,#9fd6ff,#5aa8f0)}
+.track i{border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.track em{position:absolute;top:-5px;bottom:-5px;width:3px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.hero .sub{font-size:14px;opacity:.8;margin:14px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{font-size:13px;font-weight:600;padding:4px 11px;border-radius:99px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,40,24,.06)}
+.macro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.macro div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--sh)}
+.macro b{display:block;font-size:20px}.macro small{font-size:13px}
+.alert{border:1px solid var(--line);border-left:5px solid var(--warn);background:var(--card);padding:10px 12px;border-radius:14px;margin-top:8px;font-size:15px;box-shadow:var(--sh)}
+.alert.ok{border-color:var(--ok)}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ck:last-child{border-bottom:0}
+.swdue,.swnow{border-radius:20px;padding:12px 14px;margin-top:12px;font-weight:600;box-shadow:0 8px 18px rgba(233,160,26,.3);background:linear-gradient(180deg,#f7c455,#e9a01a);color:#2a1b00}.swnow{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;box-shadow:0 8px 18px var(--pg)}
+.swdue button,.swnow button{width:100%;margin-top:8px;background:#fff;color:#15181c;border:0}
+.tg{display:flex;gap:12px;align-items:center;cursor:pointer}.tg input,.sw1 input{appearance:none;-webkit-appearance:none;width:50px;min-height:30px;height:30px;border-radius:15px;background:#c3cdc7;position:relative;border:0;padding:0;flex:none;transition:background .15s}.tg input::after,.sw1 input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}.tg input:checked,.sw1 input:checked{background:var(--p1)}.tg input:checked::after,.sw1 input:checked::after{left:23px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:4px 0 10px}.days label{cursor:pointer}.days input{position:absolute;opacity:0;width:1px;height:1px}.days span{display:grid;place-items:center;height:44px;border-radius:50%;border:1.5px solid var(--line);font-weight:800;background:var(--soft)}.days input:checked+span{background:linear-gradient(180deg,var(--p1),var(--p2));color:#fff;border-color:transparent}.days input:focus-visible+span{outline:3px solid var(--p1)}
+.hgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.hmb{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 2px 10px;min-height:108px;color:var(--ok);background:linear-gradient(180deg,var(--card),var(--qb));border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 10px rgba(20,80,50,.16),inset 0 1px 0 rgba(255,255,255,.6);line-height:1.2;word-break:keep-all}
+.hmb svg{width:42px;height:42px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.22))}.hmb b{font-size:14px;font-weight:800}.hmb small{font-size:11px;font-weight:600;text-align:center}
+.hmb:active{transform:translateY(2px)}
+.bdg{position:absolute;top:6px;right:8px;min-width:20px;height:20px;border-radius:10px;background:var(--warn);color:#fff;font:800 12px/20px system-ui;font-style:normal;padding:0 5px}
+.lbl2{font-size:14px;color:var(--mute);font-weight:700}.kv2{font-size:18px;margin:2px 0 8px}.kv2 b{font-size:34px;font-weight:800;letter-spacing:-.02em}
+.pbar{height:14px;border-radius:7px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin-bottom:6px}.pbar i{display:block;height:100%;border-radius:7px}
+.brow{display:grid;grid-template-columns:108px minmax(0,1fr) 56px;gap:8px;align-items:center;margin:8px 0;font-size:14px}.brow span small{display:block;font-size:11px}.brow i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#9fd6ff,#5aa8f0);max-width:100%}.brow b{text-align:right}
+.big2,.big3,.big4{display:grid;gap:8px;margin-top:14px}.big2{grid-template-columns:repeat(2,minmax(0,1fr))}.big3{grid-template-columns:repeat(3,minmax(0,1fr))}.big4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.big2 button,.big3 button,.big4 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:78px;padding:8px;line-height:1.25;color:var(--ok);background:linear-gradient(180deg,var(--card),var(--qb));border-radius:18px;box-shadow:0 4px 10px rgba(20,80,50,.16)}
+.big2 b,.big3 b,.big4 b{font-size:16px;font-weight:800}.big2 small,.big3 small,.big4 small{font-size:12px;font-weight:600}
+.big2 svg{width:34px;height:34px}
+.big2 .hot{background:linear-gradient(180deg,#f7c455,#e9a01a);color:#2a1b00;border:0;box-shadow:0 8px 18px rgba(233,160,26,.34)}.big2 .hot small{color:#4a3300}
+.cal{display:flex;gap:16px;margin-top:8px}.cal label{display:flex;align-items:center;gap:6px;font-weight:700}.cal input{width:22px;min-height:22px;height:22px}
+.qnav{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.qnav button{flex:none;min-height:36px;font-size:13px;border-radius:99px;padding:0 12px;box-shadow:none}.qnav button.on{background:linear-gradient(180deg,var(--p1),var(--p2));color:#fff;border-color:transparent}
+.qh{font-size:17px;font-weight:800;color:var(--ok);margin:14px 0 6px}
+.qt{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.qt th,.qt td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:center}.qt th:first-child,.qt td:first-child{text-align:left}.qt input[type=checkbox]{width:26px;min-height:26px;height:26px}.qt input:not([type=checkbox]){min-height:38px;padding:4px 6px;font-size:15px}
+.med{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:6px 12px 12px;margin-top:10px}
+.pl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 10px;font-size:15px}.pl span{color:var(--mute);font-size:14px}.pl b{font-weight:600}
+.ck{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ck button{min-width:72px}
+.quick button{min-height:66px;font-size:14px;font-weight:800;line-height:1.25;padding:6px;color:var(--ok);background:linear-gradient(180deg,var(--card),var(--qb));border-radius:18px;box-shadow:0 4px 10px rgba(20,80,50,.16),inset 0 1px 0 rgba(255,255,255,.6)}
+.quick button small{font-weight:600}
+.quick .hot{background:linear-gradient(180deg,#f7c455,#e9a01a);color:#2a1b00;border:0;box-shadow:0 8px 18px rgba(233,160,26,.34),inset 0 1px 0 rgba(255,255,255,.45)}
+.tl{list-style:none;margin:0;padding:2px 16px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh)}
+.tl li:last-child{border-bottom:0}
+.tl li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.tl .t{font-size:14px;color:var(--mute)}
+.tl .k{font-weight:700;white-space:nowrap}
+.tl .plus{color:var(--in)}.tl .minus{color:var(--out)}
+.tl img{width:44px;height:44px;object-fit:cover;border-radius:8px;float:left;margin-right:8px}
+.rep{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-top:10px;white-space:pre-wrap;font-size:15px;box-shadow:var(--sh)}
+.rep .rb{display:flex;gap:8px;margin-top:10px;white-space:normal}
+#due{background:linear-gradient(180deg,#f7c455,#e9a01a);color:#2a1b00;border-radius:20px;padding:12px 14px;margin-top:12px;font-weight:600;box-shadow:0 8px 18px rgba(233,160,26,.3)}
+#due button{background:#fff;color:#15181c;border:0;font-weight:700;margin-top:8px;width:100%}
+</style>
+<main class="wrap" id="main"></main>
+
+<style>
+.sheet{position:fixed;inset:0;background:rgb(0 0 0/.45);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.panel{background:var(--card);width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.3);padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+.ph{display:flex;align-items:center;gap:8px;margin-bottom:10px}.ph h3{flex:1;font-size:20px}
+.f{display:block;margin:10px 0}.f>span{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row>*{flex:1 1 120px}
+.filebtn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:15px;border:1.5px dashed var(--p1);color:var(--ok);background:var(--soft);cursor:pointer;font-weight:700;text-align:center;padding:0 10px}
+.filebtn input{display:none}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) 92px 84px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.frow small{display:block}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) 62px 66px 44px;gap:6px;margin-top:6px}
+.prow button{padding:0}
+.prev{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;font-size:15px}
+.prev b{font-size:22px;color:var(--ok)}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.menu button{min-height:64px;text-align:left;padding:8px 14px;line-height:1.3;color:var(--ok);background:linear-gradient(180deg,var(--card),var(--qb));border-radius:18px;box-shadow:0 4px 10px rgba(20,80,50,.14)}
+.menu small{display:block;font-size:12px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.25);padding:10px 16px;border-radius:12px;z-index:20;font-size:15px;max-width:90vw}
+#toast[hidden]{display:none}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-right:6px}
+@keyframes sp{to{transform:rotate(1turn)}}
+</style>
+
+<div class="sheet" id="sheet" hidden><div class="panel" role="dialog" aria-modal="true"><div id="sbody"></div></div></div>
+<div id="toast" hidden></div>
+
+<style>
+.dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px}
+.drow{display:grid;grid-template-columns:52px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.drow .bb{display:grid;gap:3px}.drow .bb i{display:block;height:9px;border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.card b.kv{font-size:30px}
+details{border-top:1px solid var(--line);padding:10px 0}details summary{font-weight:700;cursor:pointer;min-height:32px}
+details li{margin:4px 0}
+.stx{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.hi{color:var(--warn)}.gd{color:var(--ok)}
+svg text{fill:var(--mute);font-size:12px}
+</style>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>dstr(new Date());
+const nowT=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return dstr(new Date(y,m-1,d+n))};
+const dayDiff=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+const r0=n=>Math.round(+n||0);
+const fmt=n=>r0(n).toLocaleString('ko-KR');
+const sgn=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const WD='일월화수목금토';
+const dlab=s=>{const [y,m,d]=s.split('-').map(Number);const w=new Date(y,m-1,d).getDay();return `${m}월 ${d}일 (${WD[w]})`+(s===today()?' 오늘':'')};
+const VER='2.0';
+
+const DEF={height:'',weight:'',age:'',sex:'M',goal:'',deficit:500,living:10,carry:true,closeOn:true,closeT:'',repOn:false,repT:'',played:'',health:'',k:1,kHist:[]};
+const S={items:new Map(),set:{...DEF},day:today(),tab:'today',uid:null,db:null,sample:null,tts:null,touched:false,ready:false,busy:false,tried:{},pend:null};
+const PT=[['근력운동(보통)',3.5],['근력운동(고강도)',6],['서킷 트레이닝',8],['하체(스쿼트·런지)',5],['상체(벤치·로우·프레스)',3.5],['데드리프트',6],['코어·매트',3.8],['케틀벨',9.8],['실내자전거',6.8],['로잉머신',7],['줄넘기',11.8],['버피·인터벌',8],['스트레칭·폼롤러',2.3]];
+const INT={가볍게:.85,보통:1,힘들게:1.15};
+const GT=['공복','식전','식후 2시간','취침 전','임의'];
+const KIND={food:'식사',walk:'걷기',pt:'PT',steps:'걸음수',inbody:'인바디',bp:'혈압',glu:'혈당',weight:'체중',lab:'정기검사'};
+const DIP=['','음성','±','1+','2+','3+','4+'];
+const LABF=[['a1c','당화혈색소 %'],['upcr','단백뇨 UPCR mg/g'],['uacr','알부민뇨 UACR mg/g'],['egfr','eGFR'],['cr','크레아티닌 mg/dL']];
+
+/* ---------- 저장 ---------- */
+const LS='hanbody-v1';
+function lsLoad(){try{const o=JSON.parse(localStorage.getItem(LS)||'{}');(o.items||[]).forEach(i=>S.items.set(i.id,i));if(o.set)S.set={...DEF,...o.set}}catch(e){}}
+function lsSave(){const w=()=>localStorage.setItem(LS,JSON.stringify({items:[...S.items.values()],set:S.set}));
+  try{w()}catch(e){try{const cut=addDays(today(),-30);let n=0;for(const i of S.items.values())if(i.thumb&&i.date<cut){delete i.thumb;n++}w();if(n)toast('저장 공간 확보를 위해 30일 지난 음식 사진 미리보기를 정리했어요',4000)}catch(e2){toast('폰 저장 공간이 가득 찼어요. 설정 → 백업 복사로 보관해 두세요',5000)}}}
+const dpath=id=>`data/users/${S.uid}/${id}`;
+async function put(it){
+  it.id=it.id||(it.kind+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+  it.ts=it.ts||Date.now();
+  S.items.set(it.id,it);render();
+  if(S.db&&S.uid){try{await S.db.doc(dpath(it.id)).set(JSON.parse(JSON.stringify(it)))}catch(e){toast('저장 실패: '+(e.message||e.code||''))}}else lsSave();
+}
+async function del(id){S.items.delete(id);render();if(S.db&&S.uid){try{await S.db.doc(dpath(id)).delete()}catch(e){toast('삭제 실패')}}else lsSave()}
+async function saveSet(){render();if(NAT)natAlarms();if(S.db&&S.uid){try{await S.db.doc(dpath('settings')).set(JSON.parse(JSON.stringify(S.set)))}catch(e){toast('설정 저장 실패')}}else lsSave()}
+
+/* ---------- 건강 문진표 ---------- */
+const DIS=[['stroke','뇌졸중(중풍)'],['heart','심근경색·협심증'],['htn','고혈압'],['dm','당뇨병'],['lipid','이상지질혈증'],['tb','폐결핵'],['ckd','만성콩팥병(신장질환)'],['liver','간질환(B·C형간염 등)']];
+const FAM=[['stroke','뇌졸중(중풍)'],['heart','심근경색·협심증'],['htn','고혈압'],['dm','당뇨병'],['cancer','암']];
+const QS=['기본 정보','질환력(과거력)','가족력','흡연·음주','신체활동·알레르기','복용 중인 약'];
+const P=()=>S.set.profile||{};
+function ageOf(){const p=P();if(!p.dob)return +S.set.age||null;let [y,m,d]=p.dob.split('-').map(Number);if(p.cal==='lunar'){const t=new Date(y,m-1,d+30);y=t.getFullYear();m=t.getMonth()+1;d=t.getDate()}const n=new Date();let a=n.getFullYear()-y;if(n.getMonth()+1<m||(n.getMonth()+1===m&&n.getDate()<d))a--;return a}
+const sexOf=()=>P().sex||S.set.sex||'M';
+const hasDx=k=>!!(P().dx&&P().dx[k]&&P().dx[k].y);
+const activeMeds=()=>(S.set.meds||[]).filter(m=>m.name&&!(m.stop&&m.stop<=today()));
+const medHas=re=>activeMeds().some(m=>re.test((m.name||'')+' '+(m.ingr||'')));
+const bpT=()=>(hasDx('dm')||hasDx('ckd')||hasDx('heart')||hasDx('stroke'))?[130,80]:[140,90];
+function profLines(){
+  const p=P();if(!p.done)return [];
+  const dx=DIS.filter(([k])=>p.dx?.[k]?.y).map(([k,l])=>l+(p.dx[k].yr?` ${p.dx[k].yr}년`:'')+(p.dx[k].tx?' (약물치료 중)':'')).join(', ')||'없음';
+  const fam=FAM.filter(([k])=>p.fam?.[k]?.y).map(([k,l])=>l+(p.fam[k].who?`(${p.fam[k].who})`:'')).join(', ')||'없음';
+  const act=(+p.vD||0)*(+p.vM||0)*2+(+p.mD||0)*(+p.mM||0);
+  const L=[['생년월일',p.dob?`${p.dob} (${p.cal==='lunar'?'음력':'양력'})`:'미입력'],['나이·성별',`만 ${ageOf()??'?'}세 · ${p.sex==='F'?'여성':'남성'}`]];
+  if(p.abo)L.push(['혈액형',`${p.abo} ${p.rh||''}`]);
+  const wb=lastIb(today(),'waist');L.push(['키',`${p.height||'-'}cm`],['허리둘레',wb?`${wb.waist}cm (인바디 ${wb.date})`:'인바디 기록 없음'],['진단 질환',dx]);
+  if(p.dxEtc)L.push(['기타 질환',p.dxEtc]);if(p.surgery)L.push(['수술·입원',p.surgery]);
+  L.push(['가족력',fam+(p.famEtc?', '+p.famEtc:'')]);
+  if(p.hbv)L.push(['B형간염 보유',p.hbv]);
+  L.push(['흡연',{never:'비흡연',past:`과거 흡연 (${p.smY||'?'}년, 하루 ${p.smN||'?'}개비, ${p.smQ||'?'}년 전 금연)`,now:`현재 흡연 (${p.smY||'?'}년, 하루 ${p.smN||'?'}개비)`}[p.smoke]||'미입력']);
+  if(p.ecig&&p.ecig!=='never')L.push(['전자담배',p.ecig==='now'?'현재 사용':'과거 사용']);
+  L.push(['음주',+p.drD?`주 ${p.drD}일, 1회 ${p.drT||''} ${p.drA||'?'}${p.drU||''}${p.drMax?` (최근 1년 최대 ${p.drMax})`:''}`:'안 마심']);
+  L.push(['신체활동',`고강도 주 ${p.vD||0}일×${p.vM||0}분, 중강도 주 ${p.mD||0}일×${p.mM||0}분, 근력 주 ${p.sD||0}일 — 중강도 환산 주 ${act}분 (${act>=150?'권장 150분 충족':'권장 150분 미달'})`]);
+  if(p.alD)L.push(['약물 알레르기',p.alD]);if(p.alF)L.push(['음식 알레르기',p.alF]);if(p.doc)L.push(['병원·주치의',p.doc]);
+  return L;
+}
+const medLines=()=>activeMeds().map(m=>`${m.name}${m.ingr?` (${m.ingr})`:''}${m.freq?' — '+m.freq:''}${m.pur?' · '+m.pur:''}`);
+function profSum(){
+  if(!P().done)return `<div class="card">아직 건강 문진표를 작성하지 않았어요. 생년월일·성별·질환력·가족력·생활습관·복용약을 한 번 입력하면 칼로리 계산과 조언에 반영돼요.<button class="pri" data-act="sq" style="width:100%;margin-top:10px">문진표 작성하기</button></div>`;
+  const ml=medLines();
+  return `<div class="card pl">${profLines().map(([a,b])=>`<span>${esc(a)}</span><b>${esc(b)}</b>`).join('')}<span>복용 중인 약</span><b>${ml.length?ml.map(esc).join('<br>'):'없음'}</b></div><p class="mute" style="font-size:13px">문진표 수정일 ${esc(P().updated||'')}</p>`;
+}
+const qsel=(id,opts,v)=>`<select id="${id}">${opts.map(o=>{const [val,l]=Array.isArray(o)?o:[o,o||'선택'];return `<option value="${esc(val)}" ${String(v??'')===String(val)?'selected':''}>${esc(l)}</option>`}).join('')}</select>`;
+const qnum=(id,v,ph)=>`<input id="${id}" type="number" inputmode="decimal" value="${esc(v??'')}" placeholder="${ph||''}">`;
+const qtx=(id,v,ph)=>`<input id="${id}" value="${esc(v||'')}" placeholder="${ph||''}">`;
+function medSec(){return `<p class="mute" style="margin:0">처방전·약봉투·약 상자 사진을 올리면 약 이름과 복용법을 읽어요. 끊은 약은 중단일을 넣으면 기록으로 남고 조언에서는 빠져요.</p>${fileBtns('meds','처방전 찍기')}<div id="medrows">${(S.set.meds||[]).map(medRow).join('')}</div><div class="row"><button data-act="addmed">+ 약 직접 추가</button></div>`}
+const medRow=m=>`<div class="med">${m.stop&&m.stop<=today()?'<small class="hi">복용 중단</small>':''}<div class="g2">${fld('약 이름',`<input class="m-name" value="${esc(m.name||'')}" placeholder="예: OO정 10mg">`)}${fld('성분',`<input class="m-ingr" value="${esc(m.ingr||'')}" placeholder="모르면 비워 두세요">`)}</div><div class="g2">${fld('복용법',`<input class="m-freq" value="${esc(m.freq||'')}" placeholder="예: 1일 1회 아침 식후">`)}${fld('용도',`<input class="m-pur" value="${esc(m.pur||'')}" placeholder="예: 혈압, 당뇨">`)}</div><div class="g2">${fld('복용 시작일',`<input class="m-start" type="date" value="${esc(m.start||'')}">`)}${fld('중단일(끊었을 때)',`<input class="m-stop" type="date" value="${esc(m.stop||'')}">`)}</div><button data-act="rmmed" style="width:100%">이 약 기록 삭제</button></div>`;
+function collectMeds(){return [...document.querySelectorAll('#medrows .med')].map(r=>{const g=c=>r.querySelector('.m-'+c).value.trim();return {name:g('name'),ingr:g('ingr'),freq:g('freq'),pur:g('pur'),start:g('start'),stop:g('stop')}}).filter(m=>m.name)}
+function sQ(step){
+  const p=P(),dx=p.dx||{},fm=p.fam||{};
+  const sec=[
+  `<p class="mute" style="margin:0">국가건강검진 일반건강검진 문진표 형식을 따랐어요. 한 번 입력하면 계속 쓰고, 설정에서 언제든 고칠 수 있어요.</p>
+  ${fld('생년월일',`<input id="q-dob" type="date" value="${esc(p.dob||'')}"><div class="cal"><label><input type="radio" name="q-cal" value="solar" ${p.cal!=='lunar'?'checked':''}>양력</label><label><input type="radio" name="q-cal" value="lunar" ${p.cal==='lunar'?'checked':''}>음력</label></div>`)}
+  ${fld('성별',qsel('q-sex',[['M','남'],['F','여']],p.sex||S.set.sex))}
+  <div class="g2">${fld('혈액형',qsel('q-abo',['','A','B','O','AB','모름'],p.abo))}${fld('Rh',qsel('q-rh',['','Rh+','Rh−','모름'],p.rh))}</div>
+  ${fld('키(cm)',qnum('q-height',p.height||S.set.height))}<p class="mute" style="font-size:13px;margin:0">허리둘레는 인바디 결과에서 가져와요.</p>`,
+  `<p class="mute" style="margin:0">의사에게 진단받은 적이 있는 질환과 현재 약물치료 여부를 체크하세요.</p>
+  <table class="qt"><thead><tr><th>질환</th><th>진단</th><th>약 복용</th><th>진단 연도</th></tr></thead><tbody>${DIS.map(([k,l])=>`<tr><td>${l}</td><td><input id="qd-${k}" type="checkbox" ${dx[k]?.y?'checked':''} aria-label="${l} 진단"></td><td><input id="qt-${k}" type="checkbox" ${dx[k]?.tx?'checked':''} aria-label="${l} 약물치료"></td><td><input id="qy-${k}" type="number" inputmode="numeric" value="${esc(dx[k]?.yr||'')}" placeholder="년" aria-label="${l} 진단 연도"></td></tr>`).join('')}</tbody></table>
+  ${fld('기타 질환(암 포함)',qtx('q-dxEtc',p.dxEtc,'예: 갑상선질환, 통풍'))}${fld('수술·입원 이력',qtx('q-surgery',p.surgery,'예: 2015년 맹장수술'))}`,
+  `<p class="mute" style="margin:0">부모·형제자매 중 아래 질환을 앓았거나 그로 사망한 분이 있으면 체크하고 누구인지 적으세요.</p>
+  <table class="qt"><thead><tr><th>질환</th><th>있음</th><th>누구</th></tr></thead><tbody>${FAM.map(([k,l])=>`<tr><td>${l}</td><td><input id="qf-${k}" type="checkbox" ${fm[k]?.y?'checked':''} aria-label="가족 ${l}"></td><td><input id="qw-${k}" value="${esc(fm[k]?.who||'')}" placeholder="부, 모, 형제" aria-label="${l} 가족 관계"></td></tr>`).join('')}</tbody></table>
+  ${fld('기타 가족력',qtx('q-famEtc',p.famEtc,'예: 모 — 신장질환'))}${fld('B형간염 바이러스 보유자인가요?',qsel('q-hbv',['','아니오','예','모름'],p.hbv))}`,
+  `<h3 class="qh">흡연</h3>
+  ${fld('지금까지 평생 총 5갑(100개비) 이상의 일반담배를 피운 적이 있나요?',qsel('q-smoke',[['','선택'],['never','아니오'],['past','예, 지금은 끊었음'],['now','예, 현재도 흡연 중']],p.smoke))}
+  <div class="g3">${fld('흡연 기간(년)',qnum('q-smY',p.smY))}${fld('하루 평균(개비)',qnum('q-smN',p.smN))}${fld('끊은 지(년)',qnum('q-smQ',p.smQ))}</div>
+  ${fld('전자담배(액상형·궐련형) 사용',qsel('q-ecig',[['','선택'],['never','사용한 적 없음'],['past','과거 사용'],['now','현재 사용']],p.ecig))}
+  <h3 class="qh">음주</h3>
+  <div class="g2">${fld('일주일에 술 마시는 날(일)',qnum('q-drD',p.drD,'0~7'))}${fld('주로 마시는 술',qsel('q-drT',['','소주','맥주','막걸리','와인','양주','기타'],p.drT))}</div>
+  <div class="g2">${fld('한 번에 마시는 양',qnum('q-drA',p.drA))}${fld('단위',qsel('q-drU',[['잔','잔'],['병','병'],['캔','캔']],p.drU||'잔'))}</div>
+  ${fld('최근 1년간 한 번에 가장 많이 마신 양',qtx('q-drMax',p.drMax,'예: 소주 2병'))}`,
+  `<h3 class="qh">신체활동 (평소 1주일)</h3>
+  <p class="mute" style="margin:0">고강도: 숨이 많이 차는 활동(달리기, 등산, 빠른 자전거). 중강도: 숨이 조금 찬 활동(빠르게 걷기, 가벼운 자전거).</p>
+  <div class="g2">${fld('고강도 — 주 며칠',qnum('q-vD',p.vD))}${fld('고강도 — 하루 몇 분',qnum('q-vM',p.vM))}</div>
+  <div class="g2">${fld('중강도 — 주 며칠',qnum('q-mD',p.mD))}${fld('중강도 — 하루 몇 분',qnum('q-mM',p.mM))}</div>
+  ${fld('근력운동(팔굽혀펴기, 아령, 기구 등) — 주 며칠',qnum('q-sD',p.sD))}
+  <h3 class="qh">알레르기·병원</h3>
+  ${fld('약물 알레르기',qtx('q-alD',p.alD,'없으면 비워 두세요'))}${fld('음식 알레르기·못 먹는 음식',qtx('q-alF',p.alF,'예: 새우, 땅콩'))}${fld('다니는 병원·주치의',qtx('q-doc',p.doc,''))}`,
+  medSec()];
+  open(head('건강 문진표')+`<div class="qnav">${QS.map((t,i)=>`<button data-act="qgo" data-arg="${i}">${i+1}. ${t}</button>`).join('')}</div>`+sec.map((h,i)=>`<section class="qs" data-i="${i}" hidden><h3 class="qh">${i+1}. ${QS[i]}</h3>${h}</section>`).join('')+`<div class="row"><button data-act="qprev">이전</button><button data-act="qnext" class="pri">다음</button></div><div class="row"><button data-act="qsave">여기까지 저장</button></div>`);
+  qShow(step||0);
+}
+function qShow(i){S.qstep=i;document.querySelectorAll('.qs').forEach(s=>s.hidden=+s.dataset.i!==i);document.querySelectorAll('.qnav button').forEach((b,j)=>b.classList.toggle('on',j===i));
+  const pv=document.querySelector('[data-act=qprev]'),nx=document.querySelector('[data-act=qnext]');if(pv)pv.disabled=i===0;if(nx)nx.textContent=i===QS.length-1?'저장하고 완료':'다음';
+  const pn=document.querySelector('.panel');if(pn)pn.scrollTop=0;document.querySelector('.qnav .on')?.scrollIntoView({inline:'center',block:'nearest'})}
+function qSave(fin){
+  const v=id=>{const e=$('#'+id);return e?e.value.trim():''},c=id=>!!$('#'+id)?.checked;
+  const p={dob:v('q-dob'),sex:v('q-sex'),abo:v('q-abo'),rh:v('q-rh'),height:+v('q-height')||null,cal:(document.querySelector('input[name=q-cal]:checked')||{}).value||'solar',dx:{},fam:{},dxEtc:v('q-dxEtc'),surgery:v('q-surgery'),famEtc:v('q-famEtc'),hbv:v('q-hbv'),
+    smoke:v('q-smoke'),smY:v('q-smY'),smN:v('q-smN'),smQ:v('q-smQ'),ecig:v('q-ecig'),drD:v('q-drD'),drT:v('q-drT'),drA:v('q-drA'),drU:v('q-drU'),drMax:v('q-drMax'),
+    vD:v('q-vD'),vM:v('q-vM'),mD:v('q-mD'),mM:v('q-mM'),sD:v('q-sD'),alD:v('q-alD'),alF:v('q-alF'),doc:v('q-doc'),done:true,updated:today()};
+  for(const[k]of DIS)p.dx[k]={y:c('qd-'+k),tx:c('qt-'+k),yr:v('qy-'+k)};
+  for(const[k]of FAM)p.fam[k]={y:c('qf-'+k),who:v('qw-'+k)};
+  S.set.profile=p;S.set.meds=collectMeds();S.set.sex=p.sex||S.set.sex;if(p.height)S.set.height=p.height;
+  saveSet();if(fin){close();toast('문진표를 저장했어요. 계산과 조언에 반영돼요.',4000)}else toast('저장했어요');
+}
+function sMeds(){open(head('복용약 관리')+medSec()+`<div class="row"><button class="pri" data-act="savemeds">저장</button></div>`)}
+function firstRun(){if(GEM&&!S.set.gkey&&!S.gHint){S.gHint=1;toast('Gemini 버전이에요. 설정에서 Gemini API 키를 먼저 넣어 주세요.',5000)}if(!P().done&&!S.qShown&&$('#sheet').hidden){S.qShown=1;sQ(0);toast('처음 오셨네요. 건강 문진표부터 작성해 주세요.',4000)}}
+
+/* ---------- 안드로이드 앱(APK) 연동 ---------- */
+const NAT=window.Android||null;
+const natCb=new Map();let natSeq=0;
+window.hbNative=m=>{
+  if(m.t==='steps'){const f=natCb.get(m.id);natCb.delete(m.id);if(f)f(m)}
+  else if(m.t==='perm'){toast(m.ok?'헬스 커넥트가 연결됐어요':'걸음수 권한이 허용되지 않았어요',4000);render();natSync()}
+  else if(m.t==='resume'){render();natSync();tick()}
+  else if(m.t==='tts'){if(S.ttsRes){S.ttsRes();S.ttsRes=null}}
+};
+const hcSt=()=>NAT?NAT.hcStatus():'none';
+const hcOk=()=>hcSt()==='ok';
+const msAt=(d,t)=>new Date(`${d}T${t||'00:00'}:00`).getTime();
+function natSteps(a,b){return new Promise(res=>{if(!NAT)return res({error:'none'});const id='r'+(++natSeq);natCb.set(id,res);NAT.steps(id,String(Math.round(a)),String(Math.round(b)));setTimeout(()=>{if(natCb.has(id)){natCb.delete(id);res({error:'timeout'})}},15000)})}
+let natBusy=false;
+async function natSync(){
+  if(!hcOk()||natBusy)return;natBusy=true;
+  try{const td=today();for(const d of [addDays(td,-1),td]){if(closedOf(d))continue;
+    const r=await natSteps(msAt(d),d===td?Date.now():msAt(addDays(d,1)));
+    if(r.count>0){const o=S.items.get('steps-'+d);if(!o||+o.count!==r.count)await put({id:'steps-'+d,kind:'steps',count:r.count,date:d,time:d===td?nowT():'23:59',src:'hc'})}}}
+  finally{natBusy=false}
+}
+function natAlarms(){
+  if(!NAT)return;const L=[],r=RS(),a7=[0,1,2,3,4,5,6];
+  if(r.closeOn)L.push({days:a7,time:r.closeT,title:'한바디 하루 마감',text:'오늘 걸음수를 입력하고 하루를 마감하세요.',route:'ex'});
+  if(r.repOn)L.push({days:a7,time:r.repT,title:'한바디 리포트',text:'눌러서 마감된 결과와 조언을 들어 보세요.',route:''});
+  try{NAT.setAlarms(JSON.stringify(L))}catch(e){}
+}
+const b64=b=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.onerror=j;f.readAsDataURL(b)});
+async function gemini(prompt,o){
+  o=o||{};const key=(S.set.gkey||'').replace(/[\s"'“”‘’]/g,'');if(!key)throw new Error('설정에서 Gemini API 키를 넣어 주세요');
+  const parts=[];for(const b of (o.images||[]))parts.push({inline_data:{mime_type:b.type||'image/jpeg',data:await b64(b)}});parts.push({text:String(prompt)});
+  const call=m=>fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{temperature:0.2,maxOutputTokens:8192}})});
+  let r=await call(S.set.gmodel||'gemini-flash-latest');if(r.status===404)r=await call('gemini-2.5-flash');
+  if(r.status===400||r.status===401||r.status===403)throw new Error('Gemini 키를 확인해 주세요');
+  if(r.status===429)throw new Error('사용량이 많아요. 잠시 후 다시 시도해 주세요');
+  if(!r.ok)throw new Error('AI 오류 '+r.status);
+  const j=await r.json();return {text:((j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).map(p=>p.text||'').join('')};
+}
+const GEM=!NAT&&!(window.claude&&window.claude.use);
+const webTts={speak:t=>new Promise(res=>{const ss=window.speechSynthesis;if(!ss){toast('이 브라우저는 음성 읽기를 지원하지 않아요');return res()}ss.cancel();
+  const parts=String(t).match(/[^.!?。\n]+[.!?。]?/g)||[String(t)];const v=ss.getVoices().find(x=>/^ko/i.test(x.lang));let left=parts.length;
+  parts.forEach(p=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang='ko-KR';if(v)u.voice=v;u.rate=1;u.onend=u.onerror=()=>{if(--left<=0)res()};ss.speak(u)})}),stop:()=>{try{speechSynthesis.cancel()}catch(e){}}};
+if(GEM){S.sample=gemini;S.tts=webTts}
+if(NAT){S.sample=gemini;S.tts={speak:t=>new Promise(res=>{S.ttsRes=res;NAT.speak(String(t))}),stop:()=>{NAT.stopSpeak();if(S.ttsRes){S.ttsRes();S.ttsRes=null}}}}
+function natCard(){
+  if(!NAT)return '';const st=hcSt();
+  const msg={ok:'헬스 커넥트 연결됨 — 삼성헬스 걸음수를 자동으로 가져와요.',noperm:'헬스 커넥트 걸음수 권한이 필요해요.',update:'헬스 커넥트 업데이트가 필요해요.',unavailable:'이 폰에서 헬스 커넥트를 찾을 수 없어요.'}[st]||st;
+  return `<div class="ck"><div><b>헬스 커넥트</b><br><small class="${st==='ok'?'gd':'hi'}">${esc(msg)}</small></div>${st==='ok'?`<button data-act="natsync">새로고침</button>`:`<button class="pri" data-act="hcreq">연결</button>`}</div>`;
+}
+
+/* ---------- 하루 마감·리포트 ---------- */
+const closedOf=d=>S.items.get('close-'+d);
+const RS=()=>({closeOn:S.set.closeOn!==false&&!!S.set.closeT,closeT:S.set.closeT||'',repOn:!!S.set.repOn&&!!S.set.repT,repT:S.set.repT||''});
+const lastClosed=()=>all('close').map(i=>i.date).sort().at(-1)||null;
+function closeBanner(){
+  const td=today(),y=addDays(td,-1),r=RS();let h='';
+  if(!closedOf(y)&&hasData(y))h+=`<div class="swdue">어제(${esc(dlab(y))})가 아직 마감되지 않았어요. 어제 걸음수를 넣고 마감하세요.<button data-act="sclose" data-arg="${y}">어제 마감하기</button></div>`;
+  if(r.closeOn&&nowT()>=r.closeT&&!closedOf(td))h+=`<div class="swdue">마감 시간(${esc(r.closeT)})이에요. 오늘 걸음수를 넣고 하루를 마감하세요.<button data-act="sclose" data-arg="${td}">오늘 마감하기</button></div>`;
+  return h;
+}
+function closeCard(d){
+  const c=closedOf(d),st=S.items.get('steps-'+d);
+  return `<h2>하루 마감</h2><div class="card">${c?`<div class="ck"><div><b>마감 완료</b> <small>${esc(c.time||'')}</small><br><small>걸음수 ${fmt(st?st.count:c.steps)}보 · 수지 ${sgn(dayStats(d).net)} kcal</small></div><button data-act="sclose" data-arg="${d}">수정</button></div>`
+  :`<p style="margin:0">저녁에 삼성헬스의 ${d===today()?'오늘':'그날'} 걸음수를 입력하면 섭취·소모가 마감되고 리포트가 만들어져요.</p><div class="row"><button class="pri" data-act="sclose" data-arg="${d}">걸음수 입력하고 마감</button></div>`}</div>`;
+}
+function sClose(d){
+  const st=S.items.get('steps-'+d);
+  open(head(`${esc(dlab(d))} 마감`)+`<p class="mute" style="margin:0">삼성헬스의 ${d===today()?'오늘':'그날'} 걸음수를 숫자로 입력하거나, 걸음수 화면을 캡처해 올리면 자동으로 읽어요.</p>`+fileBtns('steps','캡처 찍기')+fld('걸음수',`<input id="f-steps" type="number" inputmode="numeric" value="${esc(st?st.count:'')}" data-d="${d}">`)+`<div id="cprev" class="prev"></div><div class="row"><button class="pri" data-act="closesave" data-arg="${d}">마감하기</button></div>`);
+  if(hcOk())natSteps(msAt(d),d===today()?Date.now():msAt(addDays(d,1))).then(r=>{const e=$('#f-steps');if(e&&!e.value&&r.count>0){e.value=r.count;cPrev(d)}});
+  cPrev(d);
+}
+function cPrev(d){const el=$('#cprev'),e=$('#f-steps');if(!el||!e)return;const s=dayStats(d,e.value===''?null:+e.value);
+  el.innerHTML=`섭취 <b style="color:var(--in)">${fmt(s.intake)}</b> · 소모 <b>${fmt(s.burn)}</b> kcal<br>수지 <b>${sgn(s.net)}</b> kcal <small>(걸음 ${fmt(s.stepK)} kcal 포함)</small>`}
+async function playRep(){
+  const d=lastClosed();if(!d)return toast('아직 마감된 날이 없어요');
+  S.set.played=today();saveSet();
+  const rep=S.items.get(`report-${d}-c`);if(rep)return say(rep.id);
+  await gen(d,'c',true);
+}
+
+/* ---------- 계산 ---------- */
+const all=k=>[...S.items.values()].filter(i=>i.kind===k);
+const inb=()=>all('inbody').sort((a,b)=>a.date<b.date?-1:1);
+function lastIb(d,f){const l=inb().filter(i=>i.date<=d&&i[f]>0);return l.at(-1)}
+function wSeries(){const m=new Map();for(const i of inb())if(i.weight>0)m.set(i.date,+i.weight);for(const i of all('weight'))if(i.value>0)m.set(i.date,+i.value);return [...m].sort((a,b)=>a[0]<b[0]?-1:1)}
+function weightAt(d){return wSeries().filter(x=>x[0]<=d).at(-1)?.[1]||+S.set.weight||70}
+function bmrAt(d){
+  const b=lastIb(d,'bmr');if(b)return {v:+b.bmr,src:'인바디 '+b.date};
+  const w=weightAt(d),h=+S.set.height||170,a=ageOf()||50;
+  return {v:10*w+6.25*h-5*a+(sexOf()==='F'?-161:5),src:'공식 추정'+(ageOf()?'':'(생년월일 미입력)')};
+}
+const stride=()=>(+S.set.height||170)*0.415/100;
+function walkK(i,w){const v=(+i.speed||0)*1000/60,g=(+i.grade||0)/100;const vo2=v>=134?0.2*v+0.9*v*g:0.1*v+1.8*v*g;return vo2*w*(+i.min||0)*5/1000}
+function ptK(i,bmr){return (i.items||[]).reduce((s,x)=>s+Math.max(0,(+x.met||0)-1)*bmr/1440*(+x.min||0),0)*(INT[i.int]||1)}
+function dayStats(d,ov){
+  const its=[...S.items.values()].filter(i=>i.date===d&&i.kind!=='report');
+  const w=weightAt(d),B=bmrAt(d),bmr=B.v,k=+S.set.k||1,st=stride();
+  let winSum=0,raw=0,carb=0,pro=0,fat=0,na=0,foodN=0,walk=0,pt=0,wSteps=0,steps=0,alc=false;
+  for(const i of its){
+    if(i.kind==='food'){foodN++;raw+=+i.kcal||0;carb+=+i.carb||0;pro+=+i.protein||0;fat+=+i.fat||0;na+=+i.sodium||0;if(/소주|맥주|막걸리|와인|양주|하이볼|위스키|술/.test(i.name||''))alc=true}
+    else if(i.kind==='walk'){walk+=walkK(i,w);wSteps+=(+i.speed||0)*1000/60*(+i.min||0)/st}
+    else if(i.kind==='pt')pt+=ptK(i,bmr);
+    else if(i.kind==='steps')steps=Math.max(steps,+i.count||0);
+    else if(i.kind==='stepwin')winSum+=+i.count||0;
+  }
+  steps=Math.max(steps,winSum);if(ov!=null)steps=ov;
+  const net=Math.max(0,steps-(S.set.carry?wSteps:0));
+  const stepK=net*0.0005*st*w;
+  const living=bmr*(+S.set.living||0)/100;
+  const burn=bmr+living+walk+pt+stepK,intake=raw*k;
+  return {its,w,bmr,bsrc:B.src,raw,intake,carb,pro,fat,na,foodN,walk,pt,steps,stepK,living,burn,net:intake-burn,alc};
+}
+const hasData=d=>[...S.items.values()].some(i=>i.date===d&&i.kind!=='report');
+
+function wReg(ws){const d0=ws[0][0],xs=ws.map(x=>dayDiff(d0,x[0])),ys=ws.map(x=>+x[1]),n=xs.length,mx=xs.reduce((a,b)=>a+b,0)/n,my=ys.reduce((a,b)=>a+b,0)/n;let sxy=0,sxx=0;for(let i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)**2}return sxx?sxy/sxx:0}
+function trackInfo(){
+  const td=today(),ws=wSeries().filter(x=>x[0]<=td&&dayDiff(x[0],td)<=21);
+  if(ws.length<2)return null;const d0=ws[0][0],d1=ws.at(-1)[0],D=dayDiff(d0,d1);if(D<3)return null;
+  const slope=wReg(ws);let n=0,si=0,sb=0,sn=0;
+  for(let i=0;i<D;i++){const s=dayStats(addDays(d0,i));if(s.foodN){n++;si+=s.raw;sb+=s.burn;sn+=s.net}}
+  return {d0,d1,D,pts:ws.length,slope,n,si,sb,actW:slope*7,predW:n?sn/n*7/7700:null};
+}
+function recalibW(force){
+  const td=today();if(!force&&(S.set.kDay===td||S.kTried===td))return null;S.kTried=td;
+  const t=trackInfo();
+  if(!t||t.pts<4)return '최근 21일 안에 체중을 4번 이상 입력하면 자동 보정을 시작해요.';
+  if(t.D<7)return '체중 기록 기간이 7일 이상 되면 자동 보정해요.';
+  if(t.n/t.D<0.7||!t.si)return `최근 ${t.D}일 중 음식 기록이 ${t.n}일이라 보정하지 않았어요 (70% 이상 필요).`;
+  const dE=t.slope*t.D*7700,kNew=clamp((dE*t.n/t.D+t.sb)/t.si,0.75,1.4),k=+((+S.set.k||1)*0.7+kNew*0.3).toFixed(3);
+  S.set.k=k;S.set.kDay=td;S.set.kHist=[...(S.set.kHist||[]),{key:`${t.d0}~${t.d1}`,m:'체중',kNew:+kNew.toFixed(3),k,n:t.n,D:t.D,dE:r0(dE)}].slice(-30);
+  saveSet();return `체중 추이로 보정계수를 ×${k}로 조정했어요.`;
+}
+function recalib(){
+  const ib=inb().filter(i=>i.weight>0);
+  if(ib.length<2)return '인바디 기록이 2회 이상 쌓이면 보정을 시작해요.';
+  const L=ib.at(-1);let E=null;
+  for(let i=ib.length-2;i>=0;i--)if(dayDiff(ib[i].date,L.date)>=5){E=ib[i];break}
+  if(!E)return '5일 이상 떨어진 인바디 2회가 필요해요.';
+  const key=E.date+'~'+L.date;
+  if((S.set.kHist||[]).some(h=>h.key===key))return `이미 반영된 구간이에요 (${key}).`;
+  const D=dayDiff(E.date,L.date);let n=0,si=0,sb=0;
+  for(let i=0;i<D;i++){const s=dayStats(addDays(E.date,i));if(s.foodN){n++;si+=s.raw;sb+=s.burn}}
+  if(n/D<0.7||!si)return `구간 ${key}에 음식 기록이 ${n}/${D}일뿐이라 보정하지 않았어요 (70% 이상 필요).`;
+  const dE=(L.bfm>0&&E.bfm>0)?9400*(L.bfm-E.bfm)+1800*((L.weight-L.bfm)-(E.weight-E.bfm)):7700*(L.weight-E.weight);
+  const kNew=clamp((dE*n/D+sb)/si,0.75,1.4);
+  const k=+((+S.set.k||1)*0.5+kNew*0.5).toFixed(3);
+  S.set.k=k;S.set.kHist=[...(S.set.kHist||[]),{key,m:'인바디',kNew:+kNew.toFixed(3),k,n,D,dE:r0(dE)}].slice(-30);
+  saveSet();
+  return `보정계수 ${k} 로 갱신 (구간 ${key}, 체내 에너지 변화 ${sgn(dE)} kcal).`;
+}
+
+function alerts(d,s){
+  const A=[];let cat='v';const a={push:x=>A.push([...x,cat])};
+  const bp=s.its.filter(i=>i.kind==='bp').sort((x,y)=>x.time<y.time?-1:1).at(-1);
+  if(bp){if(bp.sys>=180||bp.dia>=110)a.push(['hi',`혈압 ${bp.sys}/${bp.dia} — 매우 높아요. 5분 안정 후 다시 재고, 계속 높거나 두통·흉통이 있으면 바로 진료받으세요.`]);
+    else if(bp.sys>=bpT()[0]||bp.dia>=bpT()[1])a.push(['hi',`혈압 ${bp.sys}/${bp.dia} — 목표(${bpT().join('/')} 미만)보다 높아요. 국물·짠 음식과 음주를 줄이세요.`]);
+    else if(bp.sys<90)a.push(['hi',`혈압 ${bp.sys}/${bp.dia} — 낮아요. 어지러우면 앉아서 쉬고 의료진과 상의하세요.`]);
+    else a.push(['ok',`혈압 ${bp.sys}/${bp.dia} — 목표(${bpT().join('/')} 미만) 범위예요.`])}
+  for(const g of s.its.filter(i=>i.kind==='glu')){
+    if(g.type==='당화혈색소(%)'){a.push([g.value>=6.5?'hi':'ok',`당화혈색소 ${g.value}%`]);continue}
+    if(g.value<70)a.push(['hi',`혈당 ${g.value} — 저혈당이에요. 사탕·주스 등 당 15g을 먹고 15분 뒤 다시 재세요.`]);
+    else if(g.value>=300)a.push(['hi',`혈당 ${g.value} — 매우 높아요. 의료진에게 연락하세요.`]);
+    else if((g.type==='공복'||g.type==='식전')&&g.value>=130)a.push(['hi',`${g.type} 혈당 ${g.value} — 목표(80~130)보다 높아요.`]);
+    else if(g.type==='식후 2시간'&&g.value>=180)a.push(['hi',`식후 혈당 ${g.value} — 목표(180 미만)보다 높아요. 밥·면 양을 줄여 보세요.`]);
+    else a.push(['ok',`${g.type} 혈당 ${g.value} — 목표 범위예요.`])}
+  for(const l of s.its.filter(i=>i.kind==='lab')){
+    if(l.a1c)a.push([l.a1c>=7?'hi':'ok',`당화혈색소 ${l.a1c}% — ${l.a1c>=7?'일반 목표(7% 미만)보다 높아요. 주치의 목표와 비교하세요.':'일반 목표 범위예요.'}`]);
+    if(l.upcr)a.push([l.upcr>=150?'hi':'ok',`단백뇨(UPCR) ${l.upcr}mg/g — ${l.upcr>=150?'정상(150 미만)보다 높아요. 나트륨·혈압 관리가 특히 중요해요.':'정상 범위예요.'}`]);
+    if(l.uacr)a.push([l.uacr>=30?'hi':'ok',`알부민뇨(UACR) ${l.uacr}mg/g — ${l.uacr>=30?'정상(30 미만)보다 높아요.':'정상 범위예요.'}`]);
+    if(l.dip&&/\+/.test(l.dip))a.push(['hi',`요단백 ${l.dip} — 양성이에요. 다음 검사에서 추이를 확인하세요.`]);
+    if(l.egfr&&l.egfr<60)a.push(['hi',`eGFR ${l.egfr} — 신장 기능 저하 범위예요. 당뇨약 용량은 주치의와 확인하세요.`]);
+  }
+  cat='f';
+  if(s.alc&&medHas(/메트포르민|metformin|글루코파지|다이아벡스|자누메트|제미메트|직듀오|트라젠타듀오/i))a.push(['hi','메트포르민 성분 당뇨약 복용 중이에요. 과음은 젖산산증·저혈당 위험을 높이니 음주량을 줄이세요.']);
+  cat='e';
+  if((s.walk||s.pt)&&medHas(/인슐린|insulin|글리메피리드|아마릴|글리클라지드|디아미크롱|글리벤클라미드|다오닐/i))a.push(['hi','저혈당을 일으킬 수 있는 당뇨약을 복용 중이에요. 운동 전후 혈당을 확인하고 사탕을 챙기세요.']);
+  cat='f';
+  if(P().alF){const ks=P().alF.split(/[,·/\s]+/).filter(k=>k.length>=2);for(const f of s.its.filter(i=>i.kind==='food'))for(const k of ks)if((f.name||'').includes(k))a.push(['hi',`'${k}' 알레르기가 있는데 ${f.name}에 들어 있을 수 있어요.`])}
+  if(s.na>2000)a.push(['hi',`나트륨 ${fmt(s.na)}mg — 하루 권장(2,000mg)을 넘었어요.`]);
+  if(s.alc)a.push(['hi','음주가 기록됐어요. 혈압·혈당·중성지방에 부담이 되니 양과 횟수를 줄여 보세요.']);
+  const past=d<today()||nowT()>='20:00';
+  if(past&&s.foodN&&s.intake<s.bmr)a.push(['hi','섭취가 기초대사량보다 적어요. 너무 적게 먹으면 근손실·저혈당 위험이 있어요.']);
+  if(past&&s.net<-1000)a.push(['hi','적자가 1,000kcal를 넘었어요. 당뇨약 복용 중에는 하루 500~750kcal 적자가 안전해요.']);
+  return A;
+}
+
+/* ---------- 화면 ---------- */
+const IC={
+food:`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M29 3l10 19" stroke="#8d5a2b" stroke-width="3" stroke-linecap="round"/><path d="M35 4l6 17" stroke="#a86d36" stroke-width="3" stroke-linecap="round"/><ellipse cx="24" cy="23" rx="17" ry="6" fill="#fff" stroke="#e6e6e6"/><path d="M6 24h36c0 10-8 18-18 18S6 34 6 24z" fill="#f0a020"/><path d="M10 28h28" stroke="#ffd27a" stroke-width="2.5" stroke-linecap="round"/><rect x="17" y="41" width="14" height="4" rx="2" fill="#c77d0a"/></svg>`,
+ex:`<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="21" width="22" height="6" rx="3" fill="#90a4ae"/><rect x="6" y="11" width="8" height="26" rx="3" fill="#2a67dc"/><rect x="34" y="11" width="8" height="26" rx="3" fill="#2a67dc"/><rect x="2" y="16" width="5" height="16" rx="2" fill="#1a4fc0"/><rect x="41" y="16" width="5" height="16" rx="2" fill="#1a4fc0"/><rect x="8" y="13" width="2" height="11" rx="1" fill="#9cc0ff"/><rect x="36" y="13" width="2" height="11" rx="1" fill="#9cc0ff"/></svg>`,
+vit:`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43C8 32 3 24 3 16A10.5 10.5 0 0 1 24 12a10.5 10.5 0 0 1 21 4c0 8-5 16-21 27z" fill="#e5484d"/><path d="M14 9a6 6 0 0 0-6 5" stroke="#ff9a9d" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M7 25h9l3-6 5 12 3-6h14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+trend:`<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="6" width="40" height="36" rx="7" fill="#fff" stroke="#c3cdc7"/><rect x="10" y="28" width="6" height="9" rx="1.5" fill="#9ad3a8"/><rect x="21" y="22" width="6" height="15" rx="1.5" fill="#5cb87a"/><rect x="32" y="15" width="6" height="22" rx="1.5" fill="#1b8a4f"/><path d="M9 22l10-7 8 4 12-9" fill="none" stroke="#f0a020" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+report:`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 3h20l9 9v32H9z" fill="#fff" stroke="#c3cdc7"/><path d="M29 3v9h9" fill="#e6ede7" stroke="#c3cdc7"/><path d="M14 18h17M14 24h17M14 30h10" stroke="#1b8a4f" stroke-width="3" stroke-linecap="round"/><circle cx="35" cy="36" r="10" fill="#1b8a4f"/><path d="M30 34v4h2.5l3.5 3V31l-3.5 3z" fill="#fff"/><path d="M38.5 33a4.5 4.5 0 0 1 0 6" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`,
+profile:`<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="39" rx="5" fill="#8d6e63"/><rect x="11" y="11" width="26" height="31" rx="3" fill="#fff"/><rect x="17" y="3" width="14" height="9" rx="3" fill="#cfd8dc" stroke="#90a4ae"/><path d="M15 21l3 3 6-6M15 33l3 3 6-6" fill="none" stroke="#1b8a4f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 22h5M28 34h5" stroke="#90a4ae" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+meds:`<svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-40 22 21)"><rect x="5" y="14" width="34" height="15" rx="7.5" fill="#e5484d"/><path d="M22 14h9.5a7.5 7.5 0 0 1 0 15H22z" fill="#fff" stroke="#ddd"/><rect x="9" y="16.5" width="9" height="3" rx="1.5" fill="#ff9a9d"/></g><circle cx="36" cy="36" r="9" fill="#ffd166" stroke="#e9a01a" stroke-width="1.5"/><path d="M29.5 36h13" stroke="#e9a01a" stroke-width="2"/></svg>`,
+set:`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M21 3h6l1 6 5 2 5-4 4 4-4 5 2 5 6 1v6l-6 1-2 5 4 5-4 4-5-4-5 2-1 6h-6l-1-6-5-2-5 4-4-4 4-5-2-5-6-1v-6l6-1 2-5-4-5 4-4 5 4 5-2z" fill="#607d8b"/><circle cx="24" cy="24" r="9" fill="#eceff1"/><circle cx="24" cy="24" r="4.5" fill="#90a4ae"/></svg>`};
+const SCR={home:['',()=>vHome(),1],food:['식단',()=>vFood(),1],ex:['운동·걸음',()=>vEx(),1],vit:['건강 수치',()=>vVit(),1],trend:['추이',()=>vTrend(),0],report:['리포트',()=>vReport(),0],profile:['내 건강정보',()=>vProfile(),0],meds:['복용약',()=>vMeds(),0],set:['설정',()=>vSet(),0]};
+const MENU=[['food','식단','음식 사진·입력'],['ex','운동·걸음','걷기·PT·걸음수'],['vit','건강 수치','체중·혈압·혈당'],['trend','추이','그래프·보정'],['report','리포트','결과·음성'],['profile','내 건강정보','문진표'],['meds','복용약','약 관리'],['set','설정','목표·설명서']];
+function render(){
+  if(!SCR[S.tab])S.tab='home';
+  const [t,f,dn]=SCR[S.tab];
+  $('#back').hidden=S.tab==='home';
+  $('#ttl').innerHTML=S.tab==='home'?'한바디<span>·</span>HanBody':esc(t);
+  $('#dnav').hidden=!dn;$('#dlabel').textContent=dlab(S.day);
+  $('#main').innerHTML=f();
+  if(S.tab==='trend')drawW();
+  if(S.tab==='home')tick();
+  $('#stat').textContent=GEM?`Gemini 버전 · 이 폰(브라우저)에 저장 · Gemini ${S.set.gkey?'연결됨':'키 필요 — 설정에서 입력'} · v${VER}`:NAT?`안드로이드 앱 · 이 폰에 저장 · Gemini ${S.set.gkey?'연결':'키 필요'} · 헬스 커넥트 ${hcOk()?'연결':'미연결'} · v${VER}`:(S.db?'클라우드에 저장 중':'이 기기에만 임시 저장')+' · '+(S.sample?'AI 분석 사용 가능':'AI 분석 연결 대기')+` · v${VER}`;
+}
+function go(t){const h=t==='home'?'':t;if(location.hash.slice(1)===h){S.tab=t;render();scrollTo(0,0)}else location.hash=h}
+const alertHtml=l=>l.map(([c,t])=>`<div class="alert ${c==='ok'?'ok':''}">${esc(t)}</div>`).join('');
+function tlList(its,s){
+  return its.slice().sort((a,b)=>(a.time||'')<(b.time||'')?-1:1).map(i=>{
+    let t='',k='',c='';
+    if(i.kind==='food'){t=`${i.meal||'식사'} · ${i.name}`;k='+'+fmt(i.kcal*(+S.set.k||1));c='plus'}
+    else if(i.kind==='walk'){t=`걷기 ${i.min}분 · ${i.speed}km/h · 경사 ${i.grade||0}%`;k='−'+fmt(walkK(i,s.w));c='minus'}
+    else if(i.kind==='pt'){t=`PT · ${(i.items||[]).map(x=>x.name).join(', ')}`;k='−'+fmt(ptK(i,s.bmr));c='minus'}
+    else if(i.kind==='steps'){t=`하루 걸음수 ${fmt(i.count)}보`;k='−'+fmt(s.stepK);c='minus'}
+    else if(i.kind==='close'){t=`하루 마감 · 걸음수 ${fmt(i.steps)}보`}
+    else if(i.kind==='stepwin'){t=`걸음 측정 ${i.start}~${i.end} · ${fmt(i.count)}보`}
+    else if(i.kind==='inbody'){t=`인바디 · ${i.weight}kg · 체지방 ${i.pbf??'-'}% · 기초대사 ${i.bmr??'-'}`}
+    else if(i.kind==='bp'){t=`혈압 ${i.sys}/${i.dia}${i.pulse?' · 맥박 '+i.pulse:''}`}
+    else if(i.kind==='glu'){t=`${i.type} 혈당 ${i.value}${i.type==='당화혈색소(%)'?'%':' mg/dL'}`}
+    else if(i.kind==='weight'){t=`체중 ${i.value}kg`}
+    else if(i.kind==='lab'){t='정기검사 · '+labTxt(i)}
+    return `<li data-act="open" data-arg="${esc(i.id)}"><span class="t">${esc(i.time||'')}</span><span>${i.thumb&&i.thumb.startsWith('data:image/')?`<img src="${esc(i.thumb)}" alt="">`:''}${esc(t)}</span><span class="k ${c}">${esc(k)}</span></li>`}).join('');
+}
+const tlBox=(h,empty)=>h?`<ul class="tl">${h}</ul>`:`<p class="mute">${empty}</p>`;
+function badges(){
+  const td=today(),has=k=>all(k).some(i=>i.date===td),b={};
+  let v=0;if(!(has('weight')||has('inbody')))v++;if(!has('bp'))v++;b.vit=v;
+  if(!P().done)b.profile=1;
+  return b;
+}
+function vHome(){
+  const d=S.day,s=dayStats(d),tgt=Math.max(0,s.burn-(+S.set.deficit||0)),mx=Math.max(s.intake,s.burn,tgt,1)*1.06,fatg=s.net/7700*1000,bd=badges();
+  const rs=all('report').sort((a,b)=>a.date===b.date?b.ts-a.ts:(a.date<b.date?1:-1)),rd=d===today()?rs[0]:rs.find(r=>r.date===d);
+  return `<section class="hero">
+ <div class="lbl">${d===today()?'오늘':esc(dlab(d))} 칼로리 수지 (섭취 − 소모)</div>
+ <div class="big">${sgn(s.net)} kcal</div>
+ <div class="fatc">${s.foodN?`체지방 약 ${fmt(Math.abs(fatg))}g ${fatg<=0?'감소':'증가'} 예상`:'아직 음식 기록이 없어요'}</div>
+ <div class="bar"><span>섭취</span><div class="track"><i class="in" style="width:${s.intake/mx*100}%"></i><em style="left:${tgt/mx*100}%" title="목표 섭취"></em></div><b>${fmt(s.intake)}</b></div>
+ <div class="bar"><span>소모</span><div class="track"><i class="out" style="width:${s.burn/mx*100}%"></i></div><b>${fmt(s.burn)}</b></div>
+ <p class="sub">목표 섭취 ${fmt(tgt)} kcal (흰 세로선) · 남은 여유 ${sgn(tgt-s.intake)} kcal</p>
+</section>
+<nav class="hgrid" aria-label="메뉴">${MENU.map(([k,l,sub])=>`<button class="hmb" data-act="go" data-arg="${k}">${bd[k]?`<i class="bdg">${bd[k]}</i>`:''}${IC[k]}<b>${l}</b><small>${sub}</small></button>`).join('')}</nav>
+${closeBanner()}<div id="due" hidden></div>
+<h2>리포트</h2>
+${rd?repCard(rd):`<div class="card">아직 리포트가 없어요. 저녁에 걸음수를 입력해 하루를 마감하면 그날 결과 리포트가 만들어지고, 설정한 리포트 시간에 읽어 드려요.</div>`}
+<div class="row">${closedOf(today())?'':`<button class="pri" data-act="sclose" data-arg="${today()}">오늘 마감하기</button>`}${lastClosed()?`<button data-act="playrep">최근 마감 리포트 듣기</button>`:''}</div>`;
+}
+function vFood(){
+  const d=S.day,s=dayStats(d),tgt=Math.max(0,s.burn-(+S.set.deficit||0)),pc=tgt?Math.min(100,s.intake/tgt*100):0;
+  const f=s.its.filter(i=>i.kind==='food');
+  return `<div class="card"><div class="lbl2">섭취 / 목표</div><div class="kv2"><b>${fmt(s.intake)}</b> / ${fmt(tgt)} kcal</div>
+<div class="pbar"><i style="width:${pc}%;background:${s.intake>tgt?'var(--warn)':'linear-gradient(90deg,#f7c455,#e9a01a)'}"></i></div>
+<small>남은 여유 ${sgn(tgt-s.intake)} kcal${(+S.set.k||1)!==1?` · 인바디 보정 ×${S.set.k} 적용`:''}</small></div>
+<div class="macro"><div><small>탄수화물</small><b>${fmt(s.carb)}g</b></div><div><small>단백질</small><b>${fmt(s.pro)}g</b></div><div><small>지방</small><b>${fmt(s.fat)}g</b></div><div><small>나트륨</small><b class="${s.na>2000?'hi':''}">${fmt(s.na)}</b><small>/2,000mg</small></div></div>
+${alertHtml(alerts(d,s).filter(x=>x[2]==='f'))}
+<div class="big2"><button class="hot" data-act="s-food" data-arg="photo">${IC.food}<b>음식 사진</b><small>찍으면 칼로리 자동 계산</small></button><button data-act="s-food" data-arg="text"><b>글로 입력</b><small>음식 종류와 양, 칼로리 직접 입력</small></button></div>
+<h2>${d===today()?'오늘':'이 날'} 먹은 것</h2>${tlBox(tlList(f,s),'아직 음식 기록이 없어요. 간식·음료·술도 먹을 때마다 기록하세요.')}`;
+}
+function vEx(){
+  const d=S.day,s=dayStats(d),mx=Math.max(s.bmr,1);
+  const R=[['기초대사량',s.bmr,s.bsrc],['일상·소화',s.living,`기초대사의 ${S.set.living}%`],['걸음',s.stepK,`${fmt(s.steps)}보`],['아침 걷기',s.walk,''],['PT',s.pt,'']];
+  const ex=s.its.filter(i=>['walk','pt','steps','close'].includes(i.kind));
+  return `<div class="card"><div class="lbl2">${d===today()?'오늘':'이 날'} 총 소모</div><div class="kv2"><b>${fmt(s.burn)}</b> kcal</div>
+${R.map(([l,v,sub])=>`<div class="brow"><span>${l}<small>${esc(sub)}</small></span><i style="width:${v/mx*100}%"></i><b>${fmt(v)}</b></div>`).join('')}
+<small>체중 ${s.w}kg 기준 · 운동 소모는 운동하지 않았을 때 대비 추가 소모량</small></div>
+${alertHtml(alerts(d,s).filter(x=>x[2]==='e'))}
+<div class="big3"><button class="hot2" data-act="s-walk"><b>아침 걷기</b><small>시간·속도·경사</small></button><button class="hot2" data-act="s-pt"><b>PT 운동</b><small>종목·시간·강도</small></button><button class="hot2" data-act="sclose" data-arg="${d}"><b>하루 마감</b><small>걸음수 입력</small></button></div>
+${d===today()?closeBanner():''}${closeCard(d)}
+<h2>${d===today()?'오늘':'이 날'} 운동 기록</h2>${tlBox(tlList(ex,s),'아직 운동 기록이 없어요.')}`;
+}
+function vVit(){
+  const d=S.day,s=dayStats(d),td=today();
+  const lastOf=k=>all(k).filter(i=>i.date<=td).sort((a,b)=>(a.date+(a.time||''))<(b.date+(b.time||''))?1:-1)[0];
+  const w=wSeries().filter(x=>x[0]<=td).at(-1),bp=lastOf('bp'),gl=lastOf('glu'),ib=lastOf('inbody'),lb=lastOf('lab');
+  const v=s.its.filter(i=>['weight','bp','glu','inbody','lab'].includes(i.kind));
+  return `${d===today()?checklist():''}
+<div class="big4"><button class="hot2" data-act="s-daily"><b>체중·혈압</b><small>매일</small></button><button class="hot2" data-act="s-glu"><b>혈당</b><small>언제든 입력</small></button><button class="hot2" data-act="s-inbody"><b>인바디</b><small>언제든 입력</small></button><button class="hot2" data-act="s-lab"><b>당화혈색소·단백뇨</b><small>3개월</small></button></div>
+<h2>최근 수치</h2><div class="card pl">
+<span>체중</span><b>${w?`${w[1]}kg <small>${esc(w[0])}</small>`:'-'}</b>
+<span>혈압</span><b>${bp?`${bp.sys}/${bp.dia} <small>${esc(bp.date)} · 목표 ${bpT().join('/')} 미만</small>`:'-'}</b>
+<span>혈당</span><b>${gl?`${esc(gl.type)} ${gl.value} <small>${esc(gl.date)}</small>`:'-'}</b>
+<span>인바디</span><b>${ib?`체지방 ${ib.pbf??'-'}% · 골격근 ${ib.smm??'-'}kg · 허리 ${ib.waist??'-'}cm <small>${esc(ib.date)}</small>`:'-'}</b>
+<span>정기검사</span><b>${lb?`${esc(labTxt(lb))} <small>${esc(lb.date)}</small>`:'-'}</b></div>
+${alertHtml(alerts(d,s).filter(x=>x[2]==='v'))}
+<h2>${d===today()?'오늘':'이 날'} 입력한 수치</h2>${tlBox(tlList(v,s),'이 날 입력한 수치가 없어요.')}`;
+}
+function vProfile(){return `${profSum()}<div class="row"><button class="pri" data-act="sq">문진표 ${P().done?'수정':'작성'}</button></div><p class="mute" style="font-size:13px">국가건강검진 일반건강검진 문진표 형식이에요. 생년월일·성별·키는 기초대사량, 질환력은 혈압 목표, 알레르기는 음식 경고, 전체 내용은 리포트 조언에 쓰여요. 허리둘레는 인바디 결과에서 가져와요.</p>`}
+function vMeds(){
+  const m=S.set.meds||[],act=activeMeds(),stop=m.filter(x=>x.name&&!act.includes(x));
+  const li=x=>`<div class="ck"><div><b>${esc(x.name)}</b>${x.ingr?` <small>${esc(x.ingr)}</small>`:''}<br><small>${esc([x.freq,x.pur,x.start&&('시작 '+x.start),x.stop&&('중단 '+x.stop)].filter(Boolean).join(' · '))}</small></div></div>`;
+  return `<h2 style="margin-top:14px">복용 중인 약 (${act.length})</h2><div class="card" style="padding:4px 16px">${act.map(li).join('')||'<p class="mute">등록된 약이 없어요.</p>'}</div>
+<div class="row"><button class="pri" data-act="smeds">약 추가·수정 (처방전 사진 가능)</button></div>
+${stop.length?`<h2>중단한 약</h2><div class="card" style="padding:4px 16px">${stop.map(li).join('')}</div>`:''}
+<p class="mute" style="font-size:13px">약이 바뀌면 새 약을 추가하고, 끊은 약은 중단일을 넣어 주세요. 복용약은 리포트 조언과 약 관련 경고(음주·운동 시 주의)에 쓰여요.</p>`;
+}
+function labTxt(i){return [i.a1c&&`당화혈색소 ${i.a1c}%`,i.upcr&&`UPCR ${i.upcr}`,i.uacr&&`UACR ${i.uacr}`,i.dip&&`요단백 ${i.dip}`,i.hema&&`요잠혈 ${i.hema}`,i.egfr&&`eGFR ${i.egfr}`,i.cr&&`Cr ${i.cr}`].filter(Boolean).join(' · ')||'값 없음'}
+function checklist(){
+  const td=today(),has=k=>all(k).some(i=>i.date===td);
+  const in7=k=>new Set(all(k).filter(i=>{const x=dayDiff(i.date,td);return x>=0&&x<7}).map(i=>i.date)).size;
+  const lastL=all('lab').map(i=>i.date).filter(x=>x<=td).sort().at(-1),ld=lastL?dayDiff(lastL,td):null;
+  const R=[
+   ['체중','매일',has('weight')||has('inbody'),has('weight')||has('inbody')?'오늘 입력 완료':'아직 입력 전','s-daily'],
+   ['혈압','매일',has('bp'),has('bp')?'오늘 입력 완료':'아직 입력 전','s-daily'],
+   ['혈당','언제든 · 주 1~2회 권장',in7('glu')>0,`최근 7일 ${in7('glu')}회`,'s-glu'],
+   ['인바디','언제든 · 주 1~2회 권장',in7('inbody')>0,`최근 7일 ${in7('inbody')}회`,'s-inbody'],
+   ['당화혈색소·단백뇨','3개월',ld!=null&&ld<90,lastL?`마지막 ${lastL} (${ld}일 전)${ld>=83?' · 검사 시기예요':''}`:'기록 없음','s-lab']];
+  return `<h2 style="margin-top:14px">오늘 기록 현황</h2><div class="card" style="padding:4px 16px">${R.map(([n,f,ok,st,a])=>`<div class="ck"><div><b>${n}</b> <small>${f}</small><br><small class="${ok?'gd':''}">${esc(st)}</small></div><button data-act="${a}" class="${ok?'':'pri'}">${ok?'추가':'입력'}</button></div>`).join('')}</div>`;
+}
+function repCard(r){const sl={c:'마감 결과 리포트',am:'아침 리포트',pm:'저녁 리포트',m:'직접 요청한 리포트'}[r.slot]||'리포트';
+  return `<div class="rep"><b>${esc(dlab(r.date))} ${sl}</b>\n${esc(r.text)}<div class="rb"><button data-act="say" data-arg="${esc(r.id)}">음성으로 듣기</button><button data-act="hush">멈춤</button></div></div>`}
+
+function vTrend(){
+  const end=S.day,rows=[];let mx=1,sumN=0,nd=0;
+  for(let i=13;i>=0;i--){const d=addDays(end,-i),s=dayStats(d);if(!s.its.length)continue;rows.push([d,s]);mx=Math.max(mx,s.intake,s.burn);if(s.foodN&&i<7){sumN+=s.net;nd++}}
+  const avg=nd?sumN/nd:0;
+  const bars=rows.map(([d,s])=>`<div class="drow"><span>${d.slice(5).replace('-','/')}</span><span class="bb"><i style="width:${s.intake/mx*100}%;background:var(--in)"></i><i style="width:${s.burn/mx*100}%;background:var(--out)"></i></span><b class="${s.net>0?'hi':'gd'}" style="text-align:right">${sgn(s.net)}</b></div>`).join('');
+  const ib=inb().slice(-8).reverse().map(i=>`<tr><td>${esc(i.date.slice(2))}</td><td>${esc(i.weight??'')}</td><td>${esc(i.smm??'')}</td><td>${esc(i.bfm??'')}</td><td>${esc(i.pbf??'')}</td><td>${esc(i.bmr??'')}</td></tr>`).join('');
+  const vit=[...all('bp'),...all('glu')].sort((a,b)=>(a.date+a.time)<(b.date+b.time)?1:-1).slice(0,14).map(i=>`<tr><td>${esc(i.date.slice(5))} ${esc(i.time||'')}</td><td>${i.kind==='bp'?'혈압':esc(i.type)}</td><td>${i.kind==='bp'?esc(i.sys+'/'+i.dia):esc(i.value)}</td></tr>`).join('');
+  const kh=(S.set.kHist||[]).slice().reverse().slice(0,10).map(h=>`<li>${esc(h.key)} ${esc(h.m||'인바디')}: 측정값 ×${h.kNew} → 적용 ×${h.k} (기록 ${h.n}/${h.D}일)</li>`).join('');
+  return `<h2>최근 14일 섭취·소모</h2>
+<p class="mute" style="margin:0 0 6px">위 막대 섭취(주황) · 아래 막대 소모(청록) · 오른쪽 수지</p>
+${bars||'<p class="mute">기록이 쌓이면 여기에 나타나요.</p>'}
+<div class="card">최근 7일 평균 수지 <b class="kv ${avg>0?'hi':'gd'}">${sgn(avg)}</b> kcal/일<br><small>이 속도면 1주에 체지방 약 ${fmt(Math.abs(avg*7/7700*1000))}g ${avg<=0?'감소':'증가'}</small></div>
+<h2>체중 변화 (매일 체중 + 인바디)</h2>
+<svg id="wsvg" width="100%" height="190" role="img" aria-label="체중 변화 그래프"></svg>
+<h2>체성분 (인바디)</h2>
+<div class="scroll"><table><thead><tr><th>날짜</th><th>체중</th><th>골격근</th><th>체지방</th><th>체지방%</th><th>기초대사</th></tr></thead><tbody>${ib||'<tr><td colspan="6">인바디 기록 없음</td></tr>'}</tbody></table></div>
+<h2>섭취 칼로리 보정</h2>
+${(()=>{const t=trackInfo();return t?`<div class="card"><b>체중 추적 (최근 ${t.D}일, 체중 ${t.pts}회)</b><div class="pl" style="margin-top:8px"><span>실제 체중 변화</span><b class="${t.actW>0?'hi':'gd'}">주당 ${t.actW>0?'+':''}${t.actW.toFixed(2)}kg</b><span>칼로리로 예상</span><b>${t.predW==null?'음식 기록 부족':`주당 ${t.predW>0?'+':''}${t.predW.toFixed(2)}kg`}</b><span>음식 기록</span><b>${t.n}/${t.D}일</b></div><small>실제 변화가 예상보다 크게 늘면 사진 추정 칼로리가 실제보다 적다는 뜻이라 보정계수가 올라가요. 매일 마감할 때 자동으로 다시 계산해요.</small></div>`:''})()}
+<div class="card">현재 보정계수 <b class="kv">×${S.set.k||1}</b><br><small>매일 체중의 추세(최근 21일)와 인바디 체성분 변화를 기록된 칼로리 수지와 비교해, 사진·글로 추정한 음식 칼로리가 실제보다 적거나 많은 정도를 계산해 자동 반영해요. 1보다 크면 실제로 더 많이 드신 것으로 보정돼요.</small>
+<ul>${kh||'<li>아직 보정 이력이 없어요.</li>'}</ul><button data-act="recalib">지금 다시 계산</button></div>
+<h2>혈압·혈당 최근 기록</h2>
+<div class="scroll"><table><thead><tr><th>일시</th><th>종류</th><th>값</th></tr></thead><tbody>${vit||'<tr><td colspan="3">기록 없음</td></tr>'}</tbody></table></div>
+<h2>정기검사 (3개월)</h2>
+<div class="scroll"><table><thead><tr><th>날짜</th><th>당화혈색소</th><th>UPCR</th><th>UACR</th><th>요단백</th><th>eGFR</th></tr></thead><tbody>${all('lab').sort((a,b)=>a.date<b.date?1:-1).map(l=>`<tr><td>${esc(l.date)}</td><td class="${l.a1c>=7?'hi':''}">${esc(l.a1c??'')}</td><td class="${l.upcr>=150?'hi':''}">${esc(l.upcr??'')}</td><td class="${l.uacr>=30?'hi':''}">${esc(l.uacr??'')}</td><td>${esc(l.dip??'')}</td><td class="${l.egfr&&l.egfr<60?'hi':''}">${esc(l.egfr??'')}</td></tr>`).join('')||'<tr><td colspan="6">기록 없음</td></tr>'}</tbody></table></div>`;
+}
+function drawW(){
+  const svg=$('#wsvg');if(!svg)return;
+  const pts=wSeries().slice(-30).map(([date,weight])=>({date,weight:+weight}));const W=svg.clientWidth||320,H=190,p=34;
+  if(pts.length<2){svg.innerHTML=`<text x="8" y="90">체중을 2일 이상 입력하면 그래프가 그려져요.</text>`;return}
+  const d0=pts[0].date,d1=pts.at(-1).date,N=dayDiff(d0,d1),pr=[];let cum=0;
+  for(let i=0;i<=N;i++){const d=addDays(d0,i);pr.push([d,pts[0].weight+cum/7700]);const s=dayStats(d);if(s.foodN)cum+=s.net}
+  const vals=[...pts.map(i=>i.weight),...pr.map(x=>x[1])],lo=Math.min(...vals)-0.8,hi=Math.max(...vals)+0.8,sp=Math.max(1,N);
+  const X=d=>p+dayDiff(d0,d)/sp*(W-2*p),Y=v=>16+(hi-v)/(hi-lo)*(H-48);
+  const xy=pts.map(i=>[X(i.date),Y(i.weight)]),pxy=pr.map(x=>[X(x[0]),Y(x[1])]);
+  svg.innerHTML=`<polyline fill="none" stroke="var(--out)" stroke-width="2.5" stroke-dasharray="6 5" points="${pxy.map(a=>a.join(',')).join(' ')}"/>`+
+   `<polyline fill="none" stroke="var(--in)" stroke-width="3" points="${xy.map(a=>a.join(',')).join(' ')}"/>`+
+   xy.map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="4" fill="var(--in)"/>`).join('')+
+   `<text x="${xy[0][0]}" y="${xy[0][1]-8}" text-anchor="start">${pts[0].weight}kg</text>`+
+   `<text x="${xy.at(-1)[0]}" y="${xy.at(-1)[1]-8}" text-anchor="end" style="fill:var(--in);font-weight:700">실제 ${pts.at(-1).weight}kg</text>`+
+   `<text x="${pxy.at(-1)[0]}" y="${Math.max(pxy.at(-1)[1],xy.at(-1)[1])+22}" text-anchor="end" style="fill:var(--out);font-weight:700">칼로리 예상 ${pr.at(-1)[1].toFixed(1)}kg</text>`+
+   `<text x="${p}" y="${H-6}">${esc(d0.slice(5))}</text><text x="${W-p}" y="${H-6}" text-anchor="end">${esc(d1.slice(5))}</text>`;
+}
+new ResizeObserver(()=>{if(S.tab==='trend')drawW()}).observe(document.body);
+
+function vReport(){
+  const r=RS(),l=all('report').sort((a,b)=>a.date===b.date?b.ts-a.ts:(a.date<b.date?1:-1)).slice(0,20).map(repCard).join(''),lc=lastClosed();
+  const tf=(id,on,t,lab,sub)=>fld(lab,`<label style="display:flex;gap:8px;align-items:center"><input id="${id}On" type="checkbox" style="width:24px;min-height:24px" ${on?'checked':''} aria-label="${lab} 켜기"><input id="${id}T" type="time" value="${esc(t)}"></label><small>${sub}</small>`);
+  return `<h2>마감·리포트 시간 (직접 입력)</h2>
+<div class="card"><div class="g2">${tf('s-close',S.set.closeOn!==false,S.set.closeT||'','하루 마감 시간','이 시간부터 걸음수 입력·마감을 알려 줘요')}${tf('s-rep',!!S.set.repOn,S.set.repT||'','리포트 시간','가장 최근 마감된 결과를 읽어 줘요')}</div>
+<button class="pri" data-act="saverep" style="width:100%">시간 저장</button>
+<p class="mute" style="font-size:14px;margin:8px 0 0">예: 마감 21:30, 리포트 다음 날 아침 07:30 → 아침에 어제 마감 결과를 들어요. 마감할 때 리포트가 미리 만들어지고, 리포트 시간이 지나 앱을 열면 음성으로 읽어 줘요.</p></div>
+<div class="row">${lc?`<button class="pri" data-act="playrep">최근 마감 리포트 듣기 (${esc(lc.slice(5).replace('-','/'))})</button>`:''}${lc?`<button data-act="gen" data-arg="${lc}|c|1">다시 만들기</button>`:''}</div>
+<h2>지난 리포트</h2>${l||'<p class="mute">아직 리포트가 없어요. 하루를 마감하면 만들어져요.</p>'}`;
+}
+function vSet(){
+  const s=S.set,ck=b=>b?'checked':'';
+  return `<h2>체중 목표·계산 설정</h2>
+
+<div class="g2">${fld('기준 체중(인바디 전)',`<input id="s-weight" type="number" step="0.1" inputmode="decimal" value="${esc(s.weight)}">`)}${fld('목표 체중',`<input id="s-goal" type="number" step="0.1" inputmode="decimal" value="${esc(s.goal)}">`)}</div>
+<div class="g2">${fld('하루 목표 적자(kcal)',`<select id="s-deficit">${[300,500,750].map(v=>`<option ${+s.deficit===v?'selected':''}>${v}</option>`).join('')}</select>`)}${fld('일상·소화 소모(기초대사의 %)',`<input id="s-living" type="number" inputmode="numeric" value="${esc(s.living)}">`)}</div>
+<label class="f" style="display:flex;gap:10px;align-items:center"><input id="s-carry" type="checkbox" style="width:24px;min-height:24px" ${ck(s.carry)}><span style="margin:0">러닝머신 걸을 때도 폰을 지니고 있음 (걸음수 중복 제외)</span></label>
+${fld('건강 메모 (리포트 조언에 반영)',`<textarea id="s-health" rows="4" placeholder="예: 복용 중인 약, 진단받은 질환, 의료진에게 들은 주의사항">${esc(s.health)}</textarea>`)}
+<p class="mute">리포트 예약 시간은 리포트 탭에서 직접 입력해요.</p>
+<div class="row"><button class="pri" data-act="saveset">설정 저장</button></div>
+${GEM?`<h2>Gemini 설정</h2><div class="card">${fld('Gemini API 키 (사진 분석·리포트용)',`<input id="g-key" value="${esc(S.set.gkey||'')}" placeholder="AIza…로 시작" autocomplete="off">`)}${fld('모델(비워 두면 기본)',`<input id="g-model" value="${esc(S.set.gmodel||'')}" placeholder="gemini-flash-latest">`)}
+<p class="mute" style="font-size:13px">키는 aistudio.google.com 에서 구글 계정으로 무료로 받을 수 있어요(한골프 크롬판과 같은 방식). 키와 기록은 이 폰의 브라우저에만 저장돼요. 브라우저 데이터를 지우면 기록도 지워지니 가끔 백업을 복사해 두세요.</p>
+<div class="row"><button class="pri" data-act="savegem">저장</button></div></div>`:''}${NAT?`<h2>안드로이드 앱 설정</h2><div class="card">${fld('Gemini API 키 (사진 분석·리포트용)',`<input id="g-key" value="${esc(S.set.gkey||'')}" placeholder="AIza…로 시작" autocomplete="off">`)}${fld('모델(비워 두면 기본)',`<input id="g-model" value="${esc(S.set.gmodel||'')}" placeholder="gemini-flash-latest">`)}
+<p class="mute" style="font-size:13px">키는 aistudio.google.com 에서 무료로 받을 수 있어요(한골프와 같은 방식). 키는 이 폰에만 저장돼요.</p>
+<div class="row"><button class="pri" data-act="savegem">저장</button><button data-act="notif">알림 권한 허용</button></div>${natCard()}</div>`:''}
+<h2>데이터 백업·옮기기</h2><div class="card"><p class="mute" style="margin:0;font-size:14px">Claude 버전은 Claude 계정에, Gemini 버전은 이 폰의 브라우저에 따로 저장돼요. 한쪽에서 '백업 복사'를 누르고 다른 쪽에 붙여넣어 '가져오기'를 누르면 기록이 옮겨져요(이미 있는 기록은 건너뜀). 따로 보관할 때도 써요.</p>
+<div class="row"><button data-act="bkcopy">백업 복사</button></div><textarea id="bk-out" rows="2" readonly placeholder="백업 복사를 누르면 여기에 나타나요"></textarea>
+<textarea id="bk-in" rows="3" placeholder="다른 쪽에서 복사한 백업 글을 여기에 붙여넣으세요"></textarea><div class="row"><button class="pri" data-act="bkload">가져오기</button></div></div>
+<h2>안내</h2>
+<details><summary>사용 설명서</summary><ol>
+<li><b>두 가지 버전</b>: Claude 앱 링크로 열면 Claude 버전(Claude가 사진 분석·리포트, 기록은 Claude 계정에 저장), 크롬에서 hanbody.html 주소로 열면 Gemini 버전(설정에 Gemini 키 입력, 기록은 그 폰 브라우저에 저장)이에요. 기능과 화면은 같고, 기록은 설정 → 데이터 백업으로 서로 옮길 수 있어요.</li><li><b>화면 구성</b>: 홈에는 오늘 칼로리 수지, 아이콘 메뉴 8개, 최근 리포트가 있어요. 아이콘을 눌러 각 화면으로 들어가고, 왼쪽 위 '‹ 홈'이나 폰 뒤로가기로 돌아와요. 식단·운동·건강 수치 화면에서는 위쪽 ‹ › 로 날짜를 바꿀 수 있어요. 건강 수치 아이콘의 빨간 숫자는 오늘 아직 안 넣은 매일 항목(체중·혈압) 수예요.</li><li><b>처음 설정 — 건강 문진표</b>: 처음 열면 문진표가 자동으로 떠요(국가건강검진 문진표 형식, 6단계). 생년월일(양력·음력)·성별·혈액형·키, 진단받은 질환과 약물치료 여부, 가족력, 흡연·음주, 평소 신체활동, 알레르기, 복용 중인 약을 입력하세요. 중간에 '여기까지 저장'도 돼요. 나중에 설정 → 문진표 수정에서 고칠 수 있어요.</li><li><b>복용약 관리</b>: 설정 → 복용약 관리에서 처방전·약봉투 사진을 올리면 약 이름·복용법을 읽어요. 약이 바뀌면 새 약을 추가하고, 끊은 약은 중단일을 넣으세요.</li><li><b>문진표 활용</b>: 나이·성별·키로 기초대사량을 계산하고(인바디 전), 당뇨·콩팥병·심뇌혈관질환이 있으면 혈압 목표를 130/80으로 잡아요. 메트포르민 복용 중 음주, 저혈당 위험 약 복용 중 운동, 음식 알레르기는 경고로 알려 주고, 리포트 조언에도 모두 반영돼요.</li><li><b>체중 목표 설정</b>: 기준 체중, 목표 체중, 하루 목표 적자를 넣고 저장하세요.</li>
+<li><b>음식</b>: 먹기 전에 <b>음식 사진</b> → 카메라 또는 갤러리 → AI 분석. 음식별 칼로리가 나오면 실제로 먹은 비율(100/75/50/25%)을 고르고 저장. 사진이 어려우면 <b>글로 입력</b>("김밥 한 줄, 라면 반 개, 소주 3잔")하거나 칼로리를 직접 넣을 수 있어요. 간식·음료·술도 먹을 때마다 + 기록으로 바로 넣으세요.</li>
+<li><b>아침 걷기</b>: 시간(분)·속도(km/h)·경사(%)를 넣으면 최신 인바디 체중으로 소모량을 계산해요.</li>
+<li><b>PT</b>: 종목·시간·MET을 줄마다 넣거나, 운동 내용을 글로 쓰고 "AI로 종목 나누기"를 누르세요. 강도(가볍게/보통/힘들게)도 반영돼요.</li>
+<li><b>하루 마감</b>: 매일 저녁 마감 시간(리포트 화면에서 직접 입력)이 되면 '오늘 마감하기' 알림이 떠요. 삼성헬스의 오늘 걸음수를 숫자로 넣거나 걸음수 화면 캡처를 올리면(자동 판독) 그날 섭취·소모가 마감되고 결과 리포트가 미리 만들어져요. 마감을 놓친 날은 다음 날 '어제 마감하기'로, 마감한 날도 '수정'으로 고칠 수 있어요.</li><li><b>체중 추적·칼로리 보정</b>: 음식 사진 분석 결과는 모두 저장되고, 매일 마감할 때 최근 21일 체중 추세와 칼로리 수지를 비교해 음식 칼로리 보정계수를 자동으로 조정해요(체중 4회 이상·7일 이상·음식 기록 70% 이상일 때). 인바디를 올리면 체지방·제지방 변화로도 보정해요. 추이 화면에서 실제 체중(주황)과 칼로리로 예상한 체중(청록 점선)을 비교할 수 있어요.</li>
+<li><b>인바디</b>: 결과지 사진을 올리면 체중·골격근·체지방·기초대사량을 읽어요. 값 확인 후 저장하면 소모 계산과 섭취 보정에 바로 반영돼요. 측정은 매번 같은 조건(아침 공복·화장실 후)이 정확해요.</li>
+<li><b>측정 주기</b>: 체중·혈압은 매일(<b>체중·혈압</b> 버튼 하나로 함께 입력), 혈당·인바디는 주 1~2회 권장이지만 언제든 몇 번이든 입력할 수 있고, 당화혈색소·단백뇨는 3개월마다 <b>정기검사</b>에 입력해요. 오늘 화면 맨 위 <b>기록 현황</b>에서 빠진 항목을 바로 알 수 있어요. 정기검사는 마지막 검사 후 83일이 지나면 검사 시기라고 알려 줘요.</li>
+<li><b>혈압·혈당</b>: 측정기 화면 사진 또는 숫자 입력. 위험 범위면 오늘 화면에 경고가 떠요.</li>
+<li><b>정기검사</b>: 병원 검사 결과지 사진을 올리면 당화혈색소, 단백뇨(UPCR), 알부민뇨(UACR), 요단백·요잠혈, eGFR, 크레아티닌을 읽어요. 추이 탭에서 회차별로 비교돼요.</li>
+<li><b>리포트</b>: 리포트 화면에서 리포트 시간을 직접 입력하고 켜 두세요. 그 시간이 지나 앱을 열면 가장 최근에 마감된 날의 결과와 조언을 음성으로 읽어 줘요(하루 한 번). '최근 마감 리포트 듣기'로 언제든 다시 들을 수 있어요.</li>
+<li>날짜 옆 ‹ › 로 지난 날 기록을 보고 추가할 수 있어요. 기록을 누르면 수정·삭제할 수 있어요.</li></ol></details>
+<details><summary>지인에게 나눠 주기 · 홈 화면에 앱 만들기</summary>
+<h3 class="qh">어떤 버전을 쓸까요</h3><ul>
+<li><b>Claude 버전</b>: Claude 계정(무료 가능)이 있는 분. 키 입력 없이 Claude가 사진 분석·리포트를 해요. 사용량은 각자 Claude 계정에서 차감돼요.</li>
+<li><b>Gemini 버전</b>: Claude 계정이 없는 분. 구글 계정으로 무료 Gemini 키를 한 번 받아 넣으면 돼요. 아이폰도 쓸 수 있어요.</li>
+<li>어느 버전이든 기록은 <b>각자의 폰에 따로 저장</b>되고, 나눠 준 사람을 포함해 다른 사람은 볼 수 없어요. 처음 열면 각자 건강 문진표부터 작성해요.</li></ul>
+<h3 class="qh">나눠 주는 사람(관리자)</h3><ol>
+<li><b>Claude 버전</b>: Claude 앱에서 한바디를 열고 공유 메뉴에서 공개 범위를 <b>'링크가 있는 모든 사용자'</b>로 바꾼 뒤 링크를 복사해 카톡으로 보내요.</li>
+<li><b>Gemini 버전</b>: hanbody.html 파일을 GitHub 저장소에 올리고(한골프 golf.html과 같은 방법), 크롬 주소(예: https://아이디.github.io/저장소/hanbody.html)를 카톡으로 보내요.</li>
+<li>앱을 고치면 Claude 버전은 같은 링크에 바로 반영되고, Gemini 버전은 새 hanbody.html을 같은 이름으로 다시 올리면 돼요. 받은 사람은 그대로 쓰면 돼요.</li></ol>
+<h3 class="qh">받는 사람 — 안드로이드</h3><ol>
+<li>카톡에서 받은 링크를 바로 쓰지 말고, 링크를 연 뒤 오른쪽 위 <b>⋮ → 다른 브라우저로 열기 → Chrome</b>을 눌러요. (카톡 안에서 쓰면 기록이 따로 저장되거나 지워질 수 있어요.)</li>
+<li>Claude 버전: 크롬에서 Claude 계정으로 로그인해요. Gemini 버전: aistudio.google.com 에 구글 계정으로 들어가 <b>Get API key → Create API key</b>로 키를 만들고 복사한 뒤, 한바디 <b>설정 → Gemini 설정</b>에 붙여넣고 저장해요.</li>
+<li>크롬 오른쪽 위 <b>⋮ → 홈 화면에 추가</b>(또는 '앱 설치') → <b>추가</b>를 누르면 바탕화면에 한바디 아이콘이 생겨요. 삼성 인터넷은 <b>≡ → 현재 페이지 추가 → 홈 화면</b>이에요.</li>
+<li>이후에는 바탕화면 아이콘만 누르면 돼요.</li></ol>
+<h3 class="qh">받는 사람 — 아이폰</h3><ol>
+<li>카톡 링크를 <b>Safari로 열기</b>(오른쪽 아래 나침반 아이콘).</li>
+<li>아래 가운데 <b>공유 버튼(네모에 위쪽 화살표) → 홈 화면에 추가 → 추가</b>.</li>
+<li>Gemini 버전은 위와 같이 키를 넣어요.</li></ol>
+<h3 class="qh">꼭 알려 주세요</h3><ul>
+<li>폰을 바꾸거나 브라우저 데이터를 지우기 전에 <b>설정 → 데이터 백업 → 백업 복사</b>로 기록을 보관해 두세요(메모장이나 나에게 카톡으로 저장).</li>
+<li>Gemini 키는 개인 열쇠라 다른 사람과 공유하지 마세요.</li>
+<li>이 앱의 계산과 조언은 참고용이며 진료를 대신하지 않아요.</li></ul></details>
+<details><summary>요구사항 정리서</summary><table><thead><tr><th>요구사항</th><th>상태</th></tr></thead><tbody>
+${REQ.map(([a,b])=>`<tr><td style="text-align:left">${a}</td><td>${b}</td></tr>`).join('')}</tbody></table></details>
+<details><summary>계산 방법</summary><ul>
+<li>체중은 가장 최근의 매일 체중 또는 인바디 체중을 써요.</li><li>하루 소모 = 기초대사량(최신 인바디, 없으면 문진표의 생년월일·성별·키로 Mifflin 공식) + 일상·소화(기초대사 × ${esc(s.living)}%) + 걸음 + 걷기 + PT</li>
+<li>걷기: ACSM 보행 공식 — 산소소비 = 0.1×속도(m/분) + 1.8×속도×경사, × 체중 × 시간 × 5kcal/L (안정 시 소모 제외한 순소모). 8km/h 이상은 달리기 공식.</li>
+<li>PT: (MET − 1) × 인바디 기초대사량 ÷ 1440 × 분 × 강도. 기초대사량을 직접 써서 개인 체성분에 맞춤.</li>
+<li>걸음: 보폭(키×0.415) × 걸음수 × 체중 × 0.0005. 러닝머신 걸음은 중복 제외.</li>
+<li>보정: 두 인바디 사이 체지방 1kg=9,400kcal, 제지방 1kg=1,800kcal로 실제 에너지 변화를 구하고, 기록된 섭취와 비교해 보정계수를 구한 뒤 기존 값과 반씩 섞어 반영(0.75~1.4 범위).</li></ul></details>
+<details><summary>업데이트 내역</summary><ul><li>v2.0 (2026-12-13) 지인 배포 지원: 설정 → 안내에 '지인에게 나눠 주기 · 홈 화면에 앱 만들기' 추가, 바탕화면 아이콘 추가, 기본 키·체중 값 제거(각자 문진표·체중으로 시작).</li><li>v1.9 (2026-12-13) Gemini 버전 추가: 같은 파일을 크롬(GitHub Pages 등)에서 열면 Gemini 키로 사진 분석·리포트, 폰 브라우저 음성으로 읽기, 브라우저 저장. 저장 공간이 차면 오래된 사진 미리보기 자동 정리.</li><li>v1.8 (2026-12-13) Claude 버전으로 일원화(안드로이드 APK판 중단). 매일 체중 추세로 음식 칼로리 보정계수 자동 조정(마감 때마다), 추이 화면에 실제 체중과 칼로리 예상 체중 비교 그래프·주당 변화 추가. 마감 화면에서 삼성헬스 걸음수 캡처 자동 판독. 인바디는 하루 여러 번도 입력 가능.</li><li>v1.7 (2026-12-12) 하루 마감 방식으로 변경: 저녁 마감 시간에 그날 걸음수를 직접 입력해 섭취·소모를 마감하고, 마감 때 리포트를 만들어 두었다가 설정한 리포트 시간에 가장 최근 마감 결과를 읽어 줌. 걸음 측정 시작·종료 버튼과 요일별 걸음 예약은 삭제.</li><li>v1.6 (2026-12-12) 안드로이드 앱(APK)판 추가: 헬스 커넥트로 삼성헬스 걸음수 자동 가져오기(하루 걸음수, 예약 구간, 측정 시작·종료), 예약 시간 폰 알림(걸음 측정·리포트), 휴대폰 음성, Gemini 키로 사진 분석·리포트. 두 판 사이 데이터 백업·가져오기 추가.</li><li>v1.5 (2026-12-12) 걸음 측정 추가: 지금 측정 시작/종료 버튼, 알람처럼 요일(월~일)·시작/종료 시간 예약(여러 개), 예약별·전체 켜기/끄기. 시작·종료 때 삼성헬스 걸음수 캡처의 차이로 그 시간 걸음수 계산.</li><li>v1.4 (2026-12-12) 홈 화면을 오늘 칼로리 수지·리포트와 아이콘 메뉴로 재구성(식단, 운동·걸음, 건강 수치, 추이, 리포트, 내 건강정보, 복용약, 설정). 음식·운동·건강 수치 화면 분리. 생년월일 양력·음력 선택. 허리둘레는 문진표에서 빼고 인바디 결과에서 참조(인바디에 허리둘레·복부지방률 추가).</li><li>v1.3 (2026-12-12) 건강 문진표 추가(국가건강검진 문진표 형식: 생년월일·성별·혈액형·키·허리둘레, 질환력·약물치료, 가족력, B형간염, 흡연·전자담배, 음주, 신체활동, 알레르기) — 처음 실행 시 자동으로 열림. 복용약 관리(처방전 사진 판독, 중단일 기록). 나이·성별·키를 기초대사량에, 질환력으로 혈압 목표(130/80 또는 140/90), 복용약·알레르기 경고, 리포트 맞춤 조언에 반영.</li><li>v1.2 (2026-12-12) 디자인·색감을 한골프와 같은 초록 그라데이션·금색 라인·둥근 카드 스타일로 변경.</li><li>v1.1 (2026-12-12) 리포트 예약 시간 직접 입력(리포트 탭), 매일 체중·혈압 함께 입력, 정기검사(당화혈색소·단백뇨 등 3개월) 입력·사진 판독, 오늘 화면 기록 현황(측정 주기 알림), 매일 체중 그래프.</li><li>v1.0 (2026-12-12) 최초 버전: 칼로리 입·출력, 음식 사진·글 분석, 걷기·PT·걸음수, 인바디 판독·보정, 혈압·혈당, 예약 음성 리포트.</li></ul></details>
+<p class="mute" style="font-size:13px">이 앱의 계산과 조언은 참고용이며 진료를 대신하지 않아요. 약 복용·식이 제한은 주치의 지시를 따르세요.</p>`;
+}
+const REQ=[['하루 칼로리 섭취·소모 계산','구현'],['음식 사진으로 칼로리 자동 계산','구현'],['사진이 어려울 때 음식·양 수기 입력','구현(+칼로리 직접 입력)'],['식사 외 모든 음식 실시간 입력','구현'],['주 1~2회 인바디 사진으로 계산 보정','구현(+매일 체중 추세 보정)'],['기초대사량 기반 운동 소모 계산','구현'],['걷기 시간·속도·경사 + 체중 반영','구현'],['PT 종목·시간 입력 → 칼로리','구현(+AI 종목 분리)'],['폰 센서 만보기 상시 측정','대체: 링크 앱은 센서 접근 불가 → 삼성헬스 캡처/수기'],['설정 시간 음성·리포트 안내와 조언','구현(앱을 열 때 실행)'],['리포트 예약 시간 직접 입력','구현(리포트 탭)'],['혈압·혈당 사진/수기 입력 → 조언 반영','구현'],['체중·혈압 매일 입력','구현(함께 입력)'],['혈당·인바디 주 1~2회 입력','구현(기록 현황 알림)'],['당화혈색소·단백뇨 3개월 주기 입력','구현(정기검사·결과지 판독)'],['디자인·색감 한골프와 통일','구현'],['초기 기본값 문진표(생년월일·성별·혈액형·가족력 등, 건강검진 문진표 활용)','구현(첫 실행 시 자동, 설정에서 수정)'],['복용약 입력·수시 업데이트','구현(처방전 사진 판독, 중단일 기록)'],['문진표·복용약을 계산·조언에 활용','구현(기초대사량, 혈압 목표, 약·알레르기 경고, 리포트)'],['허리둘레는 인바디 결과로 참조','구현'],['생년월일 양력·음력 선택','구현(음력은 나이 계산 시 약 한 달 보정)'],['음식 / 하루 1회 이하 수치 / 운동·걸음 화면 분리','구현(식단·건강 수치·운동·걸음)'],['홈 화면 = 리포트 결과 + 아이콘 메뉴 (한골프 방식)','구현'],['걸음 측정 버튼·요일 예약','삭제(하루 마감 방식으로 변경)'],['매일 저녁 걸음수 직접 입력으로 하루 마감','구현(마감 시간 직접 입력)'],['리포트: 설정 시간에 최근 마감 결과 읽기','구현'],['삼성헬스 걸음수','매일 마감 때 수기 입력 또는 캡처 판독'],['안드로이드 APK판','중단'],['Gemini 버전','구현(같은 파일을 크롬에서 열면 Gemini 모드)'],['지인 배포·바탕화면 설치 안내','구현(설정 → 안내, 앱 아이콘)'],['데이터 백업·가져오기','구현'],['음식 사진 분석 결과 저장·체중 추적으로 칼로리 보정','구현(매일 자동, 인바디로도 보정)'],['인바디·혈당 언제든 입력','구현']];
+const fld=(l,h)=>`<label class="f"><span>${l}</span>${h}</label>`;
+
+/* ---------- 입력 시트 ---------- */
+function open(h){$('#sbody').innerHTML=h;$('#sheet').hidden=false;document.body.style.overflow='hidden'}
+function close(){$('#sheet').hidden=true;document.body.style.overflow='';S.pend=null}
+const head=t=>`<div class="ph"><h3>${t}</h3><button data-act="close">닫기</button></div>`;
+const dt=(d,t)=>`<div class="g2">${fld('날짜',`<input id="f-date" type="date" value="${esc(d||S.day)}">`)}${fld('시간',`<input id="f-time" type="time" value="${esc(t||nowT())}">`)}</div>`;
+const fileBtns=(ocr,lab)=>`<div class="row"><label class="filebtn">카메라로 ${lab}<input type="file" accept="image/*" capture="environment" data-ocr="${ocr}"></label><label class="filebtn">갤러리에서 고르기<input type="file" accept="image/*" data-ocr="${ocr}"></label></div><div id="ocrst" class="mute"></div>`;
+function mealOf(t){return t<'10:30'?'아침':t<'15:00'?'점심':t<'17:00'?'간식':t<'21:00'?'저녁':'야식'}
+const mealSel=v=>fld('구분',`<select id="f-meal">${['아침','점심','저녁','간식','음료·술','야식'].map(m=>`<option ${m===v?'selected':''}>${m}</option>`).join('')}</select>`);
+
+function sFood(mode){
+  S.pend={mode,items:null,thumb:null,blob:null};
+  open(head(mode==='photo'?'음식 사진으로 기록':'음식 글로 기록')+dt()+mealSel(mealOf(nowT()))+
+   (mode==='photo'?fileBtns('food','찍기')+`<div id="fprev"></div>`+fld('참고 메모(선택)',`<input id="f-memo" placeholder="예: 밥은 반 공기만, 국물 안 먹음">`)
+   :fld('먹은 음식과 양',`<textarea id="f-text" rows="3" placeholder="예: 김밥 한 줄, 라면 반 개, 소주 3잔"></textarea>`))+
+   `<div class="row"><button class="pri" data-act="anafood">AI로 칼로리 계산</button></div>
+   <div id="fres"></div>
+   <details><summary>칼로리를 직접 입력</summary><div class="g2">${fld('음식',`<input id="f-mname" placeholder="예: 바나나 1개">`)}${fld('kcal',`<input id="f-mkcal" type="number" inputmode="numeric">`)}</div><button data-act="savemanual">직접 입력 저장</button></details>`);
+}
+function foodRows(items){
+  const rows=items.map((it,i)=>`<div class="frow"><div><b>${esc(it.name)}</b><small>${esc(it.amount||'')}</small></div><select id="fr${i}" aria-label="먹은 비율">${[1,.75,.5,.25,0].map(v=>`<option value="${v}" ${v==(it.ratio??1)?'selected':''}>${v?r0(v*100)+'% 먹음':'안 먹음'}</option>`).join('')}</select><input id="fk${i}" type="number" inputmode="numeric" value="${r0(it.kcal)}" aria-label="${esc(it.name)} kcal"></div>`).join('');
+  return `<p class="mute" style="margin:10px 0 0">오른쪽 칸은 1인분 전체 kcal (수정 가능)</p>${rows}`;
+}
+function collectFood(items){
+  const out=items.map((it,i)=>{const r=+$('#fr'+i).value,k=+$('#fk'+i).value||0,f=it.kcal?k/it.kcal:1;return {...it,kcal:k,carb:(+it.carb||0)*f,protein:(+it.protein||0)*f,fat:(+it.fat||0)*f,sodium:(+it.sodium||0)*f,ratio:r}});
+  const sum=f=>out.reduce((s,x)=>s+(+x[f]||0)*x.ratio,0);
+  return {items:out,kcal:sum('kcal'),carb:sum('carb'),protein:sum('protein'),fat:sum('fat'),sodium:sum('sodium'),name:out.filter(x=>x.ratio>0).map(x=>x.name).join('·')||out.map(x=>x.name).join('·')};
+}
+async function anaFood(){
+  const p=S.pend;if(!p)return;
+  if(p.mode==='photo'&&!p.blob)return toast('먼저 사진을 찍거나 골라 주세요');
+  const txt=p.mode==='text'?($('#f-text').value||'').trim():'';
+  if(p.mode==='text'&&!txt)return toast('먹은 음식과 양을 적어 주세요');
+  const memo=p.mode==='photo'?($('#f-memo').value||''):'';
+  $('#fres').innerHTML='<p><span class="spin"></span>분석 중… (10~20초)</p>';
+  try{
+    const j=await ask(`너는 한국 음식 영양 분석가다. ${p.mode==='photo'?'사진 속 음식':'아래에 적힌 음식'}을 음식별로 나눠, 보이는(또는 적힌) 양 기준 1인이 먹는 분량의 칼로리와 영양소를 추정하라. 한국 식당·가정식의 일반 분량을 쓰고, 국·찌개·라면은 국물까지 다 먹는 기준으로 나트륨을 계산하라. 술은 잔 수로 계산(소주 1잔 50ml≈64kcal, 맥주 500cc≈185kcal).${txt?`\n적힌 내용: ${txt}`:''}${memo?`\n사용자 메모: ${memo}`:''}${P().alF?`\n사용자 음식 알레르기: ${P().alF} — 의심되면 note에 경고`:''}\nJSON만 출력: {"items":[{"name":"음식명","amount":"추정 양(예: 1공기 210g)","kcal":정수,"carb":탄수화물g,"protein":단백질g,"fat":지방g,"sodium":나트륨mg}],"note":"혈당·혈압 관점 한 줄 조언"}`,p.blob?[p.blob]:null);
+    if(!j||!Array.isArray(j.items)||!j.items.length)throw new Error('음식을 찾지 못했어요');
+    p.items=j.items.map(x=>({...x,ratio:1}));
+    $('#fres').innerHTML=foodRows(p.items)+(j.note?`<div class="prev">${esc(j.note)}</div>`:'')+`<div class="row"><button class="pri" data-act="savefood">이대로 저장</button></div>`;
+  }catch(e){$('#fres').innerHTML=`<div class="alert">분석 실패: ${esc(e.message||e.code||e)} — 다시 시도하거나 칼로리를 직접 입력하세요.</div>`}
+}
+function saveFood(){
+  const p=S.pend;if(!p||!p.items)return;
+  const c=collectFood(p.items);
+  const base=p.edit?{...S.items.get(p.edit)}:{kind:'food',src:p.mode,thumb:p.thumb||null};
+  put({...base,...c,date:$('#f-date').value||S.day,time:$('#f-time').value||nowT(),meal:$('#f-meal').value});
+  close();toast(`저장: ${fmt(c.kcal)} kcal`);
+}
+function saveManual(){
+  const n=($('#f-mname').value||'').trim(),k=+$('#f-mkcal').value;
+  if(!n||!k)return toast('음식과 kcal를 넣어 주세요');
+  put({kind:'food',src:'manual',name:n,kcal:k,items:[{name:n,kcal:k,ratio:1}],date:$('#f-date').value,time:$('#f-time').value,meal:$('#f-meal').value});close();toast('저장했어요');
+}
+
+function sWalk(it){
+  const w=weightAt(S.day);
+  open(head('걷기 기록')+dt(it?.date,it?.time||'07:00')+`<div class="g3">${fld('시간(분)',`<input id="f-min" type="number" inputmode="numeric" value="${esc(it?.min??40)}">`)}${fld('속도(km/h)',`<input id="f-speed" type="number" step="0.1" inputmode="decimal" value="${esc(it?.speed??5.5)}">`)}${fld('경사(%)',`<input id="f-grade" type="number" step="0.5" inputmode="decimal" value="${esc(it?.grade??3)}">`)}</div>
+  <div class="prev" id="wprev"></div><div class="row"><button class="pri" data-act="savewalk" data-arg="${esc(it?.id||'')}">저장</button></div>`);
+  S.pend={walkW:w};wPrev();
+}
+function wPrev(){const el=$('#wprev');if(!el)return;const w=weightAt($('#f-date').value||S.day);const i={min:+$('#f-min').value,speed:+$('#f-speed').value,grade:+$('#f-grade').value};
+  el.innerHTML=`체중 ${w}kg 기준 순소모 <b>${fmt(walkK(i,w))}</b> kcal<br><small>거리 약 ${(i.speed*i.min/60).toFixed(2)}km</small>`}
+
+function sPT(it){
+  open(head('PT 운동 기록')+dt(it?.date,it?.time||'18:00')+
+  fld('운동 내용 (글로 쓰면 AI가 종목별로 나눠요)',`<textarea id="f-pttext" rows="3" placeholder="예: 50분. 스쿼트 4세트, 레그프레스 3세트, 랫풀다운 4세트, 플랭크 3회, 마지막 10분 사이클"></textarea>`)+
+  `<button data-act="anapt">AI로 종목 나누기</button>
+  <datalist id="ptl">${PT.map(p=>`<option value="${p[0]}">`).join('')}</datalist>
+  <div class="prow mute" style="font-size:13px"><span>종목</span><span>분</span><span>MET</span><span></span></div>
+  <div id="ptrows">${(it?.items||[{name:'근력운동(보통)',min:40,met:3.5}]).map(ptRow).join('')}</div>
+  <div class="row"><button data-act="addrow">+ 종목 추가</button></div>
+  ${fld('강도',`<select id="f-int">${Object.keys(INT).map(k=>`<option ${k===(it?.int||'보통')?'selected':''}>${k}</option>`).join('')}</select>`)}
+  <div class="prev" id="pprev"></div><div class="row"><button class="pri" data-act="savept" data-arg="${esc(it?.id||'')}">저장</button></div>`);
+  pPrev();
+}
+const ptRow=x=>`<div class="prow"><input class="pn" list="ptl" value="${esc(x.name||'')}" placeholder="종목" aria-label="종목"><input class="pm" type="number" inputmode="numeric" value="${esc(x.min??'')}" placeholder="분" aria-label="분"><input class="pk" type="number" step="0.1" inputmode="decimal" value="${esc(x.met??'')}" placeholder="MET" aria-label="MET"><button data-act="rmrow" aria-label="삭제">×</button></div>`;
+function ptItems(){return [...document.querySelectorAll('#ptrows .prow')].map(r=>({name:r.querySelector('.pn').value.trim(),min:+r.querySelector('.pm').value||0,met:+r.querySelector('.pk').value||0})).filter(x=>x.name&&x.min)}
+function pPrev(){const el=$('#pprev');if(!el)return;const b=bmrAt($('#f-date').value||S.day).v;const i={items:ptItems(),int:$('#f-int').value};
+  el.innerHTML=`기초대사량 ${fmt(b)}kcal 기준 순소모 <b>${fmt(ptK(i,b))}</b> kcal<br><small>총 ${i.items.reduce((s,x)=>s+x.min,0)}분</small>`}
+async function anaPT(){
+  const t=($('#f-pttext').value||'').trim();if(!t)return toast('운동 내용을 적어 주세요');
+  $('#pprev').innerHTML='<span class="spin"></span>분석 중…';
+  try{const j=await ask(`PT(개인 트레이닝) 운동 기록이다. 종목별로 나눠 운동 시간(분, 세트 사이 휴식 포함)과 2024 Compendium of Physical Activities 기준 MET을 추정하라. 총 시간이 적혀 있으면 합계를 그에 맞춰라.\n기록: ${t}\nJSON만 출력: {"items":[{"name":"종목","min":분,"met":MET}]}`);
+    if(!j?.items?.length)throw new Error('종목을 찾지 못했어요');
+    $('#ptrows').innerHTML=j.items.map(ptRow).join('');pPrev();
+  }catch(e){$('#pprev').innerHTML=`분석 실패: ${esc(e.message||e.code||'')}`}
+}
+
+function sSteps(){open(head('걸음수 기록')+`<p class="mute" style="margin:0">삼성헬스 걸음수 화면을 캡처해 올리면 숫자를 읽어요.</p>`+fileBtns('steps','찍기')+dt(S.day,'23:59')+fld('걸음수',`<input id="f-steps" type="number" inputmode="numeric">`)+`<div class="row"><button class="pri" data-act="savesteps">저장</button></div>`)}
+function sDaily(){open(head('매일 체크 · 체중·혈압')+dt(S.day,nowT())+fld('체중 kg',`<input id="f-weight" type="number" step="0.1" inputmode="decimal" value="${esc(all('weight').find(i=>i.date===S.day)?.value??'')}">`)+`<h3 style="margin-top:14px;font-size:17px">혈압</h3>`+fileBtns('bp','혈압계 찍기')+`<div class="g3">${fld('수축기',`<input id="f-sys" type="number" inputmode="numeric">`)}${fld('이완기',`<input id="f-dia" type="number" inputmode="numeric">`)}${fld('맥박',`<input id="f-pulse" type="number" inputmode="numeric">`)}</div><p class="mute" style="font-size:14px">하나만 넣어도 저장돼요.</p><div class="row"><button class="pri" data-act="savedaily">저장</button></div>`)}
+function sLab(){open(head('정기검사 결과 (3개월)')+fileBtns('lab','결과지 찍기')+fld('검사일',`<input id="f-date" type="date" value="${esc(S.day)}">`)+`<div class="g2">${LABF.map(([k,l])=>fld(l,`<input id="f-${k}" type="number" step="0.01" inputmode="decimal">`)).join('')}${fld('요단백(시험지)',`<select id="f-dip">${DIP.map(v=>`<option value="${v}">${v||'-'}</option>`).join('')}</select>`)}${fld('요잠혈(시험지)',`<select id="f-hema">${DIP.map(v=>`<option value="${v}">${v||'-'}</option>`).join('')}</select>`)}</div><div class="row"><button class="pri" data-act="savelab">확인 후 저장</button></div>`)}
+function sBP(){open(head('혈압 기록')+fileBtns('bp','혈압계 찍기')+dt()+`<div class="g3">${fld('수축기',`<input id="f-sys" type="number" inputmode="numeric">`)}${fld('이완기',`<input id="f-dia" type="number" inputmode="numeric">`)}${fld('맥박',`<input id="f-pulse" type="number" inputmode="numeric">`)}</div><div class="row"><button class="pri" data-act="savebp">저장</button></div>`)}
+function sGlu(){open(head('혈당 기록')+fileBtns('glu','측정기 찍기')+dt()+`<div class="g2">${fld('종류',`<select id="f-gtype">${GT.map(g=>`<option>${g}</option>`).join('')}</select>`)}${fld('수치(mg/dL 또는 %)',`<input id="f-value" type="number" step="0.1" inputmode="decimal">`)}</div><div class="row"><button class="pri" data-act="saveglu">저장</button></div>`)}
+function sInbody(){
+  const F=[['weight','체중 kg'],['smm','골격근량 kg'],['bfm','체지방량 kg'],['pbf','체지방률 %'],['bmr','기초대사량 kcal'],['bmi','BMI'],['vfl','내장지방 레벨'],['waist','허리둘레 cm'],['whr','복부지방률'],['score','인바디 점수']];
+  open(head('인바디 결과 올리기')+fileBtns('inbody','결과지 찍기')+fld('측정일',`<input id="f-date" type="date" value="${esc(S.day)}">`)+`<div class="g2">${F.map(([k,l])=>fld(l,`<input id="f-${k}" type="number" step="0.1" inputmode="decimal">`)).join('')}</div><div class="row"><button class="pri" data-act="saveinbody">확인 후 저장</button></div>`);
+}
+const OCR={
+ food:null,
+ bp:'혈압계 화면 사진이다. 표시된 값을 읽어 JSON만 출력: {"sys":수축기 정수,"dia":이완기 정수,"pulse":맥박 정수 또는 null}',
+ glu:'혈당 측정기 화면 사진이다. JSON만 출력: {"value":혈당 mg/dL 숫자 또는 null}',
+ meds:'처방전, 약봉투 또는 약 상자 사진이다. 약마다 읽어 JSON만 출력: {"meds":[{"name":"제품명과 함량","ingr":"성분명(알면)","freq":"복용법(예: 1일 1회 아침 식후)","pur":"용도 분류(예: 혈압, 당뇨, 고지혈증)","start":"조제일 YYYY-MM-DD 또는 null"}]}',
+ lab:'병원 혈액·소변 검사 결과지 사진이다. 값을 정확히 읽어 JSON만 출력(없거나 읽을 수 없으면 null): {"date":"YYYY-MM-DD","a1c":당화혈색소 %,"upcr":소변 단백/크레아티닌비 mg/g(g/g이면 1000을 곱함),"uacr":소변 알부민/크레아티닌비 mg/g,"dip":요단백 시험지 결과("음성","±","1+","2+","3+","4+" 중 하나),"hema":요잠혈 결과(같은 표기),"egfr":eGFR,"cr":크레아티닌 mg/dL}',
+ steps:'스마트폰 건강 앱(삼성헬스 등)의 걸음수 화면 캡처다. JSON만 출력: {"steps":걸음수 정수,"date":"YYYY-MM-DD" 또는 null}',
+ inbody:'인바디(InBody) 체성분 결과지 사진이다. 값을 정확히 읽어 JSON만 출력(읽을 수 없으면 null): {"date":"YYYY-MM-DD","weight":체중kg,"smm":골격근량kg,"bfm":체지방량kg,"pbf":체지방률%,"bmr":기초대사량kcal,"bmi":BMI,"vfl":내장지방레벨,"waist":허리둘레cm,"whr":복부지방률,"score":인바디점수}'
+};
+async function onFile(inp){
+  const f=inp.files?.[0],kind=inp.dataset.ocr;if(!f)return;
+  let blob,thumb;
+  try{blob=await shrink(f,1400,.82);thumb=await shrink(f,160,.6,true)}catch(e){return toast('사진을 읽지 못했어요')}
+  if(kind==='food'){S.pend.blob=blob;S.pend.thumb=thumb;$('#fprev').innerHTML=`<img src="${thumb}" alt="음식 사진" style="width:96px;height:96px;object-fit:cover;border-radius:12px;margin-top:10px">`;return anaFood()}
+  const st=$('#ocrst');st.innerHTML='<span class="spin"></span>사진 읽는 중…';
+  try{const j=await ask(OCR[kind],[blob]);
+    if(kind==='meds'){const ms=(j&&j.meds)||[];$('#medrows').insertAdjacentHTML('beforeend',ms.map(m=>medRow({...m,start:m.start||''})).join(''));st.textContent=ms.length?`약 ${ms.length}개를 읽었어요. 확인 후 저장하세요.`:'약을 찾지 못했어요. 직접 추가하세요.';return}
+    for(const[k,v]of Object.entries(j||{})){const el=$('#f-'+k);if(el&&v!=null&&v!=='')el.value=v}
+    {const e=$('#f-steps');if(kind==='steps'&&e&&e.dataset.d)cPrev(e.dataset.d)}
+    st.textContent='읽은 값을 확인하고 틀린 곳은 고친 뒤 저장하세요.';
+  }catch(e){st.textContent='읽기 실패: '+(e.message||e.code||'')+' — 직접 입력하세요.'}
+}
+function shrink(file,max,q,url){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const sc=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);if(url)res(c.toDataURL('image/jpeg',q));else c.toBlob(b=>b?res(b):rej(new Error('변환 실패')),'image/jpeg',q)};im.onerror=rej;im.src=u})}
+
+function sOpen(id){
+  const it=S.items.get(id);if(!it)return;
+  if(it.kind==='walk')return sWalk(it);
+  if(it.kind==='pt')return sPT(it);
+  let body='';
+  if(it.kind==='food'){S.pend={edit:id,items:(it.items||[]).map(x=>({...x}))};body=dt(it.date,it.time)+mealSel(it.meal)+foodRows(S.pend.items)+`<div class="row"><button class="pri" data-act="savefood">수정 저장</button></div>`}
+  else body=`<p>${esc(it.date)} ${esc(it.time||'')}</p><div class="dl">${Object.entries(it).filter(([k])=>!['id','kind','ts','date','time','thumb','items'].includes(k)).map(([k,v])=>`<span>${esc(k)}</span><b>${esc(v)}</b>`).join('')}</div>`;
+  open(head(KIND[it.kind]||'기록')+body+`<div class="row"><button data-act="del" data-arg="${esc(id)}">삭제</button></div>`);
+}
+
+/* ---------- AI·음성 ---------- */
+function use(n){try{return window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}}
+function parseJ(t){const m=String(t).match(/[\[{][\s\S]*[\]}]/);return JSON.parse(m?m[0]:t)}
+async function ask(prompt,blobs){
+  if(!S.sample)throw new Error('AI 분석은 Claude 앱에서 이 링크를 열었을 때 동작해요');
+  const o={modelTier:'default'};if(blobs&&blobs.length)o.images=blobs;
+  if(typeof S.sample.json==='function'){const v=await S.sample.json(prompt,o);return typeof v==='string'?parseJ(v):v}
+  const r=await S.sample(prompt,o);return parseJ(r.text);
+}
+function ctx(d){
+  const L=[];
+  for(let i=6;i>=0;i--){const x=addDays(d,-i),s=dayStats(x);if(!s.its.length)continue;
+    L.push(`${x}: 섭취 ${r0(s.intake)}kcal(보정 전 ${r0(s.raw)}), 소모 ${r0(s.burn)}kcal(기초 ${r0(s.bmr)}, 걸음 ${s.steps}보=${r0(s.stepK)}, 걷기 ${r0(s.walk)}, PT ${r0(s.pt)}), 수지 ${r0(s.net)}, 탄수 ${r0(s.carb)}g 단백 ${r0(s.pro)}g 지방 ${r0(s.fat)}g 나트륨 ${r0(s.na)}mg${s.alc?', 음주':''}`)}
+  const t=dayStats(d);
+  const foods=t.its.filter(i=>i.kind==='food').map(i=>`${i.time} ${i.meal} ${i.name} ${r0(i.kcal)}kcal`).join('\n')||'없음';
+  const ex=t.its.filter(i=>i.kind==='walk'||i.kind==='pt').map(i=>i.kind==='walk'?`걷기 ${i.min}분 ${i.speed}km/h 경사${i.grade}%`:`PT ${(i.items||[]).map(x=>x.name+' '+x.min+'분').join(', ')} (${i.int})`).join('\n')||'없음';
+  const vit=[...all('bp'),...all('glu')].filter(i=>dayDiff(i.date,d)>=0&&dayDiff(i.date,d)<14).sort((a,b)=>(a.date+a.time)<(b.date+b.time)?-1:1).map(i=>i.kind==='bp'?`${i.date} ${i.time} 혈압 ${i.sys}/${i.dia}`:`${i.date} ${i.time} ${i.type} ${i.value}`).join('\n')||'없음';
+  const ib=inb().filter(i=>i.date<=d).slice(-3).map(i=>`${i.date} 체중${i.weight} 골격근${i.smm} 체지방${i.bfm}kg(${i.pbf}%) 기초대사${i.bmr}`).join('\n')||'없음';
+  const wt=wSeries().filter(x=>x[0]<=d&&dayDiff(x[0],d)<14).map(x=>`${x[0]} ${x[1]}kg`).join(', ')||'없음';
+  const lab=all('lab').filter(i=>i.date<=d).sort((a,b)=>a.date<b.date?-1:1).slice(-3).map(i=>`${i.date} ${labTxt(i)}`).join('\n')||'없음';
+  return `[체중 14일] ${wt}
+[정기검사(3개월 주기) 최근]\n${lab}
+[건강 문진표]
+${profLines().map(([a,b])=>a+': '+b).join('\n')||'미작성'}
+[복용 중인 약]
+${medLines().join('\n')||'없음'}
+[기본] 키 ${S.set.height}cm, 나이 ${ageOf()||'미입력'}, 목표 체중 ${S.set.goal}kg, 하루 목표 적자 ${S.set.deficit}kcal, 섭취 보정계수 ${S.set.k}
+[건강 메모] ${S.set.health||'없음'}
+[최근 7일]\n${L.join('\n')||'없음'}
+[${d} 먹은 것]\n${foods}\n[${d} 운동]\n${ex}
+[혈압·혈당 14일]\n${vit}\n[인바디 최근]\n${ib}`;
+}
+async function gen(d,slot,speak){
+  if(S.busy)return;if(!S.sample)return toast('AI 리포트는 Claude 앱에서 열었을 때 동작해요');
+  S.busy=true;toast('리포트 작성 중… (20초 정도)',25000);
+  try{
+    const r=await S.sample(`너는 체중 감량 중인 사용자를 돕는 건강 코치다. 아래 기록을 보고 ${d} 결과 리포트를 한국어로 써라.
+규칙: 마크다운·기호 목록 금지, 소리 내어 읽기 좋은 평문 문장. 600자 안팎. 순서: (1) ${d} 섭취·소모·수지를 숫자로 요약하고 최근 7일 흐름과 목표 대비 평가 (2) 잘한 점 한두 가지 (3) 아쉬운 점(나트륨·음주·야식·탄수화물·식사 간격 등 기록에 근거) (4) 다음 날 실천할 구체적 행동 세 가지 (5) 체중 추이와 혈압·혈당 기록에 대한 짧은 코멘트(정기검사의 당화혈색소·단백뇨·eGFR이 있으면 그 관점도 한 문장).
+안전: 진단하거나 약을 바꾸라고 하지 말 것. 문진표의 질환력·가족력·흡연·음주·신체활동과 복용약을 고려해 맞춤 조언하되, 약 이름을 들어 복용법을 바꾸라고 하지 말 것. 건강 메모에 신장 관련 내용이 있으면 고단백·단백질 보충제를 권하지 말고 나트륨을 특히 챙길 것. 당뇨약 복용 중이면 하루 적자는 500~750kcal를 넘기지 않게 권할 것. 혈압 180/110 이상이나 혈당 70 미만·300 이상이 있으면 의료진 상담을 먼저 권할 것.
+${ctx(d)}`,{modelTier:'default'});
+    const it={id:`report-${d}-${slot}`,kind:'report',date:d,slot,text:(r.text||'').trim(),ts:Date.now()};
+    await put(it);toast('리포트가 준비됐어요');
+    if(speak)say(it.id);
+  }catch(e){toast('리포트 실패: '+(e.message||e.code||''))}
+  finally{S.busy=false}
+}
+function say(id){const it=S.items.get(id);if(!it)return;
+  if(!S.tts)return toast('음성은 Claude 앱에서 열었을 때 동작해요');
+  S.tts.speak(it.text.slice(0,1990),{language:'ko'}).catch(e=>{if(e&&e.code&&!/stop/.test(e.code))toast('음성 재생 불가 ('+e.code+')')})}
+function tick(){
+  const b=$('#due');if(!S.ready||S.busy)return b&&(b.hidden=true);
+  if(S.set.kDay!==today()&&S.kTried!==today())recalibW();
+  const r=RS(),td=today(),d=lastClosed();
+  if(!r.repOn||nowT()<r.repT||!d||S.set.played===td){if(b)b.hidden=true;return}
+  if(S.touched&&!S.tried[td]&&(S.sample||S.items.has(`report-${d}-c`))){S.tried[td]=1;if(b)b.hidden=true;playRep();return}
+  if(b){b.hidden=false;b.innerHTML=`리포트 시간(${esc(r.repT)})이에요 — ${esc(dlab(d))} 마감 결과를 읽어 드릴게요.<button data-act="playrep">리포트 듣기</button>`}
+}
+
+let tt;function toast(m,ms=2600){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,ms)}
+
+/* ---------- 이벤트 ---------- */
+document.addEventListener('pointerdown',()=>{S.touched=true},{capture:true});
+document.addEventListener('click',e=>{
+  if(e.target.id==='sheet')return close();
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,g=b.dataset.arg||'';
+  const num=id=>+$(id).value;
+  switch(a){
+    case 'tab':case 'go':go(g);break;
+    case 'prev':S.day=addDays(S.day,-1);render();break;
+    case 'next':S.day=addDays(S.day,1);render();break;
+    case 'add':open(head('무엇을 기록할까요?')+`<div class="menu">
+      <button data-act="s-food" data-arg="photo"><b>음식 사진</b><small>찍으면 칼로리 자동 계산</small></button><button data-act="s-food" data-arg="text"><b>음식 글로 입력</b><small>종류와 양을 적기</small></button>
+      <button data-act="s-walk"><b>걷기</b><small>시간·속도·경사</small></button><button data-act="s-pt"><b>PT 운동</b><small>종목·시간</small></button>
+      <button data-act="sclose" data-arg="${today()}"><b>하루 마감</b><small>걸음수 입력</small></button><button data-act="s-inbody"><b>인바디</b><small>결과지 사진</small></button>
+      <button data-act="s-daily"><b>체중·혈압</b><small>매일</small></button><button data-act="s-glu"><b>혈당</b><small>언제든 입력</small></button>
+      <button data-act="s-lab" style="grid-column:1/-1"><b>정기검사</b><small>당화혈색소·단백뇨 등 3개월마다</small></button></div>`);break;
+    case 'close':close();break;
+    case 's-food':sFood(g);break;case 's-walk':sWalk();break;case 's-pt':sPT();break;case 's-steps':sSteps();break;
+    case 'sq':sQ(0);break;case 'smeds':sMeds();break;
+    case 'qgo':qShow(+g);break;case 'qprev':qShow(Math.max(0,S.qstep-1));break;
+    case 'qnext':if(S.qstep>=QS.length-1)qSave(true);else qShow(S.qstep+1);break;case 'qsave':qSave(false);break;
+    case 'addmed':$('#medrows').insertAdjacentHTML('beforeend',medRow({}));break;case 'rmmed':b.closest('.med').remove();break;
+    case 'savemeds':S.set.meds=collectMeds();saveSet();close();toast('복용약을 저장했어요');break;
+    case 's-bp':sBP();break;case 's-daily':sDaily();break;case 's-lab':sLab();break;
+    case 'savedaily':{const d=$('#f-date').value,t=$('#f-time').value,w=num('#f-weight'),sy=num('#f-sys'),di=num('#f-dia');let n=0;
+      if(w){put({id:'weight-'+d,kind:'weight',value:w,date:d,time:t});n++}
+      if(sy&&di){put({kind:'bp',sys:sy,dia:di,pulse:num('#f-pulse')||null,date:d,time:t});n++}
+      if(!n)return toast('체중이나 혈압을 넣어 주세요');close();toast('저장했어요');break}
+    case 'savelab':{const i={kind:'lab',date:$('#f-date').value,time:'09:00',dip:$('#f-dip').value||null,hema:$('#f-hema').value||null};for(const[k]of LABF){const v=$('#f-'+k).value;i[k]=v===''?null:+v}
+      if(!LABF.some(([k])=>i[k])&&!i.dip)return toast('검사 값을 하나 이상 넣어 주세요');put(i);close();toast('정기검사 저장');break}
+    case 'saverep':{const co=$('#s-closeOn').checked,ct=$('#s-closeT').value,ro=$('#s-repOn').checked,rt=$('#s-repT').value;
+      if((co&&!ct)||(ro&&!rt))return toast('켠 항목의 시간을 입력해 주세요');
+      Object.assign(S.set,{closeOn:co,closeT:ct,repOn:ro,repT:rt});saveSet();toast('시간을 저장했어요');break}
+    case 'anafood':anaFood();break;case 'savefood':saveFood();break;case 'savemanual':saveManual();break;
+    case 'anapt':anaPT();break;
+    case 'addrow':$('#ptrows').insertAdjacentHTML('beforeend',ptRow({}));break;
+    case 'rmrow':b.closest('.prow').remove();pPrev();break;
+    case 'savewalk':{const i={kind:'walk',min:num('#f-min'),speed:num('#f-speed'),grade:num('#f-grade')||0,date:$('#f-date').value,time:$('#f-time').value};if(!i.min||!i.speed)return toast('시간과 속도를 넣어 주세요');if(g)i.id=g;put(i);close();toast(`걷기 ${fmt(walkK(i,weightAt(i.date)))} kcal 저장`);break}
+    case 'savept':{const it=ptItems();if(!it.length)return toast('종목과 시간을 넣어 주세요');const i={kind:'pt',items:it,int:$('#f-int').value,memo:$('#f-pttext').value,date:$('#f-date').value,time:$('#f-time').value};if(g)i.id=g;put(i);close();toast('PT 저장');break}
+    case 'sclose':sClose(g||today());break;
+    case 'closesave':{const c=num('#f-steps');if(!c&&c!==0||$('#f-steps').value==='')return toast('걸음수를 넣어 주세요');const d=g;
+      put({id:'steps-'+d,kind:'steps',count:c,date:d,time:d===today()?nowT():'23:59',src:'manual'});put({id:'close-'+d,kind:'close',date:d,time:nowT(),steps:c});close();
+      S.kTried=null;const cm=recalibW(true);toast(`${dlab(d)} 마감 완료${S.sample?' — 리포트를 만드는 중':''}${cm&&cm.startsWith('체중 추이')?' · '+cm:''}`,4500);if(S.sample)setTimeout(()=>gen(d,'c',false),400);break}
+    case 'playrep':playRep();break;
+    case 'hcreq':NAT&&NAT.hcRequest();break;case 'natsync':natSync().then(()=>toast('걸음수를 새로 가져왔어요'));break;
+    case 'notif':NAT&&NAT.notifPerm();break;
+    case 'savegem':S.set.gkey=$('#g-key').value.trim();S.set.gmodel=$('#g-model').value.trim();saveSet();toast('Gemini 설정을 저장했어요');break;
+    case 'bkcopy':{const t=$('#bk-out');t.value=JSON.stringify({v:1,items:[...S.items.values()],set:S.set});t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast('백업을 복사했어요'),()=>toast('아래 글을 길게 눌러 복사하세요'))}catch(e){toast('아래 글을 길게 눌러 복사하세요')}break}
+    case 'bkload':{let o;try{o=JSON.parse($('#bk-in').value)}catch(e){return toast('백업 글이 올바르지 않아요')}if(!o||!Array.isArray(o.items))return toast('백업 글이 올바르지 않아요');
+      (async()=>{let n=0;for(const i of o.items){if(i&&i.id&&!S.items.has(i.id)){await put(i);n++}}if(o.set){const keep={gkey:S.set.gkey,gmodel:S.set.gmodel};S.set={...DEF,...o.set,...keep};await saveSet()}toast(`기록 ${n}건을 가져왔어요`,4000)})();break}
+    case 'savesteps':{const c=num('#f-steps');if(!c)return toast('걸음수를 넣어 주세요');const d=$('#f-date').value;put({id:'steps-'+d,kind:'steps',count:c,date:d,time:$('#f-time').value});close();toast('걸음수 저장');break}
+    case 'savebp':{const i={kind:'bp',sys:num('#f-sys'),dia:num('#f-dia'),pulse:num('#f-pulse')||null,date:$('#f-date').value,time:$('#f-time').value};if(!i.sys||!i.dia)return toast('수축기·이완기를 넣어 주세요');put(i);close();toast('혈압 저장');break}
+    case 'saveglu':{const i={kind:'glu',type:$('#f-gtype').value,value:num('#f-value'),date:$('#f-date').value,time:$('#f-time').value};if(!i.value)return toast('수치를 넣어 주세요');put(i);close();toast('혈당 저장');break}
+    case 'saveinbody':{const i={kind:'inbody',date:$('#f-date').value,time:'07:00'};for(const k of['weight','smm','bfm','pbf','bmr','bmi','vfl','waist','whr','score']){const v=$('#f-'+k).value;i[k]=v===''?null:+v}
+      if(!i.weight)return toast('체중은 꼭 필요해요');put(i);close();setTimeout(()=>toast(recalib(),6000),300);break}
+    case 'open':sOpen(g);break;
+    case 'del':if(b.dataset.sure){del(g);close();toast('삭제했어요')}else{b.dataset.sure=1;b.textContent='한 번 더 누르면 삭제';b.style.color='var(--warn)'}break;
+    case 'gen':{const[d,sl,sp]=g.split('|');gen(d,sl,sp==='1'||sl==='m');break}
+    case 'say':say(g);break;
+    case 'hush':S.tts&&S.tts.stop&&S.tts.stop();break;
+    case 'recalib':{S.kTried=null;const a=recalibW(true),b2=recalib();toast([a,b2].filter(Boolean).join(' / '),7000)}break;
+    case 'saveset':{const v=id=>$('#s-'+id).value;Object.assign(S.set,{weight:+v('weight')||'',goal:+v('goal')||0,deficit:+v('deficit'),living:+v('living')||0,carry:$('#s-carry').checked,health:v('health')});saveSet();toast('설정을 저장했어요');break}
+  }
+});
+document.addEventListener('change',e=>{if(e.target.matches('input[type=file][data-ocr]'))onFile(e.target)});
+document.addEventListener('input',e=>{
+  if(e.target.id==='f-steps'&&e.target.dataset.d)cPrev(e.target.dataset.d);
+  if(e.target.closest('#sheet')){if($('#wprev'))wPrev();if($('#pprev')){if(e.target.classList.contains('pn')){const p=PT.find(x=>x[0]===e.target.value);if(p)e.target.parentNode.querySelector('.pk').value=p[1]}pPrev()}}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)close()});
+
+/* ---------- 시작 ---------- */
+S.tab=location.hash.slice(1)||'home';
+window.addEventListener('hashchange',()=>{S.tab=location.hash.slice(1)||'home';if(!$('#sheet').hidden)close();render();scrollTo(0,0)});
+lsLoad();render();
+setTimeout(()=>{if(!S.ready){S.ready=true;tick();firstRun()}},10000);
+setInterval(tick,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(S.day!==today()&&S.tab==='today'){}render();tick()}});
+use('sample').then(s=>{if(s){S.sample=s;render();tick()}});
+use('tts').then(t=>{if(t)S.tts=t});
+if(NAT){setTimeout(()=>{natAlarms();natSync()},800)}
+use('user').then(async u=>{
+  if(!u)return;try{S.uid=await u.id()}catch(e){return}
+  const db=await use('db');if(!db)return;S.db=db;render();
+  let first=true;
+  db.collection(`data/users/${S.uid}`).onSnapshot(snap=>{
+    if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
+    const m=new Map();let set=null;
+    snap.docs.forEach(d=>{const v=d.data();if(d.id==='settings')set=v;else m.set(d.id,{...v,id:d.id})});
+    if(first&&!(snap.metadata&&snap.metadata.fromCache)){first=false;
+      const local=[...S.items.values()].filter(i=>!m.has(i.id));
+      local.forEach(i=>{m.set(i.id,i);db.doc(dpath(i.id)).set(JSON.parse(JSON.stringify(i))).catch(()=>{})});
+      if(!set&&localStorage.getItem(LS)){set=S.set;db.doc(dpath('settings')).set(JSON.parse(JSON.stringify(set))).catch(()=>{})}
+      try{localStorage.removeItem(LS)}catch(e){}
+    }
+    S.items=m;if(set)S.set={...DEF,...set};
+    if(!(S.tab!=='today'&&document.activeElement&&document.activeElement.closest('main')&&document.activeElement.matches('input,select,textarea')))render();
+    if(!(snap.metadata&&snap.metadata.fromCache)){S.ready=true;tick();firstRun()}
+  },err=>{S.db=null;render();toast('클라우드 저장소 오류 — 이 기기에 임시 저장해요')});
+});
+}
+</script>
+</body>
+</html>
