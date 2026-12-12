@@ -73,6 +73,7 @@ header h1 span{color:#f3c74f}
 .trt b{font-size:16px;font-weight:800;color:var(--ok)}.trt span{font-size:15px;font-weight:700}.trt small{font-size:12px;font-weight:600}
 .lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:2px 0 8px}.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
 .rn{font-size:13px;margin:4px 0 0}
+.wu{display:flex;gap:8px;align-items:center}.wu input{flex:1}.seg{display:flex;padding:3px;gap:3px;border-radius:12px;background:var(--seg);border:1px solid var(--line)}.seg button{min-height:38px;padding:0 12px;border:0;box-shadow:none;background:transparent;color:var(--mute);border-radius:9px}.seg button.on{background:linear-gradient(180deg,var(--p1),var(--p2));color:#fff}
 .swdue,.swnow{border-radius:20px;padding:12px 14px;margin-top:12px;font-weight:600;box-shadow:0 8px 18px rgba(233,160,26,.3);background:linear-gradient(180deg,#f7c455,#e9a01a);color:#2a1b00}.swnow{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;box-shadow:0 8px 18px var(--pg)}
 .swdue button,.swnow button{width:100%;margin-top:8px;background:#fff;color:#15181c;border:0}
 .tg{display:flex;gap:12px;align-items:center;cursor:pointer}.tg input,.sw1 input{appearance:none;-webkit-appearance:none;width:50px;min-height:30px;height:30px;border-radius:15px;background:#c3cdc7;position:relative;border:0;padding:0;flex:none;transition:background .15s}.tg input::after,.sw1 input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}.tg input:checked,.sw1 input:checked{background:var(--p1)}.tg input:checked::after,.sw1 input:checked::after{left:23px}
@@ -174,7 +175,7 @@ const sgn=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const WD='일월화수목금토';
 const dlab=s=>{const [y,m,d]=s.split('-').map(Number);const w=new Date(y,m-1,d).getDay();return `${m}월 ${d}일 (${WD[w]})`+(s===today()?' 오늘':'')};
-const VER='2.1';
+const VER='2.2';
 
 const DEF={height:'',weight:'',age:'',sex:'M',goal:'',deficit:500,living:10,carry:true,closeOn:true,closeT:'',repOn:false,repT:'',played:'',health:'',k:1,kHist:[]};
 const S={items:new Map(),set:{...DEF},day:today(),tab:'today',uid:null,db:null,sample:null,tts:null,touched:false,ready:false,busy:false,tried:{},pend:null};
@@ -218,7 +219,7 @@ function profLines(){
   const act=(+p.vD||0)*(+p.vM||0)*2+(+p.mD||0)*(+p.mM||0);
   const L=[['생년월일',p.dob?`${p.dob} (${p.cal==='lunar'?'음력':'양력'})`:'미입력'],['나이·성별',`만 ${ageOf()??'?'}세 · ${p.sex==='F'?'여성':'남성'}`]];
   if(p.abo)L.push(['혈액형',`${p.abo} ${p.rh||''}`]);
-  const wb=lastIb(today(),'waist');L.push(['키',`${p.height||'-'}cm`],['허리둘레',wb?`${wb.waist}cm (인바디 ${wb.date})`:'인바디 기록 없음'],['진단 질환',dx]);
+  const wb=lastIb(today(),'waist');L.push(['키',`${p.height||'-'}cm`],['허리둘레',wb?`${wFmt(wb.waist)} (인바디 ${wb.date})`:'인바디 기록 없음'],['진단 질환',dx]);
   if(p.dxEtc)L.push(['기타 질환',p.dxEtc]);if(p.surgery)L.push(['수술·입원',p.surgery]);
   L.push(['가족력',fam+(p.famEtc?', '+p.famEtc:'')]);
   if(p.hbv)L.push(['B형간염 보유',p.hbv]);
@@ -383,8 +384,11 @@ function sDaily(){
    +(bp&&bp.date===S.day?`<div class="row"><button class="pri" data-act="savedaily" data-arg="${esc(bp.id)}">저장 (오늘 혈압 수정)</button><button data-act="savedaily" data-arg="">혈압 새로 추가</button></div><div class="row"><button data-act="del" data-arg="${esc(bp.id)}">오늘 혈압 기록 삭제</button></div>`:`<div class="row"><button class="pri" data-act="savedaily" data-arg="">저장</button></div>`));
 }
 function sGlu(){const g=latestOf('glu');open(head('혈당')+fileBtns('glu','측정기 찍기')+dt(S.day,nowT())+`<div class="g2">${fld('종류',`<select id="f-gtype">${GT.map(x=>`<option ${g&&g.type===x?'selected':''}>${x}</option>`).join('')}</select>`)}${fld('수치 mg/dL',`<input id="f-value" type="number" step="0.1" inputmode="decimal" value="${esc(g?g.value:'')}">`)}</div>${rNote(g)}${vBtns('saveglu',g)}`)}
-const IBF=[['weight','체중 kg'],['smm','골격근량 kg'],['bfm','체지방량 kg'],['pbf','체지방률 %'],['bmr','기초대사량 kcal'],['bmi','BMI'],['vfl','내장지방 레벨'],['waist','허리둘레 cm'],['whr','복부지방률'],['score','인바디 점수']];
-function sInbody(){const b=latestOf('inbody');open(head('인바디')+fileBtns('inbody','결과지 찍기')+fld('측정일',`<input id="f-date" type="date" value="${esc(S.day)}">`)+`<div class="g2">${IBF.map(([k,l])=>fld(l,`<input id="f-${k}" type="number" step="0.1" inputmode="decimal" value="${esc(b?nv(b[k]):'')}">`)).join('')}</div>${rNote(b)}${vBtns('saveinbody',b)}`)}
+const IBF=[['weight','체중 kg'],['smm','골격근량 kg'],['bfm','체지방량 kg'],['pbf','체지방률 %'],['bmr','기초대사량 kcal'],['bmi','BMI'],['vfl','내장지방 레벨'],['waist','허리둘레'],['whr','복부지방률'],['score','인바디 점수']];
+const wUnit=()=>S.set.waistUnit==='cm'?'cm':'in';
+const toUnit=cm=>cm==null||cm===''?'':(wUnit()==='in'?+(cm/2.54).toFixed(1):+(+cm).toFixed(1));
+const wFmt=cm=>cm==null||cm===''?'-':(wUnit()==='in'?`${(cm/2.54).toFixed(1)}인치`:`${+(+cm).toFixed(1)}cm`);
+function sInbody(){const b=latestOf('inbody');open(head('인바디')+fileBtns('inbody','결과지 찍기')+fld('측정일',`<input id="f-date" type="date" value="${esc(S.day)}">`)+`<div class="g2">${IBF.map(([k,l])=>k==='waist'?`<label class="f" style="grid-column:1/-1"><span>허리둘레</span><span class="wu"><input id="f-waist" type="number" step="0.1" inputmode="decimal" value="${esc(b?toUnit(b.waist):'')}"><span class="seg"><button type="button" data-act="wunit" data-arg="in" class="${wUnit()==='in'?'on':''}">인치</button><button type="button" data-act="wunit" data-arg="cm" class="${wUnit()==='cm'?'on':''}">cm</button></span></span></label>`:fld(l,`<input id="f-${k}" type="number" step="0.1" inputmode="decimal" value="${esc(b?nv(b[k]):'')}">`)).join('')}</div>${rNote(b)}${vBtns('saveinbody',b)}`)}
 function sLab(){const l=latestOf('lab');const sel=(id,v)=>`<select id="${id}">${DIP.map(x=>`<option value="${x}" ${l&&(v||'')===x?'selected':''}>${x||'-'}</option>`).join('')}</select>`;
   open(head('당화혈색소·단백뇨 (정기검사)')+fileBtns('lab','결과지 찍기')+fld('검사일',`<input id="f-date" type="date" value="${esc(S.day)}">`)+`<div class="g2">${LABF.map(([k,lb])=>fld(lb,`<input id="f-${k}" type="number" step="0.01" inputmode="decimal" value="${esc(l?nv(l[k]):'')}">`)).join('')}${fld('요단백(시험지)',sel('f-dip',l&&l.dip))}${fld('요잠혈(시험지)',sel('f-hema',l&&l.hema))}</div>${rNote(l)}${vBtns('savelab',l)}`)}
 function lineSvg(series,refs){
@@ -424,7 +428,7 @@ function sTrend(k){
     const b=srt('inbody');
     h=`<h3 class="qh">체중·골격근·체지방 (kg)</h3>${lineSvg([{label:'체중',color:'#e9a01a',unit:'kg',pts:b.filter(i=>i.weight).map(i=>[i.date,i.weight])},{label:'골격근',color:'#2a67dc',unit:'kg',pts:b.filter(i=>i.smm).map(i=>[i.date,i.smm])},{label:'체지방',color:'#e5484d',unit:'kg',pts:b.filter(i=>i.bfm).map(i=>[i.date,i.bfm])}])}
 <h3 class="qh">체지방률 (%)</h3>${lineSvg([{label:'체지방률',color:'#e5484d',unit:'%',pts:b.filter(i=>i.pbf).map(i=>[i.date,i.pbf])}])}
-<h3 class="qh">기록</h3>`+tb(['날짜','체중','골격근','체지방','체지방%','기초대사','허리'],b.slice().reverse().slice(0,30).map(i=>`<tr><td>${esc(i.date.slice(2))}</td><td>${esc(nv(i.weight))}</td><td>${esc(nv(i.smm))}</td><td>${esc(nv(i.bfm))}</td><td>${esc(nv(i.pbf))}</td><td>${esc(nv(i.bmr))}</td><td>${esc(nv(i.waist))}</td></tr>`));
+<h3 class="qh">기록</h3>`+tb(['날짜','체중','골격근','체지방','체지방%','기초대사',wUnit()==='in'?'허리(인치)':'허리(cm)'],b.slice().reverse().slice(0,30).map(i=>`<tr><td>${esc(i.date.slice(2))}</td><td>${esc(nv(i.weight))}</td><td>${esc(nv(i.smm))}</td><td>${esc(nv(i.bfm))}</td><td>${esc(nv(i.pbf))}</td><td>${esc(nv(i.bmr))}</td><td>${esc(toUnit(i.waist))}</td></tr>`));
   }else{
     const l=srt('lab');
     h=`<h3 class="qh">당화혈색소 (%)</h3>${lineSvg([{label:'당화혈색소',color:'#e9a01a',unit:'%',pts:l.filter(i=>i.a1c).map(i=>[i.date,i.a1c])}],[{v:7,label:'7%'}])}
@@ -747,7 +751,7 @@ ${GEM?`<h2>Gemini 설정</h2><div class="card">${fld('Gemini API 키 (사진 분
 <li><b>아침 걷기</b>: 시간(분)·속도(km/h)·경사(%)를 넣으면 최신 인바디 체중으로 소모량을 계산해요.</li>
 <li><b>PT</b>: 종목·시간·MET을 줄마다 넣거나, 운동 내용을 글로 쓰고 "AI로 종목 나누기"를 누르세요. 강도(가볍게/보통/힘들게)도 반영돼요.</li>
 <li><b>하루 마감</b>: 매일 저녁 마감 시간(리포트 화면에서 직접 입력)이 되면 '오늘 마감하기' 알림이 떠요. 삼성헬스의 오늘 걸음수를 숫자로 넣거나 걸음수 화면 캡처를 올리면(자동 판독) 그날 섭취·소모가 마감되고 결과 리포트가 미리 만들어져요. 마감을 놓친 날은 다음 날 '어제 마감하기'로, 마감한 날도 '수정'으로 고칠 수 있어요.</li><li><b>체중 추적·칼로리 보정</b>: 음식 사진 분석 결과는 모두 저장되고, 매일 마감할 때 최근 21일 체중 추세와 칼로리 수지를 비교해 음식 칼로리 보정계수를 자동으로 조정해요(체중 4회 이상·7일 이상·음식 기록 70% 이상일 때). 인바디를 올리면 체지방·제지방 변화로도 보정해요. 추이 화면에서 실제 체중(주황)과 칼로리로 예상한 체중(청록 점선)을 비교할 수 있어요.</li>
-<li><b>인바디</b>: 결과지 사진을 올리면 체중·골격근·체지방·기초대사량을 읽어요. 값 확인 후 저장하면 소모 계산과 섭취 보정에 바로 반영돼요. 측정은 매번 같은 조건(아침 공복·화장실 후)이 정확해요.</li>
+<li><b>인바디</b>: 결과지 사진을 올리면 체중·골격근·체지방·기초대사량을 읽어요. 값 확인 후 저장하면 소모 계산과 섭취 보정에 바로 반영돼요. 측정은 매번 같은 조건(아침 공복·화장실 후)이 정확해요. 허리둘레는 입력칸 옆 '인치/cm' 버튼으로 단위를 고르며, 처음에는 인치이고 한 번 고른 단위는 바꿀 때까지 유지돼요.</li>
 <li><b>측정 주기</b>: 체중·혈압은 매일(<b>체중·혈압</b> 버튼 하나로 함께 입력), 혈당·인바디는 주 1~2회 권장이지만 언제든 몇 번이든 입력할 수 있고, 당화혈색소·단백뇨는 3개월마다 <b>정기검사</b>에 입력해요. 오늘 화면 맨 위 <b>기록 현황</b>에서 빠진 항목을 바로 알 수 있어요. 정기검사는 마지막 검사 후 83일이 지나면 검사 시기라고 알려 줘요.</li><li><b>건강 수치 입력·수정</b>: 건강 수치 화면 위 '기록 현황'의 '입력'(이미 넣었으면 '수정·추가') 버튼만 쓰면 돼요. 입력창에는 가장 최근 값이 미리 채워져 있어 바뀐 숫자만 고치면 되고, 오늘 이미 넣은 기록은 '이 기록 수정'·'새로 추가'·'삭제'를 고를 수 있어요. 아래 '추이 보기' 타일을 누르면 그동안의 값이 그래프와 날짜별 표로 나와요(목표선·평균 포함).</li>
 <li><b>혈압·혈당</b>: 측정기 화면 사진 또는 숫자 입력. 위험 범위면 오늘 화면에 경고가 떠요.</li>
 <li><b>정기검사</b>: 병원 검사 결과지 사진을 올리면 당화혈색소, 단백뇨(UPCR), 알부민뇨(UACR), 요단백·요잠혈, eGFR, 크레아티닌을 읽어요. 추이 탭에서 회차별로 비교돼요.</li>
@@ -783,10 +787,10 @@ ${REQ.map(([a,b])=>`<tr><td style="text-align:left">${a}</td><td>${b}</td></tr>`
 <li>PT: (MET − 1) × 인바디 기초대사량 ÷ 1440 × 분 × 강도. 기초대사량을 직접 써서 개인 체성분에 맞춤.</li>
 <li>걸음: 보폭(키×0.415) × 걸음수 × 체중 × 0.0005. 러닝머신 걸음은 중복 제외.</li>
 <li>보정: 두 인바디 사이 체지방 1kg=9,400kcal, 제지방 1kg=1,800kcal로 실제 에너지 변화를 구하고, 기록된 섭취와 비교해 보정계수를 구한 뒤 기존 값과 반씩 섞어 반영(0.75~1.4 범위).</li></ul></details>
-<details><summary>업데이트 내역</summary><ul><li>v2.1 (2026-12-13) 건강 수치 화면 정리: 입력·수정·삭제는 기록 현황의 '입력' 버튼으로 통일, 입력창을 열면 가장 최근 값이 미리 채워지고 고쳐서 저장(오늘 기록은 '이 기록 수정'·'새로 추가' 선택). 아래 타일은 체중·혈압/혈당/인바디/당화혈색소·단백뇨 추이(그래프·평균·날짜별 표) 보기로 변경.</li><li>v2.0.1 (2026-12-13) 오류 수정: 건강 수치 화면의 혈당·인바디 입력 버튼이 열리지 않던 문제.</li><li>v2.0 (2026-12-13) 지인 배포 지원: 설정 → 안내에 '지인에게 나눠 주기 · 홈 화면에 앱 만들기' 추가, 바탕화면 아이콘 추가, 기본 키·체중 값 제거(각자 문진표·체중으로 시작).</li><li>v1.9 (2026-12-13) Gemini 버전 추가: 같은 파일을 크롬(GitHub Pages 등)에서 열면 Gemini 키로 사진 분석·리포트, 폰 브라우저 음성으로 읽기, 브라우저 저장. 저장 공간이 차면 오래된 사진 미리보기 자동 정리.</li><li>v1.8 (2026-12-13) Claude 버전으로 일원화(안드로이드 APK판 중단). 매일 체중 추세로 음식 칼로리 보정계수 자동 조정(마감 때마다), 추이 화면에 실제 체중과 칼로리 예상 체중 비교 그래프·주당 변화 추가. 마감 화면에서 삼성헬스 걸음수 캡처 자동 판독. 인바디는 하루 여러 번도 입력 가능.</li><li>v1.7 (2026-12-12) 하루 마감 방식으로 변경: 저녁 마감 시간에 그날 걸음수를 직접 입력해 섭취·소모를 마감하고, 마감 때 리포트를 만들어 두었다가 설정한 리포트 시간에 가장 최근 마감 결과를 읽어 줌. 걸음 측정 시작·종료 버튼과 요일별 걸음 예약은 삭제.</li><li>v1.6 (2026-12-12) 안드로이드 앱(APK)판 추가: 헬스 커넥트로 삼성헬스 걸음수 자동 가져오기(하루 걸음수, 예약 구간, 측정 시작·종료), 예약 시간 폰 알림(걸음 측정·리포트), 휴대폰 음성, Gemini 키로 사진 분석·리포트. 두 판 사이 데이터 백업·가져오기 추가.</li><li>v1.5 (2026-12-12) 걸음 측정 추가: 지금 측정 시작/종료 버튼, 알람처럼 요일(월~일)·시작/종료 시간 예약(여러 개), 예약별·전체 켜기/끄기. 시작·종료 때 삼성헬스 걸음수 캡처의 차이로 그 시간 걸음수 계산.</li><li>v1.4 (2026-12-12) 홈 화면을 오늘 칼로리 수지·리포트와 아이콘 메뉴로 재구성(식단, 운동·걸음, 건강 수치, 추이, 리포트, 내 건강정보, 복용약, 설정). 음식·운동·건강 수치 화면 분리. 생년월일 양력·음력 선택. 허리둘레는 문진표에서 빼고 인바디 결과에서 참조(인바디에 허리둘레·복부지방률 추가).</li><li>v1.3 (2026-12-12) 건강 문진표 추가(국가건강검진 문진표 형식: 생년월일·성별·혈액형·키·허리둘레, 질환력·약물치료, 가족력, B형간염, 흡연·전자담배, 음주, 신체활동, 알레르기) — 처음 실행 시 자동으로 열림. 복용약 관리(처방전 사진 판독, 중단일 기록). 나이·성별·키를 기초대사량에, 질환력으로 혈압 목표(130/80 또는 140/90), 복용약·알레르기 경고, 리포트 맞춤 조언에 반영.</li><li>v1.2 (2026-12-12) 디자인·색감을 한골프와 같은 초록 그라데이션·금색 라인·둥근 카드 스타일로 변경.</li><li>v1.1 (2026-12-12) 리포트 예약 시간 직접 입력(리포트 탭), 매일 체중·혈압 함께 입력, 정기검사(당화혈색소·단백뇨 등 3개월) 입력·사진 판독, 오늘 화면 기록 현황(측정 주기 알림), 매일 체중 그래프.</li><li>v1.0 (2026-12-12) 최초 버전: 칼로리 입·출력, 음식 사진·글 분석, 걷기·PT·걸음수, 인바디 판독·보정, 혈압·혈당, 예약 음성 리포트.</li></ul></details>
+<details><summary>업데이트 내역</summary><ul><li>v2.2 (2026-12-13) 인바디 허리둘레 단위를 인치/cm로 바꿀 수 있게 함(처음은 인치, 한 번 고르면 바꿀 때까지 유지). 화면·표·내 건강정보의 허리둘레도 고른 단위로 표시.</li><li>v2.1 (2026-12-13) 건강 수치 화면 정리: 입력·수정·삭제는 기록 현황의 '입력' 버튼으로 통일, 입력창을 열면 가장 최근 값이 미리 채워지고 고쳐서 저장(오늘 기록은 '이 기록 수정'·'새로 추가' 선택). 아래 타일은 체중·혈압/혈당/인바디/당화혈색소·단백뇨 추이(그래프·평균·날짜별 표) 보기로 변경.</li><li>v2.0.1 (2026-12-13) 오류 수정: 건강 수치 화면의 혈당·인바디 입력 버튼이 열리지 않던 문제.</li><li>v2.0 (2026-12-13) 지인 배포 지원: 설정 → 안내에 '지인에게 나눠 주기 · 홈 화면에 앱 만들기' 추가, 바탕화면 아이콘 추가, 기본 키·체중 값 제거(각자 문진표·체중으로 시작).</li><li>v1.9 (2026-12-13) Gemini 버전 추가: 같은 파일을 크롬(GitHub Pages 등)에서 열면 Gemini 키로 사진 분석·리포트, 폰 브라우저 음성으로 읽기, 브라우저 저장. 저장 공간이 차면 오래된 사진 미리보기 자동 정리.</li><li>v1.8 (2026-12-13) Claude 버전으로 일원화(안드로이드 APK판 중단). 매일 체중 추세로 음식 칼로리 보정계수 자동 조정(마감 때마다), 추이 화면에 실제 체중과 칼로리 예상 체중 비교 그래프·주당 변화 추가. 마감 화면에서 삼성헬스 걸음수 캡처 자동 판독. 인바디는 하루 여러 번도 입력 가능.</li><li>v1.7 (2026-12-12) 하루 마감 방식으로 변경: 저녁 마감 시간에 그날 걸음수를 직접 입력해 섭취·소모를 마감하고, 마감 때 리포트를 만들어 두었다가 설정한 리포트 시간에 가장 최근 마감 결과를 읽어 줌. 걸음 측정 시작·종료 버튼과 요일별 걸음 예약은 삭제.</li><li>v1.6 (2026-12-12) 안드로이드 앱(APK)판 추가: 헬스 커넥트로 삼성헬스 걸음수 자동 가져오기(하루 걸음수, 예약 구간, 측정 시작·종료), 예약 시간 폰 알림(걸음 측정·리포트), 휴대폰 음성, Gemini 키로 사진 분석·리포트. 두 판 사이 데이터 백업·가져오기 추가.</li><li>v1.5 (2026-12-12) 걸음 측정 추가: 지금 측정 시작/종료 버튼, 알람처럼 요일(월~일)·시작/종료 시간 예약(여러 개), 예약별·전체 켜기/끄기. 시작·종료 때 삼성헬스 걸음수 캡처의 차이로 그 시간 걸음수 계산.</li><li>v1.4 (2026-12-12) 홈 화면을 오늘 칼로리 수지·리포트와 아이콘 메뉴로 재구성(식단, 운동·걸음, 건강 수치, 추이, 리포트, 내 건강정보, 복용약, 설정). 음식·운동·건강 수치 화면 분리. 생년월일 양력·음력 선택. 허리둘레는 문진표에서 빼고 인바디 결과에서 참조(인바디에 허리둘레·복부지방률 추가).</li><li>v1.3 (2026-12-12) 건강 문진표 추가(국가건강검진 문진표 형식: 생년월일·성별·혈액형·키·허리둘레, 질환력·약물치료, 가족력, B형간염, 흡연·전자담배, 음주, 신체활동, 알레르기) — 처음 실행 시 자동으로 열림. 복용약 관리(처방전 사진 판독, 중단일 기록). 나이·성별·키를 기초대사량에, 질환력으로 혈압 목표(130/80 또는 140/90), 복용약·알레르기 경고, 리포트 맞춤 조언에 반영.</li><li>v1.2 (2026-12-12) 디자인·색감을 한골프와 같은 초록 그라데이션·금색 라인·둥근 카드 스타일로 변경.</li><li>v1.1 (2026-12-12) 리포트 예약 시간 직접 입력(리포트 탭), 매일 체중·혈압 함께 입력, 정기검사(당화혈색소·단백뇨 등 3개월) 입력·사진 판독, 오늘 화면 기록 현황(측정 주기 알림), 매일 체중 그래프.</li><li>v1.0 (2026-12-12) 최초 버전: 칼로리 입·출력, 음식 사진·글 분석, 걷기·PT·걸음수, 인바디 판독·보정, 혈압·혈당, 예약 음성 리포트.</li></ul></details>
 <p class="mute" style="font-size:13px">이 앱의 계산과 조언은 참고용이며 진료를 대신하지 않아요. 약 복용·식이 제한은 주치의 지시를 따르세요.</p>`;
 }
-const REQ=[['하루 칼로리 섭취·소모 계산','구현'],['음식 사진으로 칼로리 자동 계산','구현'],['사진이 어려울 때 음식·양 수기 입력','구현(+칼로리 직접 입력)'],['식사 외 모든 음식 실시간 입력','구현'],['주 1~2회 인바디 사진으로 계산 보정','구현(+매일 체중 추세 보정)'],['기초대사량 기반 운동 소모 계산','구현'],['걷기 시간·속도·경사 + 체중 반영','구현'],['PT 종목·시간 입력 → 칼로리','구현(+AI 종목 분리)'],['폰 센서 만보기 상시 측정','대체: 링크 앱은 센서 접근 불가 → 삼성헬스 캡처/수기'],['설정 시간 음성·리포트 안내와 조언','구현(앱을 열 때 실행)'],['리포트 예약 시간 직접 입력','구현(리포트 탭)'],['혈압·혈당 사진/수기 입력 → 조언 반영','구현'],['체중·혈압 매일 입력','구현(함께 입력)'],['혈당·인바디 주 1~2회 입력','구현(기록 현황 알림)'],['당화혈색소·단백뇨 3개월 주기 입력','구현(정기검사·결과지 판독)'],['디자인·색감 한골프와 통일','구현'],['초기 기본값 문진표(생년월일·성별·혈액형·가족력 등, 건강검진 문진표 활용)','구현(첫 실행 시 자동, 설정에서 수정)'],['복용약 입력·수시 업데이트','구현(처방전 사진 판독, 중단일 기록)'],['문진표·복용약을 계산·조언에 활용','구현(기초대사량, 혈압 목표, 약·알레르기 경고, 리포트)'],['허리둘레는 인바디 결과로 참조','구현'],['생년월일 양력·음력 선택','구현(음력은 나이 계산 시 약 한 달 보정)'],['음식 / 하루 1회 이하 수치 / 운동·걸음 화면 분리','구현(식단·건강 수치·운동·걸음)'],['홈 화면 = 리포트 결과 + 아이콘 메뉴 (한골프 방식)','구현'],['걸음 측정 버튼·요일 예약','삭제(하루 마감 방식으로 변경)'],['매일 저녁 걸음수 직접 입력으로 하루 마감','구현(마감 시간 직접 입력)'],['리포트: 설정 시간에 최근 마감 결과 읽기','구현'],['삼성헬스 걸음수','매일 마감 때 수기 입력 또는 캡처 판독'],['안드로이드 APK판','중단'],['Gemini 버전','구현(같은 파일을 크롬에서 열면 Gemini 모드)'],['지인 배포·바탕화면 설치 안내','구현(설정 → 안내, 앱 아이콘)'],['데이터 백업·가져오기','구현'],['음식 사진 분석 결과 저장·체중 추적으로 칼로리 보정','구현(매일 자동, 인바디로도 보정)'],['인바디·혈당 언제든 입력','구현'],['건강 수치 입력은 오른쪽 입력 버튼으로 통일, 최근 값 미리 채움·수정','구현'],['건강 수치 아래 타일은 추이(그래프·표) 보기','구현']];
+const REQ=[['하루 칼로리 섭취·소모 계산','구현'],['음식 사진으로 칼로리 자동 계산','구현'],['사진이 어려울 때 음식·양 수기 입력','구현(+칼로리 직접 입력)'],['식사 외 모든 음식 실시간 입력','구현'],['주 1~2회 인바디 사진으로 계산 보정','구현(+매일 체중 추세 보정)'],['기초대사량 기반 운동 소모 계산','구현'],['걷기 시간·속도·경사 + 체중 반영','구현'],['PT 종목·시간 입력 → 칼로리','구현(+AI 종목 분리)'],['폰 센서 만보기 상시 측정','대체: 링크 앱은 센서 접근 불가 → 삼성헬스 캡처/수기'],['설정 시간 음성·리포트 안내와 조언','구현(앱을 열 때 실행)'],['리포트 예약 시간 직접 입력','구현(리포트 탭)'],['혈압·혈당 사진/수기 입력 → 조언 반영','구현'],['체중·혈압 매일 입력','구현(함께 입력)'],['혈당·인바디 주 1~2회 입력','구현(기록 현황 알림)'],['당화혈색소·단백뇨 3개월 주기 입력','구현(정기검사·결과지 판독)'],['디자인·색감 한골프와 통일','구현'],['초기 기본값 문진표(생년월일·성별·혈액형·가족력 등, 건강검진 문진표 활용)','구현(첫 실행 시 자동, 설정에서 수정)'],['복용약 입력·수시 업데이트','구현(처방전 사진 판독, 중단일 기록)'],['문진표·복용약을 계산·조언에 활용','구현(기초대사량, 혈압 목표, 약·알레르기 경고, 리포트)'],['허리둘레는 인바디 결과로 참조','구현'],['생년월일 양력·음력 선택','구현(음력은 나이 계산 시 약 한 달 보정)'],['음식 / 하루 1회 이하 수치 / 운동·걸음 화면 분리','구현(식단·건강 수치·운동·걸음)'],['홈 화면 = 리포트 결과 + 아이콘 메뉴 (한골프 방식)','구현'],['걸음 측정 버튼·요일 예약','삭제(하루 마감 방식으로 변경)'],['매일 저녁 걸음수 직접 입력으로 하루 마감','구현(마감 시간 직접 입력)'],['리포트: 설정 시간에 최근 마감 결과 읽기','구현'],['삼성헬스 걸음수','매일 마감 때 수기 입력 또는 캡처 판독'],['안드로이드 APK판','중단'],['Gemini 버전','구현(같은 파일을 크롬에서 열면 Gemini 모드)'],['지인 배포·바탕화면 설치 안내','구현(설정 → 안내, 앱 아이콘)'],['데이터 백업·가져오기','구현'],['음식 사진 분석 결과 저장·체중 추적으로 칼로리 보정','구현(매일 자동, 인바디로도 보정)'],['인바디·혈당 언제든 입력','구현'],['건강 수치 입력은 오른쪽 입력 버튼으로 통일, 최근 값 미리 채움·수정','구현'],['건강 수치 아래 타일은 추이(그래프·표) 보기','구현'],['인바디 허리둘레 인치/cm 전환(초기 인치, 선택 유지)','구현']];
 const fld=(l,h)=>`<label class="f"><span>${l}</span>${h}</label>`;
 
 /* ---------- 입력 시트 ---------- */
@@ -886,7 +890,7 @@ const OCR={
  meds:'처방전, 약봉투 또는 약 상자 사진이다. 약마다 읽어 JSON만 출력: {"meds":[{"name":"제품명과 함량","ingr":"성분명(알면)","freq":"복용법(예: 1일 1회 아침 식후)","pur":"용도 분류(예: 혈압, 당뇨, 고지혈증)","start":"조제일 YYYY-MM-DD 또는 null"}]}',
  lab:'병원 혈액·소변 검사 결과지 사진이다. 값을 정확히 읽어 JSON만 출력(없거나 읽을 수 없으면 null): {"date":"YYYY-MM-DD","a1c":당화혈색소 %,"upcr":소변 단백/크레아티닌비 mg/g(g/g이면 1000을 곱함),"uacr":소변 알부민/크레아티닌비 mg/g,"dip":요단백 시험지 결과("음성","±","1+","2+","3+","4+" 중 하나),"hema":요잠혈 결과(같은 표기),"egfr":eGFR,"cr":크레아티닌 mg/dL}',
  steps:'스마트폰 건강 앱(삼성헬스 등)의 걸음수 화면 캡처다. JSON만 출력: {"steps":걸음수 정수,"date":"YYYY-MM-DD" 또는 null}',
- inbody:'인바디(InBody) 체성분 결과지 사진이다. 값을 정확히 읽어 JSON만 출력(읽을 수 없으면 null): {"date":"YYYY-MM-DD","weight":체중kg,"smm":골격근량kg,"bfm":체지방량kg,"pbf":체지방률%,"bmr":기초대사량kcal,"bmi":BMI,"vfl":내장지방레벨,"waist":허리둘레cm,"whr":복부지방률,"score":인바디점수}'
+ inbody:'인바디(InBody) 체성분 결과지 사진이다. 값을 정확히 읽어 JSON만 출력(읽을 수 없으면 null): {"date":"YYYY-MM-DD","weight":체중kg,"smm":골격근량kg,"bfm":체지방량kg,"pbf":체지방률%,"bmr":기초대사량kcal,"bmi":BMI,"vfl":내장지방레벨,"waist":허리둘레를 cm로(결과지가 인치면 2.54를 곱해 cm로),"whr":복부지방률,"score":인바디점수}'
 };
 async function onFile(inp){
   const f=inp.files?.[0],kind=inp.dataset.ocr;if(!f)return;
@@ -896,7 +900,7 @@ async function onFile(inp){
   const st=$('#ocrst');st.innerHTML='<span class="spin"></span>사진 읽는 중…';
   try{const j=await ask(OCR[kind],[blob]);
     if(kind==='meds'){const ms=(j&&j.meds)||[];$('#medrows').insertAdjacentHTML('beforeend',ms.map(m=>medRow({...m,start:m.start||''})).join(''));st.textContent=ms.length?`약 ${ms.length}개를 읽었어요. 확인 후 저장하세요.`:'약을 찾지 못했어요. 직접 추가하세요.';return}
-    for(const[k,v]of Object.entries(j||{})){const el=$('#f-'+k);if(el&&v!=null&&v!==''){el.value=v;el.dataset.dirty='1'}}
+    for(const[k,v]of Object.entries(j||{})){const el=$('#f-'+k);if(el&&v!=null&&v!==''){el.value=(k==='waist'&&kind==='inbody')?toUnit(v):v;el.dataset.dirty='1'}}
     {const e=$('#f-steps');if(kind==='steps'&&e&&e.dataset.d)cPrev(e.dataset.d)}
     st.textContent='읽은 값을 확인하고 틀린 곳은 고친 뒤 저장하세요.';
   }catch(e){st.textContent='읽기 실패: '+(e.message||e.code||'')+' — 직접 입력하세요.'}
@@ -997,7 +1001,8 @@ document.addEventListener('click',e=>{
     case 'qnext':if(S.qstep>=QS.length-1)qSave(true);else qShow(S.qstep+1);break;case 'qsave':qSave(false);break;
     case 'addmed':$('#medrows').insertAdjacentHTML('beforeend',medRow({}));break;case 'rmmed':b.closest('.med').remove();break;
     case 'savemeds':S.set.meds=collectMeds();saveSet();close();toast('복용약을 저장했어요');break;
-    case 's-bp':sBP();break;case 'trend':sTrend(g);break;case 's-glu':sGlu();break;case 's-inbody':sInbody();break;case 's-daily':sDaily();break;case 's-lab':sLab();break;
+    case 's-bp':sBP();break;case 'trend':sTrend(g);break;
+    case 'wunit':{if(wUnit()===g)break;const e=$('#f-waist');if(e&&e.value!==''){const v=+e.value;e.value=g==='in'?+(v/2.54).toFixed(1):+(v*2.54).toFixed(1)}S.set.waistUnit=g;saveSet();document.querySelectorAll('[data-act=wunit]').forEach(x=>x.classList.toggle('on',x.dataset.arg===g));break}case 's-glu':sGlu();break;case 's-inbody':sInbody();break;case 's-daily':sDaily();break;case 's-lab':sLab();break;
     case 'savedaily':{const d=$('#f-date').value,t=$('#f-time').value,w=num('#f-weight'),sy=num('#f-sys'),di=num('#f-dia'),pu=num('#f-pulse')||null;let n=0;
       if(w&&(dirty('f-weight')||S.items.has('weight-'+d))){put({id:'weight-'+d,kind:'weight',value:w,date:d,time:t});n++}
       if(sy&&di){if(g){const o=S.items.get(g);if(o){put({...o,sys:sy,dia:di,pulse:pu,date:d,time:t});n++}}else if(dirty('f-sys','f-dia','f-pulse')||!latestOf('bp')){put({kind:'bp',sys:sy,dia:di,pulse:pu,date:d,time:t});n++}}
@@ -1032,6 +1037,7 @@ document.addEventListener('click',e=>{
       if(!g&&latestOf('glu')&&!dirty('f-value','f-gtype'))return toast('최근 기록과 같아요. 지금 잰 값으로 고쳐 주세요');
       if(g){const o=S.items.get(g);if(o){i.id=o.id;i.ts=o.ts}}put(i);close();toast(g?'혈당 수정':'혈당 저장');break}
     case 'saveinbody':{const i={kind:'inbody',date:$('#f-date').value,time:'07:00'};for(const[k]of IBF){const v=$('#f-'+k).value;i[k]=v===''?null:+v}
+      if(i.waist!=null&&wUnit()==='in')i.waist=+(i.waist*2.54).toFixed(1);
       if(!i.weight)return toast('체중은 꼭 필요해요');
       if(!g&&latestOf('inbody')&&!dirty('f-date',...IBF.map(([k])=>'f-'+k)))return toast('최근 기록과 같아요. 새 결과지 값으로 고쳐 주세요');
       if(g){const o=S.items.get(g);if(o){i.id=o.id;i.time=o.time;i.ts=o.ts}}put(i);close();setTimeout(()=>toast(recalib(),6000),300);break}
