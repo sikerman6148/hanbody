@@ -73,6 +73,24 @@ header h1 span{color:#f3c74f}
 .ck:last-child{border-bottom:0}
 .doc .dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}.doc .dh b{font-size:17px}.doc .dh span{font-size:13px;color:var(--ok);font-weight:700}.dt{white-space:pre-wrap;font-size:16px;line-height:1.75}
 .meal{padding:12px 14px}.mh2{display:flex;justify-content:space-between;align-items:baseline}.mh2 b{font-size:18px;color:var(--ok)}.mh2 span{font-weight:800}.meal .tl{box-shadow:none;border:0;padding:0;margin-top:4px;background:transparent}.mb{display:flex;gap:6px;margin-top:8px}.mb button{flex:1;min-height:42px;font-size:15px}
+#docv{position:fixed;inset:0;z-index:30;background:rgb(6 30 18/.72);display:flex;align-items:flex-end;justify-content:center}#docv[hidden]{display:none}
+.dpanel{width:100%;max-width:480px;max-height:96vh;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+.dtop{display:flex;align-items:center;gap:8px}.dtop b{font-size:18px;color:var(--ok)}.dtop small{flex:1;color:var(--mute)}.dtop button{min-height:38px}
+.dstage{margin:10px auto 0;max-width:300px}.docsvg{width:100%;height:auto;display:block;border-radius:24px;box-shadow:var(--sh)}
+.dsub{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:12px;min-height:120px}
+.dprev{margin:0;font-size:14px;color:var(--mute);min-height:20px}.dcur{margin:6px 0 0;font-size:19px;font-weight:700;line-height:1.55}.dprog{margin:6px 0 0;font-size:12px;color:var(--mute);text-align:right}
+.dctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.dall{margin-top:10px;font-size:15px;line-height:1.7}.dall p{margin:0 0 6px;color:var(--mute)}.dall p.on{color:var(--ink);font-weight:700}.dnote{font-size:12px;margin:10px 0 0}
+.docsvg .deyes{transform-origin:120px 104px;animation:blink 4.2s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.docsvg .dhead{transform-origin:120px 170px;animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:rotate(1.2deg) translateY(1px)}}
+.docsvg .mopen{opacity:0;transform-origin:120px 137px}
+.docsvg.talk .mopen{animation:talk .32s ease-in-out infinite alternate}.docsvg.talk .msmile{opacity:0}
+@keyframes talk{0%{opacity:1;transform:scaleY(.25)}100%{opacity:1;transform:scaleY(1)}}
+.docsvg .darm{transform-origin:196px 250px}.docsvg.talk .darm{animation:wave 1.6s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(-5deg)}}
+.docsvg.talk .dhead{animation:bob 1.2s ease-in-out infinite}
 .miss{border-left:5px solid var(--in)}.miss .ck button{min-height:38px;padding:0 10px;font-size:14px}
 .lnk{border:0;background:none;box-shadow:none;min-height:32px;padding:0 4px;color:var(--ok);text-decoration:underline;font-weight:800}
 .st2{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--mute)}
@@ -185,7 +203,7 @@ const sgn=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const WD='일월화수목금토';
 const dlab=s=>{const [y,m,d]=s.split('-').map(Number);const w=new Date(y,m-1,d).getDay();return `${m}월 ${d}일 (${WD[w]})`+(s===today()?' 오늘':'')};
-const VER='2.8';
+const VER='2.9';
 
 const DEF={height:'',weight:'',age:'',sex:'M',goal:'',deficit:500,living:10,carry:true,closeOn:true,closeT:'',repOn:false,repT:'',played:'',health:'',k:1,kHist:[]};
 const S={items:new Map(),set:{...DEF},day:today(),tab:'today',uid:null,db:null,sample:null,tts:null,touched:false,ready:false,busy:false,tried:{},pend:null};
@@ -341,9 +359,10 @@ async function gemini(prompt,o){
   const j=await r.json();return {text:((j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).map(p=>p.text||'').join('')};
 }
 const GEM=!NAT&&!(window.claude&&window.claude.use);
-const webTts={speak:t=>new Promise(res=>{const ss=window.speechSynthesis;if(!ss){toast('이 브라우저는 음성 읽기를 지원하지 않아요');return res()}ss.cancel();
-  const parts=String(t).match(/[^.!?。\n]+[.!?。]?/g)||[String(t)];const v=ss.getVoices().find(x=>/^ko/i.test(x.lang));let left=parts.length;
-  parts.forEach(p=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang='ko-KR';if(v)u.voice=v;u.rate=1;u.onend=u.onerror=()=>{if(--left<=0)res()};ss.speak(u)})}),stop:()=>{try{speechSynthesis.cancel()}catch(e){}}};
+const webTts={speak:(t,o)=>new Promise(res=>{const ss=window.speechSynthesis;if(!ss){toast('이 브라우저는 음성 읽기를 지원하지 않아요');return res()}ss.cancel();
+  const parts=Array.isArray(t)?t:(String(t).match(/[^.!?。\n]+[.!?。]?/g)||[String(t)]);const v=ss.getVoices().find(x=>/^ko/i.test(x.lang));let left=parts.length;
+  parts.forEach((p,k)=>{const u=new SpeechSynthesisUtterance(String(p).trim());u.lang='ko-KR';if(v)u.voice=v;u.rate=1;u.onstart=()=>{o&&o.onLine&&o.onLine(k)};u.onend=u.onerror=()=>{if(--left<=0)res()};ss.speak(u)})}),
+  stop:()=>{try{speechSynthesis.cancel()}catch(e){}},pause:()=>{try{speechSynthesis.pause()}catch(e){}},resume:()=>{try{speechSynthesis.resume()}catch(e){}}};
 if(GEM){S.sample=gemini;S.tts=webTts}
 if(NAT){S.sample=gemini;S.tts={speak:t=>new Promise(res=>{S.ttsRes=res;NAT.speak(String(t))}),stop:()=>{NAT.stopSpeak();if(S.ttsRes){S.ttsRes();S.ttsRes=null}}}}
 function natCard(){
@@ -503,6 +522,68 @@ function sTrend(k){
   }
   open(head({wbp:'체중·혈압 추이',glu:'혈당 추이',ib:'인바디 추이',lab:'당화혈색소·단백뇨 추이'}[k])+h+`<p class="mute" style="font-size:13px;margin-top:12px">입력·수정은 건강 수치 화면의 '추가·수정' 버튼에서 해요.</p>`);
 }
+
+/* ---------- 일일 닥터 캐릭터 ---------- */
+const DOC_SVG=`<svg viewBox="0 0 240 250" class="docsvg" aria-hidden="true">
+<defs><linearGradient id="dbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f5ec"/><stop offset="1" stop-color="#cfe8d6"/></linearGradient></defs>
+<rect width="240" height="250" rx="24" fill="url(#dbg)"/>
+<g opacity=".5"><rect x="168" y="26" width="52" height="38" rx="6" fill="#fff"/><path d="M174 48h10l4-8 6 16 4-8h16" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="dbody">
+<path d="M40 250c2-46 30-72 80-72s78 26 80 72z" fill="#fff" stroke="#d5ddd8" stroke-width="2"/>
+<path d="M96 180l24 34 24-34" fill="#1b8a4f"/><path d="M104 178l16 22 16-22" fill="#15733f"/>
+<path d="M96 180l-14 70M144 180l14 70" stroke="#d5ddd8" stroke-width="2"/>
+<rect x="146" y="206" width="40" height="15" rx="4" fill="#1b8a4f"/><text x="166" y="217" text-anchor="middle" font-size="8" fill="#fff" font-weight="700">한바디</text>
+<path d="M92 184c-8 20-6 36 6 44" fill="none" stroke="#455a64" stroke-width="4" stroke-linecap="round"/><path d="M148 184c8 20 6 36-6 44" fill="none" stroke="#455a64" stroke-width="4" stroke-linecap="round"/>
+<path d="M98 228c8 8 36 8 44 0" fill="none" stroke="#455a64" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="238" r="8" fill="#cfd8dc" stroke="#78909c" stroke-width="2"/>
+<g class="darm"><path d="M196 250c4-30 2-52-8-66" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><path d="M196 250c4-30 2-52-8-66" fill="none" stroke="#d5ddd8" stroke-width="2" stroke-dasharray="0 0"/><circle cx="186" cy="180" r="10" fill="#f2c9a0"/><path d="M180 172v-12M186 170v-14M192 172v-11" stroke="#f2c9a0" stroke-width="5" stroke-linecap="round"/></g>
+</g>
+<g class="dhead">
+<rect x="110" y="150" width="20" height="26" rx="8" fill="#e8b98e"/>
+<ellipse cx="78" cy="112" rx="8" ry="11" fill="#f2c9a0"/><ellipse cx="162" cy="112" rx="8" ry="11" fill="#f2c9a0"/>
+<ellipse cx="120" cy="108" rx="42" ry="50" fill="#f2c9a0"/>
+<path d="M78 98c-2-34 18-50 42-50s46 14 42 50c-6-18-16-24-24-22-10-8-34-8-44 2-8-2-14 6-16 20z" fill="#3e3a39"/>
+<path d="M96 86q10-6 18 0M126 86q8-6 18 0" stroke="#3e3a39" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<g class="deyes"><ellipse cx="104" cy="104" rx="4.2" ry="4.6" fill="#2b2b2b"/><ellipse cx="136" cy="104" rx="4.2" ry="4.6" fill="#2b2b2b"/><circle cx="105.5" cy="102.5" r="1.3" fill="#fff"/><circle cx="137.5" cy="102.5" r="1.3" fill="#fff"/></g>
+<rect x="91" y="93" width="26" height="22" rx="8" fill="none" stroke="#5d4037" stroke-width="2.6"/><rect x="123" y="93" width="26" height="22" rx="8" fill="none" stroke="#5d4037" stroke-width="2.6"/><path d="M117 103h6" stroke="#5d4037" stroke-width="2.6"/>
+<path d="M120 112q-4 10 0 12" stroke="#d9a476" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<ellipse cx="96" cy="124" rx="7" ry="4" fill="#f4a3a3" opacity=".45"/><ellipse cx="144" cy="124" rx="7" ry="4" fill="#f4a3a3" opacity=".45"/>
+<path class="msmile" d="M108 134q12 10 24 0" stroke="#8d4a3b" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g class="mopen"><ellipse cx="120" cy="137" rx="10" ry="7" fill="#7a2e2a"/><ellipse cx="120" cy="141" rx="6" ry="3" fill="#e57373"/></g>
+</g></svg>`;
+function docLines(t){
+  const raw=String(t).replace(/\s+\n/g,'\n').split(/(?<=[.!?。])\s+|\n+/).map(x=>x.trim()).filter(Boolean),out=[];
+  for(const x of raw){if(out.length&&(out.at(-1).length<14||x.length<8))out[out.length-1]+=' '+x;else out.push(x)}
+  return out.length?out:[String(t)];
+}
+function docOpen(it){
+  const lines=docLines(it.text);S.doc={lines,i:-1,state:'idle',id:it.id};
+  let el=$('#docv');if(!el){el=document.createElement('div');el.id='docv';document.body.appendChild(el)}
+  el.innerHTML=`<div class="dpanel" role="dialog" aria-modal="true" aria-label="일일 닥터 소견">
+<div class="dtop"><b>일일 닥터 진료실</b><small>${esc(dlab(it.date))} 마감 결과 소견</small><button data-act="docx" aria-label="닫기">닫기</button></div>
+<div class="dstage">${DOC_SVG}</div>
+<div class="dsub"><p class="dprev" id="dprev"></p><p class="dcur" id="dcur">준비 중…</p><p class="dprog" id="dprog"></p></div>
+<div class="dctl"><button class="pri" data-act="docplay" id="dplay">일시정지</button><button data-act="docstop">처음부터</button><button data-act="docall">전체 글</button></div>
+<div class="dall" id="dall" hidden>${lines.map((l,i)=>`<p data-i="${i}">${esc(l)}</p>`).join('')}</div>
+<p class="mute dnote">AI가 기록을 바탕으로 만든 참고 소견이며 실제 진료를 대신하지 않아요.</p></div>`;
+  el.hidden=false;document.body.style.overflow='hidden';docPlay(0);
+}
+function docShow(i){
+  const d=S.doc;if(!d)return;d.i=i;const c=$('#dcur'),p=$('#dprev'),g=$('#dprog');if(!c)return;
+  c.textContent=d.lines[i]||'';p.textContent=i>0?d.lines[i-1]:'';g.textContent=`${i+1} / ${d.lines.length}`;
+  document.querySelectorAll('#dall p').forEach(x=>x.classList.toggle('on',+x.dataset.i===i));
+}
+function docTalk(on){const s=document.querySelector('#docv .docsvg');if(s)s.classList.toggle('talk',!!on);const b=$('#dplay');if(b)b.textContent=on?'일시정지':(S.doc&&S.doc.state==='paused'?'계속':'다시 듣기')}
+function docPlay(from){
+  const d=S.doc;if(!d)return;const L=d.lines.slice(from);
+  if(!S.tts){docShow(0);$('#dcur').textContent=d.lines.join(' ');toast('이 환경에서는 음성을 낼 수 없어 글로 보여 드려요',4000);return}
+  d.state='speaking';docTalk(true);docShow(from);
+  if(S.tts.onLine&&!S.docHooked){S.docHooked=1;S.tts.onLine(e=>{const m=/^L(\d+)$/.exec(e&&e.id||'');if(m&&S.doc)docShow(+m[1])});if(S.tts.onState)S.tts.onState(e=>{if(!S.doc)return;if(e.state==='speaking'){S.doc.state='speaking';docTalk(true)}else if(e.state==='paused'){S.doc.state='paused';docTalk(false)}else if(e.state==='idle'){S.doc.state='idle';docTalk(false)}})}
+  let p;
+  if(S.tts.onLine)p=S.tts.speak(L.map((x,k)=>({text:x,id:'L'+(from+k),language:'ko'})));
+  else p=S.tts.speak(L,{onLine:k=>docShow(from+k)});
+  Promise.resolve(p).then(()=>{if(S.doc&&S.doc.state!=='paused'){S.doc.state='idle';docTalk(false);docShow(d.lines.length-1)}}).catch(e=>{if(S.doc){S.doc.state='idle';docTalk(false)}if(e&&e.code&&!/stop|viewer/.test(e.code))toast('음성 재생 불가 ('+e.code+')')});
+}
+function docClose(){try{S.tts&&S.tts.stop&&S.tts.stop()}catch(e){}S.doc=null;const el=$('#docv');if(el){el.hidden=true;el.innerHTML=''}if($('#sheet').hidden)document.body.style.overflow=''}
 
 /* ---------- 계산 ---------- */
 const all=k=>[...S.items.values()].filter(i=>i.kind===k);
@@ -829,7 +910,7 @@ ${fld('마감 시간',`<input id="s-closeT" type="time" value="${esc(S.set.close
 function vHelp(){
   const s=S.set;
   return `<div class="help" style="margin-top:12px"><details open><summary>사용 설명서</summary><ol>
-<li><b>두 가지 버전</b>: Claude 앱 링크로 열면 Claude 버전(Claude가 사진 분석·리포트, 기록은 Claude 계정에 저장), 크롬에서 hanbody.html 주소로 열면 Gemini 버전(설정에 Gemini 키 입력, 기록은 그 폰 브라우저에 저장)이에요. 기능과 화면은 같고, 기록은 설정 → 데이터 백업으로 서로 옮길 수 있어요.</li><li><b>화면 구성</b>: 홈에는 오늘 칼로리 수지, 아이콘 메뉴 6개(일일 칼로리 섭취량·일일 칼로리 소모량·건강 수치·일일 닥터·설정·사용 설명), 최근 일일 닥터 소견이 있어요. 아이콘을 눌러 들어가고 '‹ 홈'이나 폰 뒤로가기로 돌아와요. 섭취량·소모량·건강 수치 화면은 위쪽 ‹ › 로 날짜를 바꿔요.</li><li><b>건강 수치</b>: 위 탭 세 개로 나뉘어요. '입력'은 기록 현황과 오늘 넣은 수치, '수치 추이'는 체중·혈압/혈당/인바디/당화혈색소·단백뇨 그래프와 표, '체중·칼로리 분석'은 14일 섭취·소모, 실제 체중과 칼로리 예상 체중 비교, 칼로리 보정계수예요.</li><li><b>일일 닥터</b>: 하루를 마감하면 그날 결과와 최근 기록, 문진표, 복용약을 바탕으로 가정의학과 전문의 관점의 소견(종합 판단, 칼로리·체중, 혈압·혈당·검사, 식사, 내일의 생활 처방, 필요 시 진료 권고)이 만들어져요. 일일 닥터 화면 맨 위에서 최근 소견을 글로 보고 '음성으로 듣기'로 들을 수 있어요. '소견 자동으로 읽어주기'를 체크하고 시간을 저장하면 그 시간에 자동으로 읽어 줘요(앱이 닫혀 있었다면 그 뒤 처음 열 때 화면을 한 번 누르면 읽어요). 체크를 끄면 자동으로 읽지 않고 직접 보고 들으면 돼요. 지난 소견은 아래에 날짜별로 접혀 있어요. AI 소견이라 실제 진료를 대신하지 않아요.</li><li><b>설정</b>: 내 건강정보(문진표)·복용약·체중 목표·백업을 한곳에서 관리해요.</li><li><b>처음 설정 — 건강 문진표</b>: 처음 열면 문진표가 자동으로 떠요(국가건강검진 문진표 형식, 6단계). 생년월일(양력·음력)·성별·혈액형·키, 진단받은 질환과 약물치료 여부, 가족력, 흡연·음주, 평소 신체활동, 알레르기, 복용 중인 약을 입력하세요. 중간에 '여기까지 저장'도 돼요. 나중에 설정 → 문진표 수정에서 고칠 수 있어요.</li><li><b>복용약 관리</b>: 설정 → 복용약 관리에서 처방전·약봉투 사진을 올리면 약 이름·복용법을 읽어요. 약이 바뀌면 새 약을 추가하고, 끊은 약은 중단일을 넣으세요.</li><li><b>문진표 활용</b>: 나이·성별·키로 기초대사량을 계산하고(인바디 전), 당뇨·콩팥병·심뇌혈관질환이 있으면 혈압 목표를 130/80으로 잡아요. 메트포르민 복용 중 음주, 저혈당 위험 약 복용 중 운동, 음식 알레르기는 경고로 알려 주고, 리포트 조언에도 모두 반영돼요.</li><li><b>체중 목표 설정</b>: 기준 체중, 목표 체중, 하루 목표 적자를 넣고 저장하세요.</li>
+<li><b>두 가지 버전</b>: Claude 앱 링크로 열면 Claude 버전(Claude가 사진 분석·리포트, 기록은 Claude 계정에 저장), 크롬에서 hanbody.html 주소로 열면 Gemini 버전(설정에 Gemini 키 입력, 기록은 그 폰 브라우저에 저장)이에요. 기능과 화면은 같고, 기록은 설정 → 데이터 백업으로 서로 옮길 수 있어요.</li><li><b>화면 구성</b>: 홈에는 오늘 칼로리 수지, 아이콘 메뉴 6개(일일 칼로리 섭취량·일일 칼로리 소모량·건강 수치·일일 닥터·설정·사용 설명), 최근 일일 닥터 소견이 있어요. 아이콘을 눌러 들어가고 '‹ 홈'이나 폰 뒤로가기로 돌아와요. 섭취량·소모량·건강 수치 화면은 위쪽 ‹ › 로 날짜를 바꿔요.</li><li><b>건강 수치</b>: 위 탭 세 개로 나뉘어요. '입력'은 기록 현황과 오늘 넣은 수치, '수치 추이'는 체중·혈압/혈당/인바디/당화혈색소·단백뇨 그래프와 표, '체중·칼로리 분석'은 14일 섭취·소모, 실제 체중과 칼로리 예상 체중 비교, 칼로리 보정계수예요.</li><li><b>일일 닥터 진료실</b>: '음성으로 듣기'를 누르거나 자동 읽어주기가 시작되면 의사 캐릭터 화면이 열려요. 캐릭터가 말하는 동안 입과 손이 움직이고, 지금 읽는 문장이 큰 자막으로 나와요. '일시정지/계속', '처음부터', '전체 글'(소견 전체와 현재 문장 표시), '닫기'를 쓸 수 있어요.</li><li><b>일일 닥터</b>: 하루를 마감하면 그날 결과와 최근 기록, 문진표, 복용약을 바탕으로 가정의학과 전문의 관점의 소견(종합 판단, 칼로리·체중, 혈압·혈당·검사, 식사, 내일의 생활 처방, 필요 시 진료 권고)이 만들어져요. 일일 닥터 화면 맨 위에서 최근 소견을 글로 보고 '음성으로 듣기'로 들을 수 있어요. '소견 자동으로 읽어주기'를 체크하고 시간을 저장하면 그 시간에 자동으로 읽어 줘요(앱이 닫혀 있었다면 그 뒤 처음 열 때 화면을 한 번 누르면 읽어요). 체크를 끄면 자동으로 읽지 않고 직접 보고 들으면 돼요. 지난 소견은 아래에 날짜별로 접혀 있어요. AI 소견이라 실제 진료를 대신하지 않아요.</li><li><b>설정</b>: 내 건강정보(문진표)·복용약·체중 목표·백업을 한곳에서 관리해요.</li><li><b>처음 설정 — 건강 문진표</b>: 처음 열면 문진표가 자동으로 떠요(국가건강검진 문진표 형식, 6단계). 생년월일(양력·음력)·성별·혈액형·키, 진단받은 질환과 약물치료 여부, 가족력, 흡연·음주, 평소 신체활동, 알레르기, 복용 중인 약을 입력하세요. 중간에 '여기까지 저장'도 돼요. 나중에 설정 → 문진표 수정에서 고칠 수 있어요.</li><li><b>복용약 관리</b>: 설정 → 복용약 관리에서 처방전·약봉투 사진을 올리면 약 이름·복용법을 읽어요. 약이 바뀌면 새 약을 추가하고, 끊은 약은 중단일을 넣으세요.</li><li><b>문진표 활용</b>: 나이·성별·키로 기초대사량을 계산하고(인바디 전), 당뇨·콩팥병·심뇌혈관질환이 있으면 혈압 목표를 130/80으로 잡아요. 메트포르민 복용 중 음주, 저혈당 위험 약 복용 중 운동, 음식 알레르기는 경고로 알려 주고, 리포트 조언에도 모두 반영돼요.</li><li><b>체중 목표 설정</b>: 기준 체중, 목표 체중, 하루 목표 적자를 넣고 저장하세요.</li>
 <li><b>식사별 입력</b>: 일일 칼로리 섭취량 화면은 아침·점심·저녁·간식(음료·술·야식 포함) 칸으로 나뉘어 있어요. 칸마다 '사진'·'글로 입력'을 눌러 그 식사로 기록하고, 더 먹었으면 같은 칸에서 계속 추가하면 돼요. 칸 오른쪽에 식사별 칼로리 소계가 나오고, 거른 식사는 '안 먹음'을 누르세요.</li><li><b>음식</b>: 먹기 전에 <b>음식 사진</b> → 카메라 또는 갤러리 → AI 분석. 음식별 칼로리가 나오면 실제로 먹은 비율(100/75/50/25%)을 고르고 저장. 사진이 어려우면 <b>글로 입력</b>("김밥 한 줄, 라면 반 개, 소주 3잔")하거나 칼로리를 직접 넣을 수 있어요. 간식·음료·술도 먹을 때마다 + 기록으로 바로 넣으세요.</li>
 <li><b>걷기 운동</b>: 시간(분)·속도(km/h)·경사(%)를 넣으면 최신 인바디 체중으로 소모량을 계산해요.</li>
 <li><b>PT</b>: 종목·시간·MET을 줄마다 넣거나, 운동 내용을 글로 쓰고 "AI로 종목 나누기"를 누르세요. 강도(가볍게/보통/힘들게)도 반영돼요.</li>
@@ -870,7 +951,7 @@ ${REQ.map(([a,b])=>`<tr><td style="text-align:left">${a}</td><td>${b}</td></tr>`
 <li>PT: (MET − 1) × 인바디 기초대사량 ÷ 1440 × 분 × 강도. 기초대사량을 직접 써서 개인 체성분에 맞춤.</li>
 <li>걸음: 보폭(키×0.415) × 걸음수 × 체중 × 0.0005. 러닝머신 걸음은 중복 제외.</li>
 <li>보정: 두 인바디 사이 체지방 1kg=9,400kcal, 제지방 1kg=1,800kcal로 실제 에너지 변화를 구하고, 기록된 섭취와 비교해 보정계수를 구한 뒤 기존 값과 반씩 섞어 반영(0.75~1.4 범위).</li></ul></details>
-<details><summary>업데이트 내역</summary><ul><li>v2.8 (2026-12-13) 일일 칼로리 섭취량 화면을 아침·점심·저녁·간식(음료·야식) 칸으로 나눔. 칸마다 사진·글로 입력 버튼과 소계가 있고 여러 번 추가 입력 가능, 거른 식사는 '안 먹음'.</li><li>v2.7 (2026-12-13) 자동 마감: 마감 시간을 정해 두면 그 시간이 지난 뒤 앱이 열려 있거나 열 때 자동으로 하루를 마감(어제 미마감분 포함). 마감 때 걸음수·음식(아침·점심·저녁)·체중·혈압 중 빠진 기록을 확인해 일일 닥터 맨 위에 알려 주고 '추가 입력'·'안 먹음'·'다시 마감'으로 바로 보완. 소견에도 빠진 기록을 언급.</li><li>v2.6 (2026-12-13) 하루 마감은 홈 화면에서만 하도록 변경(홈에 하루 마감 카드). 일일 칼로리 소모량 화면의 하루 마감은 '소모량 저장'(총 소모·걸음수·운동 저장) 버튼으로 변경.</li><li>v2.5.1 (2026-12-13) 홈과 일일 칼로리 소모량 화면의 노란색 마감 알림 상자 삭제(하루 마감 카드와 중복). 마감 시간이 지나거나 어제가 마감되지 않았으면 하루 마감 카드 안에 한 줄로 표시하고, 홈의 일일 칼로리 소모량 아이콘에 빨간 숫자로 알려 줌.</li><li>v2.5 (2026-12-13) 일일 닥터 화면 재구성: 맨 위 최근 소견(리포트로 보기·음성으로 듣기), '소견 자동으로 읽어주기' 체크(켜면 정한 시간에 자동 음성, 끄면 직접 보고 듣기), 하루 마감 알림 시간은 별도 카드, 지난 소견은 날짜별로 접어서 표시.</li><li>v2.4 (2026-12-13) 메뉴 재구성: 식단→일일 칼로리 섭취량, 운동·걸음→일일 칼로리 소모량, 건강 수치와 추이를 하나로 합쳐 탭(입력·수치 추이·체중·칼로리 분석)으로 정리, 리포트→일일 닥터(가정의학과 전문의 관점의 마감 결과 소견), 내 건강정보·복용약을 설정에 합침, 사용 설명을 별도 아이콘으로 분리.</li><li>v2.3 (2026-12-13) 걸음수 입력과 하루 마감을 분리: '걸음수 입력'은 걸음수만 저장(하루 중 여러 번 수정 가능), '하루 마감'은 섭취·소모·수지·영양·걸음수·체중을 결산해 저장하고 리포트 생성. 마감한 날도 언제든 기록 수정 가능하며 결산이 자동 갱신되고 '다시 마감'으로 리포트도 새로 만듦.</li><li>v2.2.2 (2026-12-13) '아침 걷기' 이름을 '걷기 운동'으로 변경.</li><li>v2.2.1 (2026-12-13) 건강 수치 기록 현황의 버튼 이름을 모두 '추가·수정'으로 통일하고 초록 버튼 모양으로 고정.</li><li>v2.2 (2026-12-13) 인바디 허리둘레 단위를 인치/cm로 바꿀 수 있게 함(처음은 인치, 한 번 고르면 바꿀 때까지 유지). 화면·표·내 건강정보의 허리둘레도 고른 단위로 표시.</li><li>v2.1 (2026-12-13) 건강 수치 화면 정리: 입력·수정·삭제는 기록 현황의 '입력' 버튼으로 통일, 입력창을 열면 가장 최근 값이 미리 채워지고 고쳐서 저장(오늘 기록은 '이 기록 수정'·'새로 추가' 선택). 아래 타일은 체중·혈압/혈당/인바디/당화혈색소·단백뇨 추이(그래프·평균·날짜별 표) 보기로 변경.</li><li>v2.0.1 (2026-12-13) 오류 수정: 건강 수치 화면의 혈당·인바디 입력 버튼이 열리지 않던 문제.</li><li>v2.0 (2026-12-13) 지인 배포 지원: 설정 → 안내에 '지인에게 나눠 주기 · 홈 화면에 앱 만들기' 추가, 바탕화면 아이콘 추가, 기본 키·체중 값 제거(각자 문진표·체중으로 시작).</li><li>v1.9 (2026-12-13) Gemini 버전 추가: 같은 파일을 크롬(GitHub Pages 등)에서 열면 Gemini 키로 사진 분석·리포트, 폰 브라우저 음성으로 읽기, 브라우저 저장. 저장 공간이 차면 오래된 사진 미리보기 자동 정리.</li><li>v1.8 (2026-12-13) Claude 버전으로 일원화(안드로이드 APK판 중단). 매일 체중 추세로 음식 칼로리 보정계수 자동 조정(마감 때마다), 추이 화면에 실제 체중과 칼로리 예상 체중 비교 그래프·주당 변화 추가. 마감 화면에서 삼성헬스 걸음수 캡처 자동 판독. 인바디는 하루 여러 번도 입력 가능.</li><li>v1.7 (2026-12-12) 하루 마감 방식으로 변경: 저녁 마감 시간에 그날 걸음수를 직접 입력해 섭취·소모를 마감하고, 마감 때 리포트를 만들어 두었다가 설정한 리포트 시간에 가장 최근 마감 결과를 읽어 줌. 걸음 측정 시작·종료 버튼과 요일별 걸음 예약은 삭제.</li><li>v1.6 (2026-12-12) 안드로이드 앱(APK)판 추가: 헬스 커넥트로 삼성헬스 걸음수 자동 가져오기(하루 걸음수, 예약 구간, 측정 시작·종료), 예약 시간 폰 알림(걸음 측정·리포트), 휴대폰 음성, Gemini 키로 사진 분석·리포트. 두 판 사이 데이터 백업·가져오기 추가.</li><li>v1.5 (2026-12-12) 걸음 측정 추가: 지금 측정 시작/종료 버튼, 알람처럼 요일(월~일)·시작/종료 시간 예약(여러 개), 예약별·전체 켜기/끄기. 시작·종료 때 삼성헬스 걸음수 캡처의 차이로 그 시간 걸음수 계산.</li><li>v1.4 (2026-12-12) 홈 화면을 오늘 칼로리 수지·리포트와 아이콘 메뉴로 재구성(식단, 운동·걸음, 건강 수치, 추이, 리포트, 내 건강정보, 복용약, 설정). 음식·운동·건강 수치 화면 분리. 생년월일 양력·음력 선택. 허리둘레는 문진표에서 빼고 인바디 결과에서 참조(인바디에 허리둘레·복부지방률 추가).</li><li>v1.3 (2026-12-12) 건강 문진표 추가(국가건강검진 문진표 형식: 생년월일·성별·혈액형·키·허리둘레, 질환력·약물치료, 가족력, B형간염, 흡연·전자담배, 음주, 신체활동, 알레르기) — 처음 실행 시 자동으로 열림. 복용약 관리(처방전 사진 판독, 중단일 기록). 나이·성별·키를 기초대사량에, 질환력으로 혈압 목표(130/80 또는 140/90), 복용약·알레르기 경고, 리포트 맞춤 조언에 반영.</li><li>v1.2 (2026-12-12) 디자인·색감을 한골프와 같은 초록 그라데이션·금색 라인·둥근 카드 스타일로 변경.</li><li>v1.1 (2026-12-12) 리포트 예약 시간 직접 입력(리포트 탭), 매일 체중·혈압 함께 입력, 정기검사(당화혈색소·단백뇨 등 3개월) 입력·사진 판독, 오늘 화면 기록 현황(측정 주기 알림), 매일 체중 그래프.</li><li>v1.0 (2026-12-12) 최초 버전: 칼로리 입·출력, 음식 사진·글 분석, 걷기·PT·걸음수, 인바디 판독·보정, 혈압·혈당, 예약 음성 리포트.</li></ul></details>
+<details><summary>업데이트 내역</summary><ul><li>v2.9 (2026-12-13) 일일 닥터 캐릭터 추가: 소견을 들을 때 '일일 닥터 진료실' 화면이 열리고, 의사 캐릭터가 말하는 동안 입·고개·손이 움직이며 지금 읽는 문장이 자막으로 나옴. 일시정지·계속·처음부터·전체 글 보기 지원.</li><li>v2.8 (2026-12-13) 일일 칼로리 섭취량 화면을 아침·점심·저녁·간식(음료·야식) 칸으로 나눔. 칸마다 사진·글로 입력 버튼과 소계가 있고 여러 번 추가 입력 가능, 거른 식사는 '안 먹음'.</li><li>v2.7 (2026-12-13) 자동 마감: 마감 시간을 정해 두면 그 시간이 지난 뒤 앱이 열려 있거나 열 때 자동으로 하루를 마감(어제 미마감분 포함). 마감 때 걸음수·음식(아침·점심·저녁)·체중·혈압 중 빠진 기록을 확인해 일일 닥터 맨 위에 알려 주고 '추가 입력'·'안 먹음'·'다시 마감'으로 바로 보완. 소견에도 빠진 기록을 언급.</li><li>v2.6 (2026-12-13) 하루 마감은 홈 화면에서만 하도록 변경(홈에 하루 마감 카드). 일일 칼로리 소모량 화면의 하루 마감은 '소모량 저장'(총 소모·걸음수·운동 저장) 버튼으로 변경.</li><li>v2.5.1 (2026-12-13) 홈과 일일 칼로리 소모량 화면의 노란색 마감 알림 상자 삭제(하루 마감 카드와 중복). 마감 시간이 지나거나 어제가 마감되지 않았으면 하루 마감 카드 안에 한 줄로 표시하고, 홈의 일일 칼로리 소모량 아이콘에 빨간 숫자로 알려 줌.</li><li>v2.5 (2026-12-13) 일일 닥터 화면 재구성: 맨 위 최근 소견(리포트로 보기·음성으로 듣기), '소견 자동으로 읽어주기' 체크(켜면 정한 시간에 자동 음성, 끄면 직접 보고 듣기), 하루 마감 알림 시간은 별도 카드, 지난 소견은 날짜별로 접어서 표시.</li><li>v2.4 (2026-12-13) 메뉴 재구성: 식단→일일 칼로리 섭취량, 운동·걸음→일일 칼로리 소모량, 건강 수치와 추이를 하나로 합쳐 탭(입력·수치 추이·체중·칼로리 분석)으로 정리, 리포트→일일 닥터(가정의학과 전문의 관점의 마감 결과 소견), 내 건강정보·복용약을 설정에 합침, 사용 설명을 별도 아이콘으로 분리.</li><li>v2.3 (2026-12-13) 걸음수 입력과 하루 마감을 분리: '걸음수 입력'은 걸음수만 저장(하루 중 여러 번 수정 가능), '하루 마감'은 섭취·소모·수지·영양·걸음수·체중을 결산해 저장하고 리포트 생성. 마감한 날도 언제든 기록 수정 가능하며 결산이 자동 갱신되고 '다시 마감'으로 리포트도 새로 만듦.</li><li>v2.2.2 (2026-12-13) '아침 걷기' 이름을 '걷기 운동'으로 변경.</li><li>v2.2.1 (2026-12-13) 건강 수치 기록 현황의 버튼 이름을 모두 '추가·수정'으로 통일하고 초록 버튼 모양으로 고정.</li><li>v2.2 (2026-12-13) 인바디 허리둘레 단위를 인치/cm로 바꿀 수 있게 함(처음은 인치, 한 번 고르면 바꿀 때까지 유지). 화면·표·내 건강정보의 허리둘레도 고른 단위로 표시.</li><li>v2.1 (2026-12-13) 건강 수치 화면 정리: 입력·수정·삭제는 기록 현황의 '입력' 버튼으로 통일, 입력창을 열면 가장 최근 값이 미리 채워지고 고쳐서 저장(오늘 기록은 '이 기록 수정'·'새로 추가' 선택). 아래 타일은 체중·혈압/혈당/인바디/당화혈색소·단백뇨 추이(그래프·평균·날짜별 표) 보기로 변경.</li><li>v2.0.1 (2026-12-13) 오류 수정: 건강 수치 화면의 혈당·인바디 입력 버튼이 열리지 않던 문제.</li><li>v2.0 (2026-12-13) 지인 배포 지원: 설정 → 안내에 '지인에게 나눠 주기 · 홈 화면에 앱 만들기' 추가, 바탕화면 아이콘 추가, 기본 키·체중 값 제거(각자 문진표·체중으로 시작).</li><li>v1.9 (2026-12-13) Gemini 버전 추가: 같은 파일을 크롬(GitHub Pages 등)에서 열면 Gemini 키로 사진 분석·리포트, 폰 브라우저 음성으로 읽기, 브라우저 저장. 저장 공간이 차면 오래된 사진 미리보기 자동 정리.</li><li>v1.8 (2026-12-13) Claude 버전으로 일원화(안드로이드 APK판 중단). 매일 체중 추세로 음식 칼로리 보정계수 자동 조정(마감 때마다), 추이 화면에 실제 체중과 칼로리 예상 체중 비교 그래프·주당 변화 추가. 마감 화면에서 삼성헬스 걸음수 캡처 자동 판독. 인바디는 하루 여러 번도 입력 가능.</li><li>v1.7 (2026-12-12) 하루 마감 방식으로 변경: 저녁 마감 시간에 그날 걸음수를 직접 입력해 섭취·소모를 마감하고, 마감 때 리포트를 만들어 두었다가 설정한 리포트 시간에 가장 최근 마감 결과를 읽어 줌. 걸음 측정 시작·종료 버튼과 요일별 걸음 예약은 삭제.</li><li>v1.6 (2026-12-12) 안드로이드 앱(APK)판 추가: 헬스 커넥트로 삼성헬스 걸음수 자동 가져오기(하루 걸음수, 예약 구간, 측정 시작·종료), 예약 시간 폰 알림(걸음 측정·리포트), 휴대폰 음성, Gemini 키로 사진 분석·리포트. 두 판 사이 데이터 백업·가져오기 추가.</li><li>v1.5 (2026-12-12) 걸음 측정 추가: 지금 측정 시작/종료 버튼, 알람처럼 요일(월~일)·시작/종료 시간 예약(여러 개), 예약별·전체 켜기/끄기. 시작·종료 때 삼성헬스 걸음수 캡처의 차이로 그 시간 걸음수 계산.</li><li>v1.4 (2026-12-12) 홈 화면을 오늘 칼로리 수지·리포트와 아이콘 메뉴로 재구성(식단, 운동·걸음, 건강 수치, 추이, 리포트, 내 건강정보, 복용약, 설정). 음식·운동·건강 수치 화면 분리. 생년월일 양력·음력 선택. 허리둘레는 문진표에서 빼고 인바디 결과에서 참조(인바디에 허리둘레·복부지방률 추가).</li><li>v1.3 (2026-12-12) 건강 문진표 추가(국가건강검진 문진표 형식: 생년월일·성별·혈액형·키·허리둘레, 질환력·약물치료, 가족력, B형간염, 흡연·전자담배, 음주, 신체활동, 알레르기) — 처음 실행 시 자동으로 열림. 복용약 관리(처방전 사진 판독, 중단일 기록). 나이·성별·키를 기초대사량에, 질환력으로 혈압 목표(130/80 또는 140/90), 복용약·알레르기 경고, 리포트 맞춤 조언에 반영.</li><li>v1.2 (2026-12-12) 디자인·색감을 한골프와 같은 초록 그라데이션·금색 라인·둥근 카드 스타일로 변경.</li><li>v1.1 (2026-12-12) 리포트 예약 시간 직접 입력(리포트 탭), 매일 체중·혈압 함께 입력, 정기검사(당화혈색소·단백뇨 등 3개월) 입력·사진 판독, 오늘 화면 기록 현황(측정 주기 알림), 매일 체중 그래프.</li><li>v1.0 (2026-12-12) 최초 버전: 칼로리 입·출력, 음식 사진·글 분석, 걷기·PT·걸음수, 인바디 판독·보정, 혈압·혈당, 예약 음성 리포트.</li></ul></details>
 </div>
 <p class="mute" style="font-size:13px">이 앱의 계산과 조언은 참고용이며 진료를 대신하지 않아요. 약 복용·식이 제한은 주치의 지시를 따르세요.</p>`;
 }
@@ -896,7 +977,7 @@ ${GEM?`<h2>Gemini 설정</h2><div class="card">${fld('Gemini API 키 (사진 분
 <textarea id="bk-in" rows="3" placeholder="다른 쪽에서 복사한 백업 글을 여기에 붙여넣으세요"></textarea><div class="row"><button class="pri" data-act="bkload">가져오기</button></div></div>
 <p class="mute" style="font-size:13px">이 앱의 계산과 조언은 참고용이며 진료를 대신하지 않아요. 약 복용·식이 제한은 주치의 지시를 따르세요.</p>`;
 }
-const REQ=[['하루 칼로리 섭취·소모 계산','구현'],['음식 사진으로 칼로리 자동 계산','구현'],['사진이 어려울 때 음식·양 수기 입력','구현(+칼로리 직접 입력)'],['식사 외 모든 음식 실시간 입력','구현'],['주 1~2회 인바디 사진으로 계산 보정','구현(+매일 체중 추세 보정)'],['기초대사량 기반 운동 소모 계산','구현'],['걷기 시간·속도·경사 + 체중 반영','구현'],['PT 종목·시간 입력 → 칼로리','구현(+AI 종목 분리)'],['폰 센서 만보기 상시 측정','대체: 링크 앱은 센서 접근 불가 → 삼성헬스 캡처/수기'],['설정 시간 음성·리포트 안내와 조언','구현(앱을 열 때 실행)'],['리포트 예약 시간 직접 입력','구현(리포트 탭)'],['혈압·혈당 사진/수기 입력 → 조언 반영','구현'],['체중·혈압 매일 입력','구현(함께 입력)'],['혈당·인바디 주 1~2회 입력','구현(기록 현황 알림)'],['당화혈색소·단백뇨 3개월 주기 입력','구현(정기검사·결과지 판독)'],['디자인·색감 한골프와 통일','구현'],['메뉴 이름 변경(일일 칼로리 섭취량·소모량, 일일 닥터)','구현'],['건강 수치+추이 통합(탭 구성)','구현'],['일일 닥터: 가정의학과 전문의 관점 소견','구현'],['소견 자동 읽어주기 체크(켜면 정한 시간 자동 음성, 끄면 직접 보기·듣기)','구현'],['내 건강정보·복용약을 설정에 통합, 사용 설명 아이콘 분리','구현'],['초기 기본값 문진표(생년월일·성별·혈액형·가족력 등, 건강검진 문진표 활용)','구현(첫 실행 시 자동, 설정에서 수정)'],['복용약 입력·수시 업데이트','구현(처방전 사진 판독, 중단일 기록)'],['문진표·복용약을 계산·조언에 활용','구현(기초대사량, 혈압 목표, 약·알레르기 경고, 리포트)'],['허리둘레는 인바디 결과로 참조','구현'],['생년월일 양력·음력 선택','구현(음력은 나이 계산 시 약 한 달 보정)'],['음식 / 하루 1회 이하 수치 / 운동·걸음 화면 분리','구현(식단·건강 수치·운동·걸음)'],['홈 화면 = 리포트 결과 + 아이콘 메뉴 (한골프 방식)','구현'],['걸음 측정 버튼·요일 예약','삭제(하루 마감 방식으로 변경)'],['매일 저녁 걸음수 직접 입력으로 하루 마감','변경: 걸음수 입력과 하루 마감(결산 저장) 분리'],['하루 마감은 홈 화면에서만, 소모량 화면은 저장 버튼','구현'],['마감 시간이 지나면 자동 마감','구현(앱이 열려 있거나 열 때)'],['마감 전 빠진 기록 알림·추가 입력 안내','구현(일일 닥터 맨 위)'],['섭취량 화면 아침·점심·저녁 구분 입력, 추가 입력','구현(+간식·음료·야식 칸)'],['마감 후에도 지난 날 기록 언제든 수정','구현(결산 자동 갱신, 다시 마감으로 리포트 갱신)'],['리포트: 설정 시간에 최근 마감 결과 읽기','구현'],['삼성헬스 걸음수','매일 마감 때 수기 입력 또는 캡처 판독'],['안드로이드 APK판','중단'],['Gemini 버전','구현(같은 파일을 크롬에서 열면 Gemini 모드)'],['지인 배포·바탕화면 설치 안내','구현(설정 → 안내, 앱 아이콘)'],['데이터 백업·가져오기','구현'],['음식 사진 분석 결과 저장·체중 추적으로 칼로리 보정','구현(매일 자동, 인바디로도 보정)'],['인바디·혈당 언제든 입력','구현'],['건강 수치 입력은 오른쪽 입력 버튼으로 통일, 최근 값 미리 채움·수정','구현'],['건강 수치 아래 타일은 추이(그래프·표) 보기','구현'],['인바디 허리둘레 인치/cm 전환(초기 인치, 선택 유지)','구현']];
+const REQ=[['하루 칼로리 섭취·소모 계산','구현'],['음식 사진으로 칼로리 자동 계산','구현'],['사진이 어려울 때 음식·양 수기 입력','구현(+칼로리 직접 입력)'],['식사 외 모든 음식 실시간 입력','구현'],['주 1~2회 인바디 사진으로 계산 보정','구현(+매일 체중 추세 보정)'],['기초대사량 기반 운동 소모 계산','구현'],['걷기 시간·속도·경사 + 체중 반영','구현'],['PT 종목·시간 입력 → 칼로리','구현(+AI 종목 분리)'],['폰 센서 만보기 상시 측정','대체: 링크 앱은 센서 접근 불가 → 삼성헬스 캡처/수기'],['설정 시간 음성·리포트 안내와 조언','구현(앱을 열 때 실행)'],['리포트 예약 시간 직접 입력','구현(리포트 탭)'],['혈압·혈당 사진/수기 입력 → 조언 반영','구현'],['체중·혈압 매일 입력','구현(함께 입력)'],['혈당·인바디 주 1~2회 입력','구현(기록 현황 알림)'],['당화혈색소·단백뇨 3개월 주기 입력','구현(정기검사·결과지 판독)'],['디자인·색감 한골프와 통일','구현'],['메뉴 이름 변경(일일 칼로리 섭취량·소모량, 일일 닥터)','구현'],['건강 수치+추이 통합(탭 구성)','구현'],['일일 닥터: 가정의학과 전문의 관점 소견','구현'],['소견 자동 읽어주기 체크(켜면 정한 시간 자동 음성, 끄면 직접 보기·듣기)','구현'],['소견을 의사 캐릭터 애니메이션으로 전달','구현(말하는 동안 입·손 움직임, 문장 자막)'],['내 건강정보·복용약을 설정에 통합, 사용 설명 아이콘 분리','구현'],['초기 기본값 문진표(생년월일·성별·혈액형·가족력 등, 건강검진 문진표 활용)','구현(첫 실행 시 자동, 설정에서 수정)'],['복용약 입력·수시 업데이트','구현(처방전 사진 판독, 중단일 기록)'],['문진표·복용약을 계산·조언에 활용','구현(기초대사량, 혈압 목표, 약·알레르기 경고, 리포트)'],['허리둘레는 인바디 결과로 참조','구현'],['생년월일 양력·음력 선택','구현(음력은 나이 계산 시 약 한 달 보정)'],['음식 / 하루 1회 이하 수치 / 운동·걸음 화면 분리','구현(식단·건강 수치·운동·걸음)'],['홈 화면 = 리포트 결과 + 아이콘 메뉴 (한골프 방식)','구현'],['걸음 측정 버튼·요일 예약','삭제(하루 마감 방식으로 변경)'],['매일 저녁 걸음수 직접 입력으로 하루 마감','변경: 걸음수 입력과 하루 마감(결산 저장) 분리'],['하루 마감은 홈 화면에서만, 소모량 화면은 저장 버튼','구현'],['마감 시간이 지나면 자동 마감','구현(앱이 열려 있거나 열 때)'],['마감 전 빠진 기록 알림·추가 입력 안내','구현(일일 닥터 맨 위)'],['섭취량 화면 아침·점심·저녁 구분 입력, 추가 입력','구현(+간식·음료·야식 칸)'],['마감 후에도 지난 날 기록 언제든 수정','구현(결산 자동 갱신, 다시 마감으로 리포트 갱신)'],['리포트: 설정 시간에 최근 마감 결과 읽기','구현'],['삼성헬스 걸음수','매일 마감 때 수기 입력 또는 캡처 판독'],['안드로이드 APK판','중단'],['Gemini 버전','구현(같은 파일을 크롬에서 열면 Gemini 모드)'],['지인 배포·바탕화면 설치 안내','구현(설정 → 안내, 앱 아이콘)'],['데이터 백업·가져오기','구현'],['음식 사진 분석 결과 저장·체중 추적으로 칼로리 보정','구현(매일 자동, 인바디로도 보정)'],['인바디·혈당 언제든 입력','구현'],['건강 수치 입력은 오른쪽 입력 버튼으로 통일, 최근 값 미리 채움·수정','구현'],['건강 수치 아래 타일은 추이(그래프·표) 보기','구현'],['인바디 허리둘레 인치/cm 전환(초기 인치, 선택 유지)','구현']];
 const fld=(l,h)=>`<label class="f"><span>${l}</span>${h}</label>`;
 
 /* ---------- 입력 시트 ---------- */
@@ -1071,9 +1152,7 @@ ${ctx(d)}`,{modelTier:'default'});
   }catch(e){toast('리포트 실패: '+(e.message||e.code||''))}
   finally{S.busy=false}
 }
-function say(id){const it=S.items.get(id);if(!it)return;
-  if(!S.tts)return toast('음성은 Claude 앱에서 열었을 때 동작해요');
-  S.tts.speak(it.text.slice(0,1990),{language:'ko'}).catch(e=>{if(e&&e.code&&!/stop/.test(e.code))toast('음성 재생 불가 ('+e.code+')')})}
+function say(id){const it=S.items.get(id);if(!it)return;docOpen(it)}
 function tick(){
   const b=$('#due');if(!S.ready||S.busy)return b&&(b.hidden=true);
   if(S.set.kDay!==today()&&S.kTried!==today())recalibW();
@@ -1161,6 +1240,10 @@ document.addEventListener('click',e=>{
     case 'del':if(b.dataset.sure){del(g);close();toast('삭제했어요')}else{b.dataset.sure=1;b.textContent='한 번 더 누르면 삭제';b.style.color='var(--warn)'}break;
     case 'gen':{const[d,sl,sp]=g.split('|');gen(d,sl,sp==='1'||sl==='m');break}
     case 'say':say(g);break;
+    case 'docx':docClose();break;
+    case 'docall':{const a=$('#dall');if(a)a.hidden=!a.hidden;b.textContent=a&&!a.hidden?'자막만':'전체 글';break}
+    case 'docstop':{try{S.tts&&S.tts.stop&&S.tts.stop()}catch(e){}if(S.doc){S.doc.state='idle';setTimeout(()=>docPlay(0),250)}break}
+    case 'docplay':{const d=S.doc;if(!d)break;if(d.state==='speaking'){if(S.tts.pause){S.tts.pause();d.state='paused';docTalk(false)}else{S.tts.stop();d.state='paused';docTalk(false)}}else if(d.state==='paused'&&S.tts.resume){S.tts.resume();d.state='speaking';docTalk(true)}else docPlay(d.state==='paused'?Math.max(0,d.i):0);break}
     case 'hush':S.tts&&S.tts.stop&&S.tts.stop();break;
     case 'recalib':{S.kTried=null;const a=recalibW(true),b2=recalib();toast([a,b2].filter(Boolean).join(' / '),7000)}break;
     case 'saveset':{const v=id=>$('#s-'+id).value;Object.assign(S.set,{weight:+v('weight')||'',goal:+v('goal')||0,deficit:+v('deficit'),living:+v('living')||0,carry:$('#s-carry').checked,health:v('health')});saveSet();toast('설정을 저장했어요');break}
@@ -1172,7 +1255,7 @@ document.addEventListener('input',e=>{
   if(e.target.id==='f-steps'&&e.target.dataset.d)cPrev(e.target.dataset.d);
   if(e.target.closest('#sheet')){if($('#wprev'))wPrev();if($('#pprev')){if(e.target.classList.contains('pn')){const p=PT.find(x=>x[0]===e.target.value);if(p)e.target.parentNode.querySelector('.pk').value=p[1]}pPrev()}}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(S.doc)docClose();else if(!$('#sheet').hidden)close()}});
 
 /* ---------- 시작 ---------- */
 S.tab=location.hash.slice(1)||'home';
